@@ -2,7 +2,7 @@
 dest_dir: /data/dst
 listen_host: 0.0.0.0
 listen_port: 21
-# PASV 通告地址：网闸右侧能访问的本机 IP
+# PASV 通告地址：默认与推送端连接的接收端 IP 相同（透明网闸）
 public_ip: 192.168.2.10
 mirror_delete: true
 state_dir: /var/lib/diode-sync

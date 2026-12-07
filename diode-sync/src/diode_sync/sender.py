@@ -1,4 +1,4 @@
-"""发送端同步循环。"""
+"""推送端同步循环。"""
 
 from __future__ import annotations
 
@@ -103,7 +103,7 @@ def run_once(cfg: SenderConfig, state: SyncState, audit: AuditLogger, force_all:
             except Exception as exc:
                 stats.failed += 1
                 stats.failures.append(entry.rel_path)
-                # 失败文件仍可用旧状态进入清单，避免右侧删掉旧正确副本
+                # 失败文件仍可用旧状态进入清单，避免接收端删掉旧正确副本
                 old = state.get(entry.rel_path)
                 if old is not None:
                     uploaded_meta[entry.rel_path] = ManifestEntry(
@@ -123,10 +123,10 @@ def run_once(cfg: SenderConfig, state: SyncState, audit: AuditLogger, force_all:
                 )
                 logger.exception("上传失败: %s", entry.rel_path)
 
-        # 本地已删除：从状态移除，不写入清单，由右侧删除
+        # 本地已删除：从状态移除，不写入清单，由接收端按清单删除
         removed = state.delete_missing(entries.keys())
         for rel in removed:
-            logger.info("本地已删除，将从远端镜像移除: %s", rel)
+            logger.info("本地已删除，将从接收端镜像移除: %s", rel)
 
         # 清单写到状态目录，避免源目录只读挂载无法落盘
         meta_dir = Path(cfg.state_dir) / META_DIR
@@ -155,7 +155,7 @@ def run_once(cfg: SenderConfig, state: SyncState, audit: AuditLogger, force_all:
 
 def run_sender(cfg: SenderConfig) -> None:
     state = SyncState(Path(cfg.state_dir) / "sender-state.db")
-    audit = AuditLogger(cfg.audit_dir, "发送端")
+    audit = AuditLogger(cfg.audit_dir, "推送端")
     trigger = threading.Event()
     stop = threading.Event()
 
@@ -165,7 +165,7 @@ def run_sender(cfg: SenderConfig) -> None:
     observer.start()
 
     last_full = 0.0
-    logger.info("发送端启动，源目录=%s，目标=%s:%s", cfg.source_dir, cfg.ftp_host, cfg.ftp_port)
+    logger.info("推送端启动，源目录=%s，目标=%s:%s", cfg.source_dir, cfg.ftp_host, cfg.ftp_port)
 
     try:
         # 启动立即跑一轮

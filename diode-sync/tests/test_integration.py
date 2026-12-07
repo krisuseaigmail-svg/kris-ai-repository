@@ -106,7 +106,7 @@ def sync_env(tmp_path: Path):
         rescan_interval=86400,
     )
     state = SyncState(sender_state / "sender-state.db")
-    sender_audit_logger = AuditLogger(sender_audit, "发送端")
+    sender_audit_logger = AuditLogger(sender_audit, "推送端")
 
     yield {
         "src": src,

@@ -1,15 +1,18 @@
 # diode-sync
 
-网闸单向 FTP 目录镜像同步。左侧（发送端）把指定目录经 FTP/21 推到右侧（接收端），两侧写入便于管理员审视的 UTF-8 CSV 审计明细。
+单向网闸场景下的 FTP 目录镜像同步。**推送端**把指定目录经 FTP 推到**接收端**，两端写入便于管理员审视的 UTF-8 CSV 审计明细。默认按**严格镜像**处理（含设备老化删除的文件）。
 
 参考 [lftp](https://github.com/lavv17/lftp) 的 `mirror -R` 语义；FTP 服务端使用 [pyftpdlib](https://github.com/giampaolo/pyftpdlib)。Python 与依赖运行在 Docker 镜像内，离线安装包自带静态 Docker 引擎，可在裸 SUSE 15.6 上部署。
 
-## 架构前提
+## 架构前提（默认：透明网闸）
 
-- 网闸只允许数据从左到右，左侧作为 FTP 客户端主动推送。
-- 控制连接走网闸 21 端口代理；被动数据端口在右侧服务器与网闸右网卡之间。
-- 客户端固定 PASV。主动模式（PORT）需要右侧回连，与网闸方向相反，不使用。
-- 若网闸只透明转发 21、没有 FTP ALG、也不代理数据连接，标准 FTP 无法传文件。
+- 网闸对业务透明：推送端**只配置接收端 IP/端口**，不感知网闸。
+- 推送端作为 FTP 客户端主动连接接收端；客户端固定 PASV（被动模式）。
+- 主动模式（PORT）需要接收端回连推送端，与单向隔离方向相反，不使用。
+
+### 高级：非透明网闸 / FTP 代理
+
+仅当现场网闸要求推送端连接**代理地址**、或 PASV 通告 IP 与接收端业务 IP 不同时，才在 `site.env` 中填写高级项（`FTP_HOST` / `PUBLIC_IP`）。默认不要配置。
 
 ## 审计文件
 
@@ -17,9 +20,9 @@
 
 | 文件 | 说明 |
 | --- | --- |
-| `audit-sender-YYYY-MM-DD.csv` | 发送端明细 |
+| `audit-sender-YYYY-MM-DD.csv` | 推送端明细 |
 | `audit-receiver-YYYY-MM-DD.csv` | 接收端明细 |
-| `summary-sender-YYYY-MM-DD.txt` | 发送端每日摘要 |
+| `summary-sender-YYYY-MM-DD.txt` | 推送端每日摘要 |
 | `summary-receiver-YYYY-MM-DD.txt` | 接收端每日摘要 |
 
 CSV 为 UTF-8 带 BOM，表头：
@@ -59,22 +62,22 @@ chmod +x pack.sh
 
 ## 裸 SUSE 15.6 部署
 
-两侧使用同一个压缩包。
+两端使用同一个压缩包。
 
 ```bash
 tar -xzf diode-sync-1.0.0-sles15.6-x86_64.tar.gz
 cd diode-sync-1.0.0-sles15.6-x86_64
 cp site.env.example site.env
-# 编辑 site.env：FTP 账号密码、源/目标目录、网闸地址、接收端 PUBLIC_IP
+# 编辑 site.env：FTP 账号密码、源/目标目录、RECEIVER_HOST（接收端 IP）
 ```
 
-左侧：
+推送端：
 
 ```bash
 sudo ./install.sh sender
 ```
 
-右侧：
+接收端：
 
 ```bash
 sudo ./install.sh receiver
@@ -93,25 +96,31 @@ sudo ./install.sh receiver
 ```bash
 systemctl status diode-sync-sender    # 或 diode-sync-receiver
 tail -n 20 /var/log/diode-sync/audit-*.csv
-# 两侧目录对比（在可访问两侧的环境）
+# 两端目录对比（在可访问两端的环境）
 diff -rq /data/diode-source /data/diode-mirror
 ```
 
 ## 配置说明
 
-`site.env` 主要项：
+`site.env` 默认项：
 
-- `FTP_HOST` / `FTP_PORT`：发送端连接的网闸 FTP 地址
-- `FTP_USER` / `FTP_PASSWORD`：两侧相同账号
-- `SENDER_DATA_DIR`：左侧宿主机源目录（容器内只读挂载为 `/data/src`）
-- `RECEIVER_DATA_DIR`：右侧宿主机目标目录（挂载为 `/data/dst`）
-- `PUBLIC_IP`：接收端 PASV 通告 IP
+- `RECEIVER_HOST` / `RECEIVER_PORT`：接收端地址；推送端直连此地址，PASV 通告默认也用此 IP
+- `FTP_USER` / `FTP_PASSWORD`：两端相同账号
+- `SENDER_DATA_DIR`：推送端宿主机源目录（容器内只读挂载为 `/data/src`）
+- `RECEIVER_DATA_DIR`：接收端宿主机目标目录（挂载为 `/data/dst`）
 - `PASSIVE_START` / `PASSIVE_END`：被动端口段，默认 `50000-50100`
+
+高级项（默认不配置）：
+
+- `FTP_HOST`：非透明场景下推送端实际连接的代理地址（覆盖 `RECEIVER_HOST`）
+- `PUBLIC_IP`：PASV 通告地址与 `RECEIVER_HOST` 不同时填写（覆盖默认通告 IP）
+
+兼容：仍可只写旧变量 `FTP_HOST` + `FTP_PORT`（无 `RECEIVER_HOST` 时推送端用其连接；接收端若未设 `PUBLIC_IP` 则要求能从 `RECEIVER_HOST` 或 `FTP_HOST` 推导通告 IP）。
 
 ## 镜像语义
 
 - 按大小 + mtime 判断变化，增量上传
 - 每轮上传完整清单 `.diode-sync/manifest.csv`
-- 右侧按清单校验 SHA256，并删除清单外多余文件
-- 上传失败的文件仍保留在清单中的旧哈希，避免右侧误删正确旧副本
+- 接收端按清单校验 SHA256，并删除清单外多余文件（严格镜像，跟随推送端老化）
+- 上传失败的文件仍保留在清单中的旧哈希，避免接收端误删正确旧副本
 - 默认每 24 小时全量复核重传

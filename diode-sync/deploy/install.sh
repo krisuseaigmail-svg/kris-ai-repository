@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # 裸 SUSE 15.6 离线安装。用法: sudo ./install.sh sender|receiver
+# sender=推送端，receiver=接收端。默认按透明网闸：只配置接收端 IP/端口。
 set -euo pipefail
 
 ROLE="${1:-}"
@@ -38,10 +39,15 @@ set +a
 IMAGE_NAME="${IMAGE_NAME:-diode-sync:1.0.0}"
 FTP_USER="${FTP_USER:-diode}"
 FTP_PASSWORD="${FTP_PASSWORD:-}"
+# 默认：透明网闸，推送端连接 RECEIVER_HOST。
+# 高级：FTP_HOST 非空时覆盖连接目标（非透明代理地址）。
+RECEIVER_HOST="${RECEIVER_HOST:-}"
+RECEIVER_PORT="${RECEIVER_PORT:-${FTP_PORT:-21}}"
 FTP_HOST="${FTP_HOST:-}"
-FTP_PORT="${FTP_PORT:-21}"
+FTP_PORT="${FTP_PORT:-${RECEIVER_PORT}}"
 SENDER_DATA_DIR="${SENDER_DATA_DIR:-/data/diode-source}"
 RECEIVER_DATA_DIR="${RECEIVER_DATA_DIR:-/data/diode-mirror}"
+# 高级：PUBLIC_IP 非空时覆盖 PASV 通告；默认等于 RECEIVER_HOST。
 PUBLIC_IP="${PUBLIC_IP:-}"
 LISTEN_PORT="${LISTEN_PORT:-21}"
 PASSIVE_START="${PASSIVE_START:-50000}"
@@ -50,20 +56,26 @@ SENDER_INTERVAL="${SENDER_INTERVAL:-30}"
 SENDER_RESCAN_INTERVAL="${SENDER_RESCAN_INTERVAL:-86400}"
 SENDER_USE_RENAME="${SENDER_USE_RENAME:-true}"
 
+# 推送端实际连接地址
+CONNECT_HOST="${FTP_HOST:-${RECEIVER_HOST}}"
+CONNECT_PORT="${RECEIVER_PORT:-${FTP_PORT}}"
+# 接收端 PASV 通告：优先 PUBLIC_IP，否则 RECEIVER_HOST，再否则与连接地址相同
+ADVERTISE_IP="${PUBLIC_IP:-${RECEIVER_HOST:-${CONNECT_HOST}}}"
+
 if [[ -z "${FTP_PASSWORD}" ]]; then
   echo "site.env 中 FTP_PASSWORD 不能为空" >&2
   exit 2
 fi
 
 if [[ "${ROLE}" == "sender" ]]; then
-  if [[ -z "${FTP_HOST}" ]]; then
-    echo "发送端需要设置 FTP_HOST" >&2
+  if [[ -z "${CONNECT_HOST}" ]]; then
+    echo "推送端需要设置 RECEIVER_HOST（透明默认）或高级项 FTP_HOST" >&2
     exit 2
   fi
   DATA_DIR="${SENDER_DATA_DIR}"
 else
-  if [[ -z "${PUBLIC_IP}" ]]; then
-    echo "接收端需要设置 PUBLIC_IP（PASV 通告地址）" >&2
+  if [[ -z "${ADVERTISE_IP}" ]]; then
+    echo "接收端需要设置 RECEIVER_HOST（透明默认，用作 PASV 通告）或高级项 PUBLIC_IP" >&2
     exit 2
   fi
   DATA_DIR="${RECEIVER_DATA_DIR}"
@@ -168,8 +180,8 @@ exclude:
 state_dir: /var/lib/diode-sync
 audit_dir: /var/log/diode-sync
 ftp:
-  host: ${FTP_HOST}
-  port: ${FTP_PORT}
+  host: ${CONNECT_HOST}
+  port: ${CONNECT_PORT}
   user: ${FTP_USER}
   password_file: /run/secrets/ftp_password
   connect_timeout: 30
@@ -180,7 +192,7 @@ EOF
 dest_dir: /data/dst
 listen_host: 0.0.0.0
 listen_port: ${LISTEN_PORT}
-public_ip: ${PUBLIC_IP}
+public_ip: ${ADVERTISE_IP}
 mirror_delete: true
 state_dir: /var/lib/diode-sync
 audit_dir: /var/log/diode-sync

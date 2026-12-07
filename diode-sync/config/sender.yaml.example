@@ -12,8 +12,9 @@ exclude:
 state_dir: /var/lib/diode-sync
 audit_dir: /var/log/diode-sync
 
+# 默认：直连接收端。非透明网闸时改为网闸代理地址。
 ftp:
-  host: 192.168.1.1
+  host: 192.168.2.10
   port: 21
   user: diode
   password_file: /run/secrets/ftp_password

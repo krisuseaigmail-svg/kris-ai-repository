@@ -54,8 +54,8 @@ class BatchStats:
 class AuditLogger:
     def __init__(self, audit_dir: Path, role: str):
         self.audit_dir = Path(audit_dir)
-        self.role = role  # 发送端 / 接收端
-        self.role_key = "sender" if role == "发送端" else "receiver"
+        self.role = role  # 推送端 / 接收端
+        self.role_key = "sender" if role in {"推送端", "发送端"} else "receiver"
         self.audit_dir.mkdir(parents=True, exist_ok=True)
         self._lock = threading.Lock()
 

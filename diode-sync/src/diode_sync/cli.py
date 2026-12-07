@@ -23,12 +23,12 @@ def _setup_logging(verbose: bool = False) -> None:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="diode-sync", description="网闸单向 FTP 目录镜像同步")
+    parser = argparse.ArgumentParser(prog="diode-sync", description="单向网闸 FTP 目录镜像同步")
     parser.add_argument("--version", action="version", version=f"diode-sync {__version__}")
     parser.add_argument("-v", "--verbose", action="store_true", help="调试日志")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    sender = sub.add_parser("sender", help="启动发送端")
+    sender = sub.add_parser("sender", help="启动推送端")
     sender.add_argument("-c", "--config", required=True, help="sender.yaml 路径")
 
     receiver = sub.add_parser("receiver", help="启动接收端")
@@ -40,7 +40,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--role",
         choices=["sender", "receiver"],
         default="sender",
-        help="检查角色，默认 sender",
+        help="检查角色，默认 sender（推送端）",
     )
 
     sub.add_parser("version", help="打印版本")

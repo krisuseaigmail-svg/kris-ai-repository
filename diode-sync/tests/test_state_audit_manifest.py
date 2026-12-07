@@ -17,7 +17,7 @@ def test_state_incremental(tmp_path: Path):
 
 
 def test_audit_csv_bom_and_summary(tmp_path: Path):
-    audit = AuditLogger(tmp_path, "发送端")
+    audit = AuditLogger(tmp_path, "推送端")
     audit.write(
         batch_id="20260101T000000",
         action="上传",
