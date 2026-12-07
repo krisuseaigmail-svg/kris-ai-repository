@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
   在 Chrome「内存不足 / 页面崩溃」后，仅在本机收集诊断材料（禁止网络下载/上传）。
@@ -20,6 +20,19 @@ param(
 
 $ErrorActionPreference = "Continue"
 $ProgressPreference = "SilentlyContinue"
+
+# ---------- 控制台中文编码（避免乱码）----------
+# 脚本文件必须是 UTF-8 BOM；中文 Windows 黑窗口默认 GBK(936)。
+try {
+  cmd /c "chcp 936 >nul"
+  $script:ConsoleEncoding = [System.Text.Encoding]::GetEncoding(936)
+  [Console]::OutputEncoding = $script:ConsoleEncoding
+  [Console]::InputEncoding = $script:ConsoleEncoding
+  $OutputEncoding = $script:ConsoleEncoding
+}
+catch {
+  # 编码设置失败时继续收集，不影响产物
+}
 
 # ---------- 强制离线：屏蔽常见网络 cmdlet / 外部下载器 ----------
 function Assert-LocalOnly {

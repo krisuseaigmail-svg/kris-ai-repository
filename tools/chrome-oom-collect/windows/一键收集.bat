@@ -1,18 +1,21 @@
 @echo off
-chcp 65001 >nul
+chcp 936 >nul
 cd /d "%~dp0"
 
 set "PS1=%~dp0collect-chrome-oom.ps1"
 if not exist "%PS1%" set "PS1=%~dp0..\collect-chrome-oom.ps1"
 if not exist "%PS1%" (
-  echo æ‰¾ä¸åˆ° collect-chrome-oom.ps1ï¼Œè¯·å®Œæ•´è§£å‹ zip åå†è¯•ã€‚
+  echo [ERROR] collect-chrome-oom.ps1 not found. Please unzip the full package.
+  echo [´íÎó] ÕÒ²»µ½ collect-chrome-oom.ps1£¬ÇëÍêÕû½âÑ¹ºóÔÙÊÔ¡£
   pause
   exit /b 1
 )
 
 echo ========================================
-echo  Chrome å†…å­˜ä¸è¶³è¯Šæ–­æ”¶é›†ï¼ˆä»…æœ¬åœ°ï¼‰
-echo  ä¸ä¼šè”ç½‘ä¸‹è½½æˆ–ä¸Šä¼ ä»»ä½•æ–‡ä»¶
+echo  Chrome OOM local collector
+echo  Chrome ÄÚ´æ²»×ãÕï¶ÏÊÕ¼¯£¨½ö±¾µØ£©
+echo  No network download/upload
+echo  ²»»áÁªÍøÏÂÔØ»òÉÏ´«
 echo ========================================
 echo.
 
@@ -21,10 +24,11 @@ set ERR=%ERRORLEVEL%
 
 echo.
 if %ERR% NEQ 0 (
-  echo æ”¶é›†å¤±è´¥ï¼Œé”™è¯¯ç : %ERR%
+  echo Collect failed / ÊÕ¼¯Ê§°Ü, code=%ERR%
 ) else (
-  echo æ”¶é›†å®Œæˆã€‚
-  echo è¯·åˆ°æ¡Œé¢æŸ¥çœ‹ chrome-oom-diag-æ—¶é—´æˆ³ æ–‡ä»¶å¤¹ï¼Œä»¥åŠå…¶ä¸­çš„ zipã€‚
+  echo Done / ÊÕ¼¯Íê³É.
+  echo Check Desktop folder chrome-oom-diag-* and the zip inside.
+  echo Çëµ½×ÀÃæ²é¿´ chrome-oom-diag-Ê±¼ä´Á ÎÄ¼ş¼Ğ¼°ÆäÖĞµÄ zip¡£
   explorer "%USERPROFILE%\Desktop"
 )
 echo.

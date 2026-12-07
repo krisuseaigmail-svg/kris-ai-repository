@@ -39,6 +39,8 @@ chmod +x collect-chrome-oom.sh
 
 源文件也在 `windows/` 目录；一般不需要手敲命令。
 
+编码说明：`一键收集.bat` 使用 GBK；`collect-chrome-oom.ps1` / `使用说明.txt` 使用 UTF-8 BOM，适配中文 Windows 控制台与记事本。
+
 ## 会收集什么
 
 | 目录 | 内容 |
