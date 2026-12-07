@@ -4,9 +4,8 @@
   在 Chrome「内存不足 / 页面崩溃」后，仅在本机收集诊断材料（禁止网络下载/上传）。
 
 .EXAMPLE
-  powershell -ExecutionPolicy Bypass -File .\collect-chrome-oom.ps1
-  powershell -ExecutionPolicy Bypass -File .\collect-chrome-oom.ps1 -OutDir "$env:USERPROFILE\Desktop\chrome-oom" -Hours 24
-  powershell -ExecutionPolicy Bypass -File .\collect-chrome-oom.ps1 -ProductUrl "https://your-app.example" -IncludeProfile
+  双击「一键收集.bat」
+  .\collect-chrome-oom.ps1
 #>
 
 [CmdletBinding()]
@@ -90,7 +89,12 @@ Assert-LocalOnly
 
 $timestamp = Get-Date -Format "yyyyMMdd-HHmmss"
 if ([string]::IsNullOrWhiteSpace($OutDir)) {
-  $OutDir = Join-Path (Get-Location) "chrome-oom-diag-$timestamp"
+  # 默认写到桌面，方便双击一键收集后直接找到
+  $desktop = [Environment]::GetFolderPath("Desktop")
+  if ([string]::IsNullOrWhiteSpace($desktop)) {
+    $desktop = Join-Path $env:USERPROFILE "Desktop"
+  }
+  $OutDir = Join-Path $desktop "chrome-oom-diag-$timestamp"
 }
 $bundle = Join-Path $OutDir "bundle-$timestamp"
 $dirs = @(

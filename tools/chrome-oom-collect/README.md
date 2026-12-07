@@ -29,23 +29,15 @@ chmod +x collect-chrome-oom.sh
   --product-url "https://your-product.example"
 ```
 
-### Windows
+### Windows（推荐）
 
-在 PowerShell 中：
+1. 下载并解压 `dist/chrome-oom-collect-windows.zip`
+2. **双击 `一键收集.bat`**
+3. 到桌面取 `chrome-oom-diag-时间戳` 文件夹里的 zip，发给研发
 
-```powershell
-cd tools\chrome-oom-collect
-powershell -ExecutionPolicy Bypass -File .\collect-chrome-oom.ps1
-```
+详细说明见压缩包内 `使用说明.txt`。
 
-常用参数：
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\collect-chrome-oom.ps1 `
-  -OutDir "$env:USERPROFILE\Desktop\chrome-oom" `
-  -Hours 24 `
-  -ProductUrl "https://your-product.example"
-```
+源文件也在 `windows/` 目录；一般不需要手敲命令。
 
 ## 会收集什么
 
@@ -103,3 +95,5 @@ Windows：
 
 - `collect-chrome-oom.sh` — macOS / Linux
 - `collect-chrome-oom.ps1` — Windows PowerShell 5.1+
+- `windows/一键收集.bat` + `windows/使用说明.txt` — Windows 精简入口
+- `dist/chrome-oom-collect-windows.zip` — 可直接发给用户的 Windows 包
