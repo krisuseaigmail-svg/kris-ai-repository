@@ -31,6 +31,15 @@ CSV 为 UTF-8 带 BOM，表头：
 
 未变化文件不逐条写入明细，只计入摘要中的「跳过未变化」。
 
+### 压缩与老化
+
+每轮批次写完摘要后维护一次：
+
+- `audit_compress=true`（默认）：将**非当日**的 `audit-*.csv` / `summary-*.txt` 压成 `.gz`，并删除原文件
+- `audit_retain_days=30`（默认）：按文件名中的日期删除超过保留天数的文件（含 `.gz`）；设为 `0` 表示只压缩不删除
+
+对应 `site.env`：`AUDIT_COMPRESS`、`AUDIT_RETAIN_DAYS`。
+
 ## 本地开发
 
 ```bash
@@ -109,6 +118,8 @@ diff -rq /data/diode-source /data/diode-mirror
 - `SENDER_DATA_DIR`：推送端宿主机源目录（容器内只读挂载为 `/data/src`）
 - `RECEIVER_DATA_DIR`：接收端宿主机目标目录（挂载为 `/data/dst`）
 - `PASSIVE_START` / `PASSIVE_END`：被动端口段，默认 `50000-50100`
+- `AUDIT_RETAIN_DAYS`：审计保留天数，默认 `30`；`0` 表示不删除
+- `AUDIT_COMPRESS`：是否压缩非当日审计，默认 `true`
 
 高级项（默认不配置）：
 

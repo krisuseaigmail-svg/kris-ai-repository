@@ -85,7 +85,12 @@ def run_receiver(cfg: ReceiverConfig) -> None:
     dest.mkdir(parents=True, exist_ok=True)
     (dest / META_DIR / "tmp").mkdir(parents=True, exist_ok=True)
 
-    audit = AuditLogger(cfg.audit_dir, "接收端")
+    audit = AuditLogger(
+        cfg.audit_dir,
+        "接收端",
+        retain_days=cfg.audit_retain_days,
+        compress=cfg.audit_compress,
+    )
     authorizer = DummyAuthorizer()
     authorizer.add_user(cfg.ftp_user, cfg.ftp_password, str(dest), perm="elradfmwMT")
 

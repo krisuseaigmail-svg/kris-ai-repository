@@ -1,3 +1,4 @@
+from datetime import date
 from pathlib import Path
 
 from diode_sync.audit import AuditLogger, BatchStats, CSV_HEADER, read_audit_rows
@@ -46,6 +47,39 @@ def test_audit_csv_bom_and_summary(tmp_path: Path):
     text = summary[0].read_text(encoding="utf-8")
     assert "上传成功: 1" in text
     assert "跳过未变化: 2" in text
+
+
+def test_audit_compress_and_retain(tmp_path: Path):
+    audit = AuditLogger(tmp_path, "推送端", retain_days=7, compress=True)
+    today = date(2026, 3, 10)
+    recent = tmp_path / "audit-sender-2026-03-08.csv"
+    recent.write_text("时间,批次\nold,1\n", encoding="utf-8-sig")
+    old = tmp_path / "summary-sender-2026-02-01.txt"
+    old.write_text("old summary\n", encoding="utf-8")
+    today_file = tmp_path / "audit-sender-2026-03-10.csv"
+    today_file.write_text("时间,批次\ntoday,1\n", encoding="utf-8-sig")
+
+    stats = audit.maintain(today=today)
+    assert stats.compressed == 1
+    assert stats.deleted == 1
+    assert not recent.exists()
+    assert (tmp_path / "audit-sender-2026-03-08.csv.gz").exists()
+    assert not old.exists()
+    assert today_file.exists()
+    rows = read_audit_rows(tmp_path / "audit-sender-2026-03-08.csv.gz")
+    assert rows[0]["批次"] == "1"
+
+
+def test_audit_retain_zero_keeps_old_but_compresses(tmp_path: Path):
+    audit = AuditLogger(tmp_path, "接收端", retain_days=0, compress=True)
+    today = date(2026, 3, 10)
+    old = tmp_path / "audit-receiver-2025-01-01.csv"
+    old.write_text("时间,批次\nx,1\n", encoding="utf-8-sig")
+    stats = audit.maintain(today=today)
+    assert stats.deleted == 0
+    assert stats.compressed == 1
+    assert (tmp_path / "audit-receiver-2025-01-01.csv.gz").exists()
+    assert not old.exists()
 
 
 def test_manifest_roundtrip(tmp_path: Path):

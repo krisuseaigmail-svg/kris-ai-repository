@@ -7,6 +7,8 @@ public_ip: 192.168.2.10
 mirror_delete: true
 state_dir: /var/lib/diode-sync
 audit_dir: /var/log/diode-sync
+audit_retain_days: 30
+audit_compress: true
 
 passive_ports:
   start: 50000

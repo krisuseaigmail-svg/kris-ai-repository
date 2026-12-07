@@ -155,7 +155,12 @@ def run_once(cfg: SenderConfig, state: SyncState, audit: AuditLogger, force_all:
 
 def run_sender(cfg: SenderConfig) -> None:
     state = SyncState(Path(cfg.state_dir) / "sender-state.db")
-    audit = AuditLogger(cfg.audit_dir, "推送端")
+    audit = AuditLogger(
+        cfg.audit_dir,
+        "推送端",
+        retain_days=cfg.audit_retain_days,
+        compress=cfg.audit_compress,
+    )
     trigger = threading.Event()
     stop = threading.Event()
 

@@ -24,6 +24,8 @@ class SenderConfig:
     rescan_interval: int = 86400
     state_dir: Path = Path("/var/lib/diode-sync")
     audit_dir: Path = Path("/var/log/diode-sync")
+    audit_retain_days: int = 30
+    audit_compress: bool = True
     connect_timeout: int = 30
 
 
@@ -39,6 +41,8 @@ class ReceiverConfig:
     ftp_password: str = ""
     state_dir: Path = Path("/var/lib/diode-sync")
     audit_dir: Path = Path("/var/log/diode-sync")
+    audit_retain_days: int = 30
+    audit_compress: bool = True
     mirror_delete: bool = True
 
 
@@ -78,6 +82,8 @@ def load_sender_config(path: str | Path) -> SenderConfig:
         rescan_interval=int(data.get("rescan_interval", 86400)),
         state_dir=_as_path(data.get("state_dir"), "/var/lib/diode-sync"),
         audit_dir=_as_path(data.get("audit_dir"), "/var/log/diode-sync"),
+        audit_retain_days=int(data.get("audit_retain_days", 30)),
+        audit_compress=bool(data.get("audit_compress", True)),
         connect_timeout=int(ftp.get("connect_timeout", 30)),
     )
 
@@ -98,6 +104,8 @@ def load_receiver_config(path: str | Path) -> ReceiverConfig:
         ftp_password=password,
         state_dir=_as_path(data.get("state_dir"), "/var/lib/diode-sync"),
         audit_dir=_as_path(data.get("audit_dir"), "/var/log/diode-sync"),
+        audit_retain_days=int(data.get("audit_retain_days", 30)),
+        audit_compress=bool(data.get("audit_compress", True)),
         mirror_delete=bool(data.get("mirror_delete", True)),
     )
 
