@@ -1,0 +1,17 @@
+# 容器内目标目录固定挂载为 /data/dst
+dest_dir: /data/dst
+listen_host: 0.0.0.0
+listen_port: 21
+# PASV 通告地址：网闸右侧能访问的本机 IP
+public_ip: 192.168.2.10
+mirror_delete: true
+state_dir: /var/lib/diode-sync
+audit_dir: /var/log/diode-sync
+
+passive_ports:
+  start: 50000
+  end: 50100
+
+ftp:
+  user: diode
+  password_file: /run/secrets/ftp_password
