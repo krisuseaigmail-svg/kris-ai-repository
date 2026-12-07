@@ -4,6 +4,10 @@
 
 参考 [lftp](https://github.com/lavv17/lftp) 的 `mirror -R` 语义；FTP 服务端使用 [pyftpdlib](https://github.com/giampaolo/pyftpdlib)。Python 与依赖运行在 Docker 镜像内，离线安装包自带静态 Docker 引擎，可在裸 SUSE 15.6 上部署。
 
+**现场安装与联调请优先看 [INSTALL.md](INSTALL.md)**（先接收端、后推送端、验收与排障）。
+
+典型业务：设备约每 5 分钟向推送端推一批数据（总量约几 GB，多为小文件，含新增/覆盖/少量大文件），并会对自推文件做老化；本组件只负责推送端 → 接收端的严格镜像。
+
 ## 架构前提（默认：透明网闸）
 
 - 网闸对业务透明：推送端**只配置接收端 IP/端口**，不感知网闸。
@@ -71,43 +75,18 @@ chmod +x pack.sh
 
 ## 裸 SUSE 15.6 部署
 
-两端使用同一个压缩包。
+两端使用同一个压缩包。**务必先装接收端，再装推送端**。完整步骤、验收清单与排障见 [INSTALL.md](INSTALL.md)。
 
 ```bash
 tar -xzf diode-sync-1.0.0-sles15.6-x86_64.tar.gz
 cd diode-sync-1.0.0-sles15.6-x86_64
 cp site.env.example site.env
-# 编辑 site.env：FTP 账号密码、源/目标目录、RECEIVER_HOST（接收端 IP）
+# 编辑 site.env：FTP_PASSWORD、RECEIVER_HOST、源/目标目录
+sudo ./install.sh receiver   # 接收端
+sudo ./install.sh sender     # 推送端
 ```
 
-推送端：
-
-```bash
-sudo ./install.sh sender
-```
-
-接收端：
-
-```bash
-sudo ./install.sh receiver
-```
-
-安装脚本会：
-
-1. 若本机没有可用 Docker，安装包内静态引擎
-2. `docker load` 导入镜像
-3. 写入 `/etc/diode-sync/` 配置与密码文件
-4. 接收端尝试用 firewalld 放行 21 与被动端口段
-5. 先跑 `check`，成功后 `systemctl enable --now` 对应服务
-
-## 验收
-
-```bash
-systemctl status diode-sync-sender    # 或 diode-sync-receiver
-tail -n 20 /var/log/diode-sync/audit-*.csv
-# 两端目录对比（在可访问两端的环境）
-diff -rq /data/diode-source /data/diode-mirror
-```
+安装脚本会：缺 Docker 则装包内静态引擎 → `docker load` → 写 `/etc/diode-sync/` → 接收端尝试 firewalld 放行端口 → `check` → `systemctl enable --now`。
 
 ## 配置说明
 

@@ -33,18 +33,23 @@ cp "${ROOT}/deploy/diode-sync-sender.service" "${STAGE}/systemd/"
 cp "${ROOT}/deploy/diode-sync-receiver.service" "${STAGE}/systemd/"
 cp "${ROOT}/deploy/site.env.example" "${STAGE}/site.env.example"
 cp "${ROOT}/deploy/install.sh" "${STAGE}/install.sh"
+cp "${ROOT}/README.md" "${STAGE}/README.md"
+cp "${ROOT}/INSTALL.md" "${STAGE}/INSTALL.md"
+printf '%s\n' "${VERSION}" > "${STAGE}/VERSION"
 chmod +x "${STAGE}/install.sh"
-
-# 生成默认 site.env 模板副本提示
-cp "${STAGE}/site.env.example" "${STAGE}/site.env.example"
 
 ARCHIVE="${DIST}/${OUT_NAME}.tar.gz"
 tar -C "${DIST}" -czf "${ARCHIVE}" "${OUT_NAME}"
+(
+  cd "${DIST}"
+  sha256sum "${OUT_NAME}.tar.gz" > "${OUT_NAME}.tar.gz.sha256"
+)
 echo "==> 离线包已生成: ${ARCHIVE}"
-ls -lh "${ARCHIVE}"
+ls -lh "${ARCHIVE}" "${ARCHIVE}.sha256"
 echo
 echo "部署步骤:"
 echo "  1. 将压缩包拷到裸 SUSE 15.6"
 echo "  2. tar -xzf ${OUT_NAME}.tar.gz && cd ${OUT_NAME}"
-echo "  3. cp site.env.example site.env && 编辑 site.env"
-echo "  4. sudo ./install.sh sender   # 或 receiver"
+echo "  3. 阅读 INSTALL.md；cp site.env.example site.env && 编辑 site.env"
+echo "  4. sudo ./install.sh receiver   # 先接收端"
+echo "  5. sudo ./install.sh sender     # 再推送端"
