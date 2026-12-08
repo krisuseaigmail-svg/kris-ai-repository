@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#0f1419"/>
+<title>S08 Red Hat OpenShift Appliance / Disconnected · 交付洞察</title>
+<link rel="stylesheet" href="../styles.css"/>
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" class="icon-btn" aria-label="目录">目录</button>
+  <div class="brand">软硬一体交付洞察</div>
+  <a class="icon-btn" href="../index.html">首页</a>
+</header>
+<aside id="drawer" class="drawer" hidden>
+  <div class="drawer-head">
+    <strong>目录</strong>
+    <button id="closeBtn" class="icon-btn">关闭</button>
+  </div>
+  <div class="nav-group"><div class="nav-label">核心报告</div><a class="" href="home.html">软硬一体交付运营洞察包</a><a class="" href="summary.html">软硬一体交付管理洞察 — 总结报告</a><a class="" href="compare.html">多方案对比报告（假设可重建全流程）</a><a class="" href="terms.html">术语与对象模型（建议统一语言）</a></div><div class="nav-group"><div class="nav-label">方案一页纸</div><a class="" href="sch-A-工厂全预装.html">方案 A — 工厂全预装 CTO Soft</a><a class="" href="sch-B-裸机现场全装.html">方案 B — 裸机发货 + 现场全安装</a><a class="" href="sch-C-Appliance薄配置.html">方案 C — 通用 Appliance + 薄配置</a><a class="" href="sch-D-预配置中心.html">方案 D — 集团预配置中心</a><a class="" href="sch-E-混合基线.html">方案 E — 配置驱动混合态（推荐基线）</a></div><div class="nav-group"><div class="nav-label">原文件摘要</div><a class="" href="src-00-索引.html">原文件与参考资料索引</a><a class="" href="src-S01-Dell-Factory-Imaging.html">S01 Dell Configuration Services — Factory Imaging</a><a class="" href="src-S02-HP-ePic-Software-BOM-Patent.html">S02 HP/HPE — Software Integration &amp; Factory Deployment（专利）</a><a class="" href="src-S03-HPE-Factory-Express.html">S03 HPE Factory Express — Image Load &amp; Level 4</a><a class="" href="src-S04-Lenovo-Factory-Integrated.html">S04 Lenovo Factory Integrated / ProvisionNow</a><a class="" href="src-S05-IBM-Product-Customization.html">S05 IBM Product Customization Services</a><a class="" href="src-S06-Cisco-Programmable-Installer.html">S06 Cisco Programmable Installer（CX）</a><a class="" href="src-S07-Cisco-5G-Software-Delivery.html">S07 Cisco — Efficient Software Delivery Framework（5G）</a><a class="active" href="src-S08-RedHat-OpenShift-Appliance.html">S08 Red Hat OpenShift Appliance / Disconnected</a><a class="" href="src-S09-150pct-Modular-BOM.html">S09 150% / Modular / Super BOM + CPQ</a><a class="" href="src-S10-Huawei-iBOM-IPDCenter.html">S10 华为智能 BOM / IPDCenter 产品主数据</a><a class="" href="src-S11-NTIA-SBOM-Minimum-Elements.html">S11 NTIA — SBOM Minimum Elements</a><a class="" href="src-S12-Dell-Windchill-PLM.html">S12 Dell — Windchill 统一产品数据仓</a><a class="" href="src-S13-PLM-CTO-BOM-Home.html">S13 PLM in Standard vs CTO — BOM 配置归属</a><a class="" href="src-S14-HPE-CTO-BOM-Scale.html">S14 HPE CTO BOM 规模现实</a></div>
+</aside>
+<div id="mask" class="mask" hidden></div>
+<main class="content">
+  <article>
+    <h1>S08 Red Hat OpenShift Appliance / Disconnected</h1>
+<h2>出处</h2>
+<ul>
+<li>openshift/appliance User Guide<br />
+  https://github.com/openshift/appliance/blob/master/docs/user-guide.md</li>
+<li>OpenShift-based Appliance Builder（Customer Portal）<br />
+  https://access.redhat.com/articles/7065136</li>
+<li>Disconnected environments<br />
+  https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/html-single/disconnected_environments/index</li>
+</ul>
+<h2>一句话机制</h2>
+<p>在连通环境构建<strong>自包含通用磁盘镜像</strong>（含安装器与完整 release payload）；工厂/现场只做 <code>dd</code> 写入；<strong>集群特定配置</strong>用另制的 configuration ISO 注入——通用载荷与客户配置彻底分离。</p>
+<h2>三段场所模型</h2>
+<table>
+<thead>
+<tr>
+<th>场所</th>
+<th>动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lab</td>
+<td>构建 sparse raw 镜像（含 agentboot、agentdata 等分区）</td>
+</tr>
+<tr>
+<td>Factory</td>
+<td>将同一通用镜像写入多台同规格磁盘</td>
+</tr>
+<tr>
+<td>User site</td>
+<td>挂载 cluster configuration ISO，完成安装</td>
+</tr>
+</tbody>
+</table>
+<h2>设计要点</h2>
+<ul>
+<li>镜像对多集群可复用（同磁盘规格、同版本）</li>
+<li>断网安装不依赖外网与外部 registry</li>
+<li>现场只携带「差异配置」，不重复搬运巨型 payload（若已预置）</li>
+</ul>
+<h2>与本司问题映射</h2>
+<table>
+<thead>
+<tr>
+<th>本司痛点</th>
+<th>Red Hat 做法启示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>客户配置要在集团预配</td>
+<td><strong>预置通用运行时</strong>；客户差异尽量留在「薄配置层」</td>
+</tr>
+<tr>
+<td>软件出集团麻烦</td>
+<td>一次构建、多次复制；出站对象是标准 Appliance 工件 + 小配置包</td>
+</tr>
+<tr>
+<td>服务器台数因客而异</td>
+<td>硬件数量与软件 payload 版本解耦；按节点复制同一镜像</td>
+</tr>
+<tr>
+<td>研发直达服务</td>
+<td>服务交付的是已发布 Appliance 版本 + 项目 config，而不是现场从源码/制品库现捞</td>
+</tr>
+</tbody>
+</table>
+<h2>可复用设计点</h2>
+<ul>
+<li><strong>Golden Payload ≠ Customer Config</strong></li>
+<li>Lab 构建 / Factory 复制 / Site 配置 三阶段</li>
+<li>版本化、可校验的离线包（镜像/registry mirror）</li>
+</ul>
+  </article>
+  <footer class="foot">手机可直接阅读 · 浏览器菜单可「打印 / 存储为 PDF」</footer>
+</main>
+<script src="../app.js"></script>
+</body>
+</html>
