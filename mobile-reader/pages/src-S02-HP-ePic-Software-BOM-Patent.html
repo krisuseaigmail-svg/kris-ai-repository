@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#0f1419"/>
+<title>S02 HP/HPE — Software Integration &amp; Factory Deployment（专利） · 交付洞察</title>
+<link rel="stylesheet" href="../styles.css"/>
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" class="icon-btn" aria-label="目录">目录</button>
+  <div class="brand">软硬一体交付洞察</div>
+  <a class="icon-btn" href="../index.html">首页</a>
+</header>
+<aside id="drawer" class="drawer" hidden>
+  <div class="drawer-head">
+    <strong>目录</strong>
+    <button id="closeBtn" class="icon-btn">关闭</button>
+  </div>
+  <div class="nav-group"><div class="nav-label">核心报告</div><a class="" href="home.html">软硬一体交付运营洞察包</a><a class="" href="summary.html">软硬一体交付管理洞察 — 总结报告</a><a class="" href="compare.html">多方案对比报告（假设可重建全流程）</a><a class="" href="terms.html">术语与对象模型（建议统一语言）</a></div><div class="nav-group"><div class="nav-label">方案一页纸</div><a class="" href="sch-A-工厂全预装.html">方案 A — 工厂全预装 CTO Soft</a><a class="" href="sch-B-裸机现场全装.html">方案 B — 裸机发货 + 现场全安装</a><a class="" href="sch-C-Appliance薄配置.html">方案 C — 通用 Appliance + 薄配置</a><a class="" href="sch-D-预配置中心.html">方案 D — 集团预配置中心</a><a class="" href="sch-E-混合基线.html">方案 E — 配置驱动混合态（推荐基线）</a></div><div class="nav-group"><div class="nav-label">原文件摘要</div><a class="" href="src-00-索引.html">原文件与参考资料索引</a><a class="" href="src-S01-Dell-Factory-Imaging.html">S01 Dell Configuration Services — Factory Imaging</a><a class="active" href="src-S02-HP-ePic-Software-BOM-Patent.html">S02 HP/HPE — Software Integration &amp; Factory Deployment（专利）</a><a class="" href="src-S03-HPE-Factory-Express.html">S03 HPE Factory Express — Image Load &amp; Level 4</a><a class="" href="src-S04-Lenovo-Factory-Integrated.html">S04 Lenovo Factory Integrated / ProvisionNow</a><a class="" href="src-S05-IBM-Product-Customization.html">S05 IBM Product Customization Services</a><a class="" href="src-S06-Cisco-Programmable-Installer.html">S06 Cisco Programmable Installer（CX）</a><a class="" href="src-S07-Cisco-5G-Software-Delivery.html">S07 Cisco — Efficient Software Delivery Framework（5G）</a><a class="" href="src-S08-RedHat-OpenShift-Appliance.html">S08 Red Hat OpenShift Appliance / Disconnected</a><a class="" href="src-S09-150pct-Modular-BOM.html">S09 150% / Modular / Super BOM + CPQ</a><a class="" href="src-S10-Huawei-iBOM-IPDCenter.html">S10 华为智能 BOM / IPDCenter 产品主数据</a><a class="" href="src-S11-NTIA-SBOM-Minimum-Elements.html">S11 NTIA — SBOM Minimum Elements</a><a class="" href="src-S12-Dell-Windchill-PLM.html">S12 Dell — Windchill 统一产品数据仓</a><a class="" href="src-S13-PLM-CTO-BOM-Home.html">S13 PLM in Standard vs CTO — BOM 配置归属</a><a class="" href="src-S14-HPE-CTO-BOM-Scale.html">S14 HPE CTO BOM 规模现实</a></div>
+</aside>
+<div id="mask" class="mask" hidden></div>
+<main class="content">
+  <article>
+    <h1>S02 HP/HPE — Software Integration &amp; Factory Deployment（专利）</h1>
+<h2>出处</h2>
+<ul>
+<li>专利公开：US20120036049A1<br />
+  https://patents.google.com/patent/US20120036049A1/en</li>
+<li>USPTO PDF：https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20120036049</li>
+</ul>
+<h2>一句话机制</h2>
+<p>用「客户可见规划件（SKU/CTO 选项）」与「工程软件发布件」双层模型，生成 <strong>Series Software BOM</strong>，再锁定并产出工厂交付物（Image / Module / Installation Data），经 RIM 下发工厂。</p>
+<h2>关键对象模型</h2>
+<h3>双库推送</h3>
+<ul>
+<li><strong>DB Hero</strong>：客户可见软件数据（OS、CTO/BTO 选项、网站展示软件等）及 SKU。</li>
+<li><strong>ePic（综合全局库）</strong>：周期性接收 DB Hero 推送；同时管理客户不可见软件（驱动、补丁、工具等）。</li>
+</ul>
+<h3>工程检入</h3>
+<p>开发者/供应商/工程师将软件检入全局库，附带供工艺工具使用的元数据。</p>
+<h3>Series Software BOM</h3>
+<ul>
+<li>针对某 <strong>产品系列 / 语言 / 区域</strong> 的详细软件 BOM。</li>
+<li>包含可安装到该系列机器上的全部软件发布物（image、module），不是某一台配置的最终 BOM。</li>
+<li>由工程件目标信息、规划件-工程件关联、DB Hero 组件 BOM 自动生成，再人工处理例外。</li>
+<li>与恢复介质、安装数据合并，生成工厂 <strong>Installation Data File</strong>。</li>
+</ul>
+<h3>冻结与工厂下发</h3>
+<ol>
+<li>对特定 series/language/region <strong>冻结/锁定</strong> BOM。</li>
+<li>生成工厂交付物：software image、software modules、data。</li>
+<li>测试验证。</li>
+<li>Planner/PM 发 <strong>RIM（Release to Manufacturing）</strong>。</li>
+<li>自动生成安装数据文件；工厂下载最新文件与镜像/模块，剔除过期文件。</li>
+<li>车间系统把组件清单交给安装工具执行。</li>
+</ol>
+<h2>与本司问题映射</h2>
+<table>
+<thead>
+<tr>
+<th>本司痛点</th>
+<th>专利机制启示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P 件 / AI 件混乱</td>
+<td>显式拆分 <strong>Planning Part（可售/可订）</strong> 与 <strong>Engineering Part（可构建/可装）</strong></td>
+</tr>
+<tr>
+<td>软件进不了正式 BOM</td>
+<td>用 Series Software BOM 作为「系列级软件超级清单」，订单再解析为实例装载清单</td>
+</tr>
+<tr>
+<td>出包麻烦</td>
+<td>工厂消费的是锁定后的 Image/Module/IDF，而不是研发临时目录</td>
+</tr>
+<tr>
+<td>区域/语言/OS 变体</td>
+<td>用 series×language×region 维度管理，而不是为每个客户复制整棵 BOM</td>
+</tr>
+</tbody>
+</table>
+<h2>可复用设计点</h2>
+<ul>
+<li><strong>可见规划件 vs 工程发布件</strong> 解耦</li>
+<li><strong>系列级软件 BOM → 工厂安装数据包</strong> 两段式</li>
+<li><strong>锁定 → RTM/RIM → 工厂自动拉取</strong> 发布闸门</li>
+<li>例外用人工编辑 Series SW BOM，而不是绕开系统</li>
+</ul>
+  </article>
+  <footer class="foot">手机可直接阅读 · 浏览器菜单可「打印 / 存储为 PDF」</footer>
+</main>
+<script src="../app.js"></script>
+</body>
+</html>

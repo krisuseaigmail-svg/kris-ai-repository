@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#0f1419"/>
+<title>S09 150% / Modular / Super BOM + CPQ · 交付洞察</title>
+<link rel="stylesheet" href="../styles.css"/>
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" class="icon-btn" aria-label="目录">目录</button>
+  <div class="brand">软硬一体交付洞察</div>
+  <a class="icon-btn" href="../index.html">首页</a>
+</header>
+<aside id="drawer" class="drawer" hidden>
+  <div class="drawer-head">
+    <strong>目录</strong>
+    <button id="closeBtn" class="icon-btn">关闭</button>
+  </div>
+  <div class="nav-group"><div class="nav-label">核心报告</div><a class="" href="home.html">软硬一体交付运营洞察包</a><a class="" href="summary.html">软硬一体交付管理洞察 — 总结报告</a><a class="" href="compare.html">多方案对比报告（假设可重建全流程）</a><a class="" href="terms.html">术语与对象模型（建议统一语言）</a></div><div class="nav-group"><div class="nav-label">方案一页纸</div><a class="" href="sch-A-工厂全预装.html">方案 A — 工厂全预装 CTO Soft</a><a class="" href="sch-B-裸机现场全装.html">方案 B — 裸机发货 + 现场全安装</a><a class="" href="sch-C-Appliance薄配置.html">方案 C — 通用 Appliance + 薄配置</a><a class="" href="sch-D-预配置中心.html">方案 D — 集团预配置中心</a><a class="" href="sch-E-混合基线.html">方案 E — 配置驱动混合态（推荐基线）</a></div><div class="nav-group"><div class="nav-label">原文件摘要</div><a class="" href="src-00-索引.html">原文件与参考资料索引</a><a class="" href="src-S01-Dell-Factory-Imaging.html">S01 Dell Configuration Services — Factory Imaging</a><a class="" href="src-S02-HP-ePic-Software-BOM-Patent.html">S02 HP/HPE — Software Integration &amp; Factory Deployment（专利）</a><a class="" href="src-S03-HPE-Factory-Express.html">S03 HPE Factory Express — Image Load &amp; Level 4</a><a class="" href="src-S04-Lenovo-Factory-Integrated.html">S04 Lenovo Factory Integrated / ProvisionNow</a><a class="" href="src-S05-IBM-Product-Customization.html">S05 IBM Product Customization Services</a><a class="" href="src-S06-Cisco-Programmable-Installer.html">S06 Cisco Programmable Installer（CX）</a><a class="" href="src-S07-Cisco-5G-Software-Delivery.html">S07 Cisco — Efficient Software Delivery Framework（5G）</a><a class="" href="src-S08-RedHat-OpenShift-Appliance.html">S08 Red Hat OpenShift Appliance / Disconnected</a><a class="active" href="src-S09-150pct-Modular-BOM.html">S09 150% / Modular / Super BOM + CPQ</a><a class="" href="src-S10-Huawei-iBOM-IPDCenter.html">S10 华为智能 BOM / IPDCenter 产品主数据</a><a class="" href="src-S11-NTIA-SBOM-Minimum-Elements.html">S11 NTIA — SBOM Minimum Elements</a><a class="" href="src-S12-Dell-Windchill-PLM.html">S12 Dell — Windchill 统一产品数据仓</a><a class="" href="src-S13-PLM-CTO-BOM-Home.html">S13 PLM in Standard vs CTO — BOM 配置归属</a><a class="" href="src-S14-HPE-CTO-BOM-Scale.html">S14 HPE CTO BOM 规模现实</a></div>
+</aside>
+<div id="mask" class="mask" hidden></div>
+<main class="content">
+  <article>
+    <h1>S09 150% / Modular / Super BOM + CPQ</h1>
+<h2>出处</h2>
+<ul>
+<li>Tacton：What is the 150% BOM<br />
+  https://www.tacton.com/cpq-blog/what-is-the-150-percent-bom/</li>
+<li>DemystifyingPLM：What is a Modular BOM<br />
+  https://www.demystifyingplm.com/what-is-modular-bom</li>
+<li>Nora IPLM Configuration &amp; Variant Management<br />
+  https://www.noraplm.com/product/all-modules/configuration-and-variant-management/configuration-variant-management-software/</li>
+</ul>
+<h2>一句话机制</h2>
+<p>维护一份包含全部合法模块/选项/互斥件的 <strong>150%（Super/Modular）BOM</strong>；用配置规则从中解析出订单级 <strong>100% BOM</strong>。不给每个客户手工复制一棵完整 BOM。</p>
+<h2>结构分工</h2>
+<table>
+<thead>
+<tr>
+<th>对象</th>
+<th>归属</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>150% eBOM</td>
+<td>PLM/PDM</td>
+<td>工程可选项全集</td>
+</tr>
+<tr>
+<td>配置逻辑</td>
+<td>CPQ / CLM / PLM 规则</td>
+<td>约束、互斥、依赖、有效性</td>
+</tr>
+<tr>
+<td>150% mBOM</td>
+<td>制造工程</td>
+<td>工厂/工艺可选项全集</td>
+</tr>
+<tr>
+<td>100% 订单 BOM</td>
+<td>ERP/MES 消费</td>
+<td>本单实际采购/装配清单</td>
+</tr>
+</tbody>
+</table>
+<h2>关键原则</h2>
+<ul>
+<li>150% 中存在「永不在同一成品共存」的互斥件，这是正常的。</li>
+<li>变体 BOM 是<strong>派生结果</strong>，Modular BOM 才是权威结构。</li>
+<li>规则不同步到 CPQ，就会在销售端产生非法配置。</li>
+</ul>
+<h2>与本司问题映射</h2>
+<table>
+<thead>
+<tr>
+<th>本司痛点</th>
+<th>150% BOM 启示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每客户软件与服务器数量不同</td>
+<td>服务器数量、软件模块、许可证、服务包都是选项；订单解析生成实例</td>
+</tr>
+<tr>
+<td>BOM 只能 POC</td>
+<td>POC 应用 Early/试制视图；量产用受控 150%→100% 释放，而不是永远停在临时结构</td>
+</tr>
+<tr>
+<td>P 件 / AI 件</td>
+<td>在 150% 中按选项类管理；AI/软件模块可以是可配置选项节点</td>
+</tr>
+</tbody>
+</table>
+<h2>可复用设计点</h2>
+<ul>
+<li><strong>一个产品族一棵超级结构</strong>，而不是 N 个客户 N 棵树</li>
+<li>销售配置与工程规则同源</li>
+<li>软件模块作为配置特征进入 150%，落地为软件发布件或服务 SKU</li>
+</ul>
+  </article>
+  <footer class="foot">手机可直接阅读 · 浏览器菜单可「打印 / 存储为 PDF」</footer>
+</main>
+<script src="../app.js"></script>
+</body>
+</html>

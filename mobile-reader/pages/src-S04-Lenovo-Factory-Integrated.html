@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#0f1419"/>
+<title>S04 Lenovo Factory Integrated / ProvisionNow · 交付洞察</title>
+<link rel="stylesheet" href="../styles.css"/>
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" class="icon-btn" aria-label="目录">目录</button>
+  <div class="brand">软硬一体交付洞察</div>
+  <a class="icon-btn" href="../index.html">首页</a>
+</header>
+<aside id="drawer" class="drawer" hidden>
+  <div class="drawer-head">
+    <strong>目录</strong>
+    <button id="closeBtn" class="icon-btn">关闭</button>
+  </div>
+  <div class="nav-group"><div class="nav-label">核心报告</div><a class="" href="home.html">软硬一体交付运营洞察包</a><a class="" href="summary.html">软硬一体交付管理洞察 — 总结报告</a><a class="" href="compare.html">多方案对比报告（假设可重建全流程）</a><a class="" href="terms.html">术语与对象模型（建议统一语言）</a></div><div class="nav-group"><div class="nav-label">方案一页纸</div><a class="" href="sch-A-工厂全预装.html">方案 A — 工厂全预装 CTO Soft</a><a class="" href="sch-B-裸机现场全装.html">方案 B — 裸机发货 + 现场全安装</a><a class="" href="sch-C-Appliance薄配置.html">方案 C — 通用 Appliance + 薄配置</a><a class="" href="sch-D-预配置中心.html">方案 D — 集团预配置中心</a><a class="" href="sch-E-混合基线.html">方案 E — 配置驱动混合态（推荐基线）</a></div><div class="nav-group"><div class="nav-label">原文件摘要</div><a class="" href="src-00-索引.html">原文件与参考资料索引</a><a class="" href="src-S01-Dell-Factory-Imaging.html">S01 Dell Configuration Services — Factory Imaging</a><a class="" href="src-S02-HP-ePic-Software-BOM-Patent.html">S02 HP/HPE — Software Integration &amp; Factory Deployment（专利）</a><a class="" href="src-S03-HPE-Factory-Express.html">S03 HPE Factory Express — Image Load &amp; Level 4</a><a class="active" href="src-S04-Lenovo-Factory-Integrated.html">S04 Lenovo Factory Integrated / ProvisionNow</a><a class="" href="src-S05-IBM-Product-Customization.html">S05 IBM Product Customization Services</a><a class="" href="src-S06-Cisco-Programmable-Installer.html">S06 Cisco Programmable Installer（CX）</a><a class="" href="src-S07-Cisco-5G-Software-Delivery.html">S07 Cisco — Efficient Software Delivery Framework（5G）</a><a class="" href="src-S08-RedHat-OpenShift-Appliance.html">S08 Red Hat OpenShift Appliance / Disconnected</a><a class="" href="src-S09-150pct-Modular-BOM.html">S09 150% / Modular / Super BOM + CPQ</a><a class="" href="src-S10-Huawei-iBOM-IPDCenter.html">S10 华为智能 BOM / IPDCenter 产品主数据</a><a class="" href="src-S11-NTIA-SBOM-Minimum-Elements.html">S11 NTIA — SBOM Minimum Elements</a><a class="" href="src-S12-Dell-Windchill-PLM.html">S12 Dell — Windchill 统一产品数据仓</a><a class="" href="src-S13-PLM-CTO-BOM-Home.html">S13 PLM in Standard vs CTO — BOM 配置归属</a><a class="" href="src-S14-HPE-CTO-BOM-Scale.html">S14 HPE CTO BOM 规模现实</a></div>
+</aside>
+<div id="mask" class="mask" hidden></div>
+<main class="content">
+  <article>
+    <h1>S04 Lenovo Factory Integrated / ProvisionNow</h1>
+<h2>出处</h2>
+<ul>
+<li>Factory Integrated Services<br />
+  https://www.lenovo.com/us/en/services/deployment-services/factory-integrated-services/</li>
+<li>Imaging Flyer<br />
+  https://static.lenovo.com/na/services/pdfs/4390_Cloud_Imaging_Flyer_FINAL_High_Res.pdf</li>
+<li>ProvisionNow Configuration Brochure<br />
+  https://techtoday.lenovo.com/sites/default/files/2026-03/provision-now-configuration-brochure-ww-en.pdf</li>
+<li>Imaging &amp; First Boot<br />
+  https://static.lenovo.com/na/services/pdfs/fact-encryp.pdf</li>
+</ul>
+<h2>一句话机制</h2>
+<p>30+ 工厂定制选项（镜像、固件、RAID、资产标签、机柜集成等）；通过云门户提交镜像 → 兼容性校验 → 客户批准 → 下发制造装载；部分首启动作可在工厂完成。</p>
+<h2>Quick Image 流程</h2>
+<ol>
+<li>客户上传自建镜像，或由 Lenovo 代建</li>
+<li>Lenovo 校验与硬件兼容性</li>
+<li>放入云门户供客户批准</li>
+<li>批准后下发制造，出厂前装载</li>
+</ol>
+<h2>能力分层（摘要）</h2>
+<ul>
+<li><strong>No-Test Image Load</strong>：按原样装载，仅验证可启动</li>
+<li><strong>Essential Image Load</strong>：仅 OS+驱动</li>
+<li><strong>Pro / Ultra Imaging</strong>：脚本、版本、语言、完整定制</li>
+<li><strong>First Boot Services</strong>：Sysprep、驱动、杀毒、加密、加域等前移工厂</li>
+</ul>
+<h2>与本司问题映射</h2>
+<table>
+<thead>
+<tr>
+<th>本司痛点</th>
+<th>Lenovo 做法启示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>软件包出集团审批重</td>
+<td>用「受控门户 + 批准门禁」替代邮件/U 盘；批准即授权制造消费</td>
+</tr>
+<tr>
+<td>客户差异</td>
+<td>选项目录化；镜像版本化管理</td>
+</tr>
+<tr>
+<td>现场时间紧</td>
+<td>First Boot 把可标准化的上电步骤工厂化</td>
+</tr>
+</tbody>
+</table>
+<h2>可复用设计点</h2>
+<ul>
+<li><strong>镜像生命周期</strong>：上传 → 校验 → 批准 → 制造引用 → 复用</li>
+<li><strong>测试深度可选项</strong>（No-Test / Essential / Full）控制成本与风险</li>
+<li>工厂服务与硬件订单解耦计价</li>
+</ul>
+  </article>
+  <footer class="foot">手机可直接阅读 · 浏览器菜单可「打印 / 存储为 PDF」</footer>
+</main>
+<script src="../app.js"></script>
+</body>
+</html>

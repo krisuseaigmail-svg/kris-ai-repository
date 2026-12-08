@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#0f1419"/>
+<title>S06 Cisco Programmable Installer（CX） · 交付洞察</title>
+<link rel="stylesheet" href="../styles.css"/>
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" class="icon-btn" aria-label="目录">目录</button>
+  <div class="brand">软硬一体交付洞察</div>
+  <a class="icon-btn" href="../index.html">首页</a>
+</header>
+<aside id="drawer" class="drawer" hidden>
+  <div class="drawer-head">
+    <strong>目录</strong>
+    <button id="closeBtn" class="icon-btn">关闭</button>
+  </div>
+  <div class="nav-group"><div class="nav-label">核心报告</div><a class="" href="home.html">软硬一体交付运营洞察包</a><a class="" href="summary.html">软硬一体交付管理洞察 — 总结报告</a><a class="" href="compare.html">多方案对比报告（假设可重建全流程）</a><a class="" href="terms.html">术语与对象模型（建议统一语言）</a></div><div class="nav-group"><div class="nav-label">方案一页纸</div><a class="" href="sch-A-工厂全预装.html">方案 A — 工厂全预装 CTO Soft</a><a class="" href="sch-B-裸机现场全装.html">方案 B — 裸机发货 + 现场全安装</a><a class="" href="sch-C-Appliance薄配置.html">方案 C — 通用 Appliance + 薄配置</a><a class="" href="sch-D-预配置中心.html">方案 D — 集团预配置中心</a><a class="" href="sch-E-混合基线.html">方案 E — 配置驱动混合态（推荐基线）</a></div><div class="nav-group"><div class="nav-label">原文件摘要</div><a class="" href="src-00-索引.html">原文件与参考资料索引</a><a class="" href="src-S01-Dell-Factory-Imaging.html">S01 Dell Configuration Services — Factory Imaging</a><a class="" href="src-S02-HP-ePic-Software-BOM-Patent.html">S02 HP/HPE — Software Integration &amp; Factory Deployment（专利）</a><a class="" href="src-S03-HPE-Factory-Express.html">S03 HPE Factory Express — Image Load &amp; Level 4</a><a class="" href="src-S04-Lenovo-Factory-Integrated.html">S04 Lenovo Factory Integrated / ProvisionNow</a><a class="" href="src-S05-IBM-Product-Customization.html">S05 IBM Product Customization Services</a><a class="active" href="src-S06-Cisco-Programmable-Installer.html">S06 Cisco Programmable Installer（CX）</a><a class="" href="src-S07-Cisco-5G-Software-Delivery.html">S07 Cisco — Efficient Software Delivery Framework（5G）</a><a class="" href="src-S08-RedHat-OpenShift-Appliance.html">S08 Red Hat OpenShift Appliance / Disconnected</a><a class="" href="src-S09-150pct-Modular-BOM.html">S09 150% / Modular / Super BOM + CPQ</a><a class="" href="src-S10-Huawei-iBOM-IPDCenter.html">S10 华为智能 BOM / IPDCenter 产品主数据</a><a class="" href="src-S11-NTIA-SBOM-Minimum-Elements.html">S11 NTIA — SBOM Minimum Elements</a><a class="" href="src-S12-Dell-Windchill-PLM.html">S12 Dell — Windchill 统一产品数据仓</a><a class="" href="src-S13-PLM-CTO-BOM-Home.html">S13 PLM in Standard vs CTO — BOM 配置归属</a><a class="" href="src-S14-HPE-CTO-BOM-Scale.html">S14 HPE CTO BOM 规模现实</a></div>
+</aside>
+<div id="mask" class="mask" hidden></div>
+<main class="content">
+  <article>
+    <h1>S06 Cisco Programmable Installer（CX）</h1>
+<h2>出处</h2>
+<ul>
+<li>Use the Programmable Installer<br />
+  https://www.cisco.com/c/en/us/support/docs/cx/cx-cloud/cx225819-programmable-installer.html</li>
+</ul>
+<h2>一句话机制</h2>
+<p>用 YAML <strong>规格（intent）</strong> 描述拓扑/版本/平台/授权；控制面负责 <strong>打包 → 验包 → 编排安装</strong>；自动化面（Ansible）执行；支持在线与 air-gapped。</p>
+<h2>分层架构</h2>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Specification</td>
+<td>拓扑、版本、平台、路径、entitlements</td>
+</tr>
+<tr>
+<td>Control plane</td>
+<td>打包、bundle 校验、vault、校验驱动、编排 CLI</td>
+</tr>
+<tr>
+<td>Automation plane</td>
+<td>主机准备、K8s 生命周期、产品安装与 Day-1 配置</td>
+</tr>
+<tr>
+<td>Artifacts</td>
+<td>二进制、镜像、charts、OVA、tarball</td>
+</tr>
+</tbody>
+</table>
+<h2>端到端数据流</h2>
+<ol>
+<li><strong>Package</strong>：下载/暂存工件，可选打成可离线传输的 tarball  </li>
+<li><strong>Verify</strong>：解析 spec，解析期望工件（含平台过滤与 entitlement），报告 ready / missing  </li>
+<li><strong>Deploy</strong>：spec + vault 驱动 playbook，对 engagement 派生的 inventory 执行</li>
+</ol>
+<h2>对交付组织的价值（原文意图）</h2>
+<ul>
+<li>减少手工</li>
+<li>在长时安装前尽早暴露缺包/错配</li>
+<li>跨产品拓扑标准化自动化，同时保留环境参数化</li>
+</ul>
+<h2>与本司问题映射</h2>
+<table>
+<thead>
+<tr>
+<th>本司痛点</th>
+<th>Cisco 做法启示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>研发直达服务/现场</td>
+<td>「发布物」= <strong>可验证的安装包 + 声明式规格</strong>，服务工程师只消费 verify 通过的 bundle</td>
+</tr>
+<tr>
+<td>客户现场网络受限</td>
+<td>原生支持 air-gap 传输与安装</td>
+</tr>
+<tr>
+<td>客户配置差异</td>
+<td>通用工件 + 每客户/每项目 spec（intent），而不是每客一个不可复用镜像</td>
+</tr>
+<tr>
+<td>出包难质检</td>
+<td><strong>验包门禁</strong>作为服务开工条件</td>
+</tr>
+</tbody>
+</table>
+<h2>可复用设计点</h2>
+<ul>
+<li>Intent 与 Artifact 分离</li>
+<li>Install 前强制 <code>verify-bundle</code></li>
+<li>多应用组合打包（如 CNC+NSO）</li>
+<li>Secrets 与规格分离（vault）</li>
+</ul>
+  </article>
+  <footer class="foot">手机可直接阅读 · 浏览器菜单可「打印 / 存储为 PDF」</footer>
+</main>
+<script src="../app.js"></script>
+</body>
+</html>
