@@ -1,0 +1,1772 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="theme-color" content="#0f1419"/>
+<title>软硬一体交付洞察 · 手机全文</title>
+<style>
+:root{--bg:#0f1419;--panel:#171d25;--text:#e8eef5;--muted:#9aa7b5;--line:#2a3440;--accent:#5b9fd4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;line-height:1.65}
+.top{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;padding:12px 14px;background:rgba(15,20,25,.94);border-bottom:1px solid var(--line)}
+.brand{font-weight:650;flex:1}.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;padding:8px 12px;text-decoration:none;font-size:14px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 60px}
+.hero h1{font-size:1.6rem;margin:0 0 8px}.lead{color:var(--muted)}
+.toc{display:grid;gap:8px;margin:18px 0 28px}.toc a{color:var(--accent);text-decoration:none;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.sec{padding:8px 0 24px;border-top:1px solid var(--line);margin-top:18px}
+h1{font-size:1.45rem}h2{font-size:1.15rem;margin-top:24px}h3{font-size:1.02rem}
+pre,code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86rem}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;overflow:auto}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:8px 10px;background:var(--panel);vertical-align:top}
+th{background:#202937}#drawer{display:none;position:fixed;inset:0 auto 0 0;width:min(82vw,320px);background:var(--panel);border-right:1px solid var(--line);padding:14px;overflow:auto;z-index:20}
+#mask{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:10}
+#drawer.open,#mask.open{display:block}
+#drawer .toc a{display:block}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="btn" href="#toc" id="menuBtn">目录</a>
+  <div class="brand">软硬一体交付洞察</div>
+  <a class="btn" href="#top">顶部</a>
+</header>
+<div id="mask"></div>
+<aside id="drawer"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><strong>目录</strong><a class="btn" href="#" id="closeBtn">关闭</a></div><div class="toc"><a href="#sec-0">软硬一体交付管理洞察 — 总结报告</a><a href="#sec-1">多方案对比报告（假设可重建全流程）</a><a href="#sec-2">术语与对象模型（建议统一语言）</a><a href="#sec-3">方案 A — 工厂全预装 CTO Soft</a><a href="#sec-4">方案 B — 裸机发货 + 现场全安装</a><a href="#sec-5">方案 C — 通用 Appliance + 薄配置</a><a href="#sec-6">方案 D — 集团预配置中心</a><a href="#sec-7">方案 E — 配置驱动混合态（推荐基线）</a><a href="#sec-8">原文件与参考资料索引</a><a href="#sec-9">S01 Dell Configuration Services — Factory Imaging</a><a href="#sec-10">S02 HP/HPE — Software Integration &amp; Factory Deployment（专利）</a><a href="#sec-11">S03 HPE Factory Express — Image Load &amp; Level 4</a><a href="#sec-12">S04 Lenovo Factory Integrated / ProvisionNow</a><a href="#sec-13">S05 IBM Product Customization Services</a><a href="#sec-14">S06 Cisco Programmable Installer（CX）</a><a href="#sec-15">S07 Cisco — Efficient Software Delivery Framework（5G）</a><a href="#sec-16">S08 Red Hat OpenShift Appliance / Disconnected</a><a href="#sec-17">S09 150% / Modular / Super BOM + CPQ</a><a href="#sec-18">S10 华为智能 BOM / IPDCenter 产品主数据</a><a href="#sec-19">S11 NTIA — SBOM Minimum Elements</a><a href="#sec-20">S12 Dell — Windchill 统一产品数据仓</a><a href="#sec-21">S13 PLM in Standard vs CTO — BOM 配置归属</a><a href="#sec-22">S14 HPE CTO BOM 规模现实</a></div></aside>
+<main class="wrap" id="top">
+  <section class="hero">
+    <p style="color:var(--accent);margin:0 0 8px;font-size:13px">手机单页全文 · 无需 Publish</p>
+    <h1>服务器集群 + 软件交付重建指南</h1>
+    <p class="lead">推荐方案 E（4.55）：150% BOM + 软件双件号 + 服务 SKU 路由。可直接用手机浏览器打开本页。</p>
+  </section>
+  <h2 id="toc">目录</h2>
+  <div class="toc"><a href="#sec-0">软硬一体交付管理洞察 — 总结报告</a><a href="#sec-1">多方案对比报告（假设可重建全流程）</a><a href="#sec-2">术语与对象模型（建议统一语言）</a><a href="#sec-3">方案 A — 工厂全预装 CTO Soft</a><a href="#sec-4">方案 B — 裸机发货 + 现场全安装</a><a href="#sec-5">方案 C — 通用 Appliance + 薄配置</a><a href="#sec-6">方案 D — 集团预配置中心</a><a href="#sec-7">方案 E — 配置驱动混合态（推荐基线）</a><a href="#sec-8">原文件与参考资料索引</a><a href="#sec-9">S01 Dell Configuration Services — Factory Imaging</a><a href="#sec-10">S02 HP/HPE — Software Integration &amp; Factory Deployment（专利）</a><a href="#sec-11">S03 HPE Factory Express — Image Load &amp; Level 4</a><a href="#sec-12">S04 Lenovo Factory Integrated / ProvisionNow</a><a href="#sec-13">S05 IBM Product Customization Services</a><a href="#sec-14">S06 Cisco Programmable Installer（CX）</a><a href="#sec-15">S07 Cisco — Efficient Software Delivery Framework（5G）</a><a href="#sec-16">S08 Red Hat OpenShift Appliance / Disconnected</a><a href="#sec-17">S09 150% / Modular / Super BOM + CPQ</a><a href="#sec-18">S10 华为智能 BOM / IPDCenter 产品主数据</a><a href="#sec-19">S11 NTIA — SBOM Minimum Elements</a><a href="#sec-20">S12 Dell — Windchill 统一产品数据仓</a><a href="#sec-21">S13 PLM in Standard vs CTO — BOM 配置归属</a><a href="#sec-22">S14 HPE CTO BOM 规模现实</a></div>
+  <section class="sec"><h1 id="sec-0">软硬一体交付管理洞察 — 总结报告</h1>
+<p><strong>主题</strong>：服务器集群 + 软件产品，在集团 PDM/供应链体系下如何支撑「研发直达服务、客户现场部署」，并消化客户差异化预配置。<br />
+<strong>假设</strong>：现有流程可推动重建（非小修小补）。<br />
+<strong>依据</strong>：Dell / HPE / Lenovo / IBM / Cisco / Red Hat / 华为公开实践与 NTIA SBOM 等；详见 <code>sources/</code>。<br />
+<strong>日期</strong>：2026-03-08（Asia/Shanghai）</p>
+<hr />
+<h2>1. 问题画像（把「走不通」说清楚）</h2>
+<h3>1.1 业务事实</h3>
+<ul>
+<li>交付物是 <strong>硬件集群规模可变 + 软件组合可变</strong> 的解决方案，不是单一标准机。</li>
+<li>集团用 PDM 贯通采购、制造、研发、服务；物料存在 <strong>P 件 / AI 件</strong> 等分类。</li>
+<li>客户要求不同 → 软件包、服务器台数、预配置内容都不同。</li>
+<li>现实中 <strong>BOM 长期停在 POC</strong>：正式件号/量产视图进不去或进了也驱动不了下游。</li>
+<li>目标态希望 <strong>研发成果直接被服务使用并在客户现场安装</strong>；同时集团对「软件包出域」管控严，部分客户又希望在集团内先预配置。</li>
+</ul>
+<h3>1.2 根因判断（不是单一系统问题）</h3>
+<table>
+<thead>
+<tr>
+<th>根因</th>
+<th>表现</th>
+<th>业界对照</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>用「标准制造 BOM」承载「解决方案配置」</td>
+<td>一客一树、临时件横飞、只能 POC</td>
+<td>CTO 应用 150% BOM + 配置规则（S09/S13）</td>
+</tr>
+<tr>
+<td>软件没有「可售规划件 / 可构建工程件」双身份</td>
+<td>研发目录≠订单≠工厂≠现场</td>
+<td>HP Series Software BOM + Planning/Engineering Part（S02）</td>
+</tr>
+<tr>
+<td>定制复杂度没有产品化</td>
+<td>全往物料主数据里塞</td>
+<td>Dell/HPE/Lenovo/IBM 用工厂服务 SKU 吸收定制（S01/S03/S04/S05）</td>
+</tr>
+<tr>
+<td>通用载荷与客户配置未分离</td>
+<td>每个客户打巨型包，出域极痛</td>
+<td>Red Hat Appliance + Config ISO（S08）；Cisco Intent+Artifacts（S06）</td>
+</tr>
+<tr>
+<td>缺少发布闸门与验包</td>
+<td>服务不敢直接拿研发包</td>
+<td>First Article、RIM、verify-bundle、SBOM（S01/S02/S06/S11）</td>
+</tr>
+<tr>
+<td>Early/量产视图未合法并存</td>
+<td>POC 无法晋级，又无法废弃</td>
+<td>华为 Early/试制/量产多视图（S10）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一句话</strong>：当前机制把「变异配置、软件发布、出域合规、现场安装」四件不同的事，压进了同一条硬件量产 BOM 通道。</p>
+<hr />
+<h2>2. 业界大厂在解决什么问题</h2>
+<p>大厂并不消灭客户差异，而是把差异拆到四条管线：</p>
+<pre><code class="language-text">① 产品族配置定义（150% + 规则）
+② 软件工程发布（工程件 → 锁定 → 工厂/介质交付物）
+③ 订单履行（100% 软硬清单 + 服务 SKU）
+④ 现场/近现场部署（验包安装 + 实例基线回写）
+</code></pre>
+<h3>2.1 模式 A — 工厂预装 / Factory Express（Dell、HPE、Lenovo、IBM）</h3>
+<ul>
+<li>适用：到货即用、客户镜像相对稳定、出厂合规可做。</li>
+<li>要点：Spec 立项 → 镜像校验 → 首件 → 工厂装载；定制以 <strong>服务行项目</strong> 存在。</li>
+<li>局限：集群软件拓扑复杂、频繁变更、强断网多节点编排时，工厂预装不够。</li>
+</ul>
+<h3>2.2 模式 B — 系列软件 BOM + 工厂安装数据（HP 专利范式）</h3>
+<ul>
+<li>适用：同一产品系列有大量 OS/语言/区域/模块组合。</li>
+<li>要点：Planning Part 对客户可见；Engineering Part 进综合库；Series SW BOM 冻结后出 Image/Module/IDF；RIM 下发工厂。</li>
+<li>局限：偏「单机/系列预装」；对多节点集群编排需叠加模式 C/D。</li>
+</ul>
+<h3>2.3 模式 C — 通用 Appliance + 薄配置（Red Hat）</h3>
+<ul>
+<li>适用：软件栈重、客户现场常断网、节点数弹性大。</li>
+<li>要点：Lab 构建通用 payload；Factory/仓储备份复制；现场只注入配置 ISO/规格。</li>
+<li>与目标「研发→服务」高度同构：服务领取的是<strong>已发布版本工件</strong>，不是现场编译。</li>
+</ul>
+<h3>2.4 模式 D — 规格驱动安装器（Cisco Programmable Installer / Manifest）</h3>
+<ul>
+<li>适用：多产品组合、要自动化、要安装前发现缺件。</li>
+<li>要点：YAML intent + artifacts；package → verify → deploy；支持 air-gap。</li>
+<li>直接回答「研发包如何被服务安全消费」。</li>
+</ul>
+<h3>2.5 模式 E — 主数据多视图 + 变更闭环（华为 iBOM/IPD）</h3>
+<ul>
+<li>适用：强集团管控、必须进 PDM。</li>
+<li>要点：Part 分类、Early/试制/量产视图、权限按生命周期、变更影响分析。</li>
+<li>解决「POC 非法」与「量产过严」之间的制度缝。</li>
+</ul>
+<hr />
+<h2>3. 对标映射：本司诉求 × 业界构件</h2>
+<table>
+<thead>
+<tr>
+<th>本司诉求</th>
+<th>应建设的构件</th>
+<th>主要参照</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>客户软硬件数量不同</td>
+<td>150% BOM + CPQ/配置器 → 订单 100% BOM</td>
+<td>S09, S13, S14</td>
+</tr>
+<tr>
+<td>BOM 不要永远 POC</td>
+<td>Early/试制/量产多视图 + 晋级门禁</td>
+<td>S10</td>
+</tr>
+<tr>
+<td>研发直达服务</td>
+<td>软件发布目录 + Manifest/Bundle + verify</td>
+<td>S06, S07, S08</td>
+</tr>
+<tr>
+<td>软件出集团麻烦</td>
+<td>受控发布仓、导出合规、许可门禁、签名校验</td>
+<td>S01, S11, S12</td>
+</tr>
+<tr>
+<td>集团内预配置</td>
+<td>预配置中心（近工厂）服务 SKU：装镜像/改固件/烧配置</td>
+<td>S03, S04, S05</td>
+</tr>
+<tr>
+<td>现场安装</td>
+<td>断网包 + 声明式安装器 + 实例基线回写</td>
+<td>S06, S08</td>
+</tr>
+<tr>
+<td>P/AI 件治理</td>
+<td>AI 仅 Early；晋级为 P 或关闭；软件规划件/工程件分离</td>
+<td>S02, S10</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4. 目标运营蓝图（重建后的主干）</h2>
+<h3>4.1 主数据</h3>
+<ol>
+<li><strong>产品族 150% 结构</strong>（硬件模块、软件功能模块、许可证、服务包）。  </li>
+<li><strong>软件工程发布库</strong>（版本、SBOM、校验和、兼容矩阵、发布状态）。  </li>
+<li><strong>规划件目录</strong>（可售软件套件/订阅 ↔ 工程发布映射）。  </li>
+<li><strong>服务 SKU 目录</strong>（工厂预装、集团预配置、现场部署、验收）。  </li>
+</ol>
+<h3>4.2 订单到履约</h3>
+<pre><code class="language-text">需求/投标
+  → CPQ 选配（合法性校验）
+  → 生成订单 100%：硬件行 + 软件规划件 + 服务 SKU
+  → 硬件走采购/制造
+  → 软件走「发布包解析」：Golden Payload 版本 + Overlay 任务
+  → 若订了预配置：预配置中心执行并产出预配置基线
+  → 服务领取 Bundle（verify 通过）赴现场
+  → 回写 As-Maintained 实例 BOM
+</code></pre>
+<h3>4.3 三个「包」必须分开</h3>
+<table>
+<thead>
+<tr>
+<th>包</th>
+<th>内容</th>
+<th>变更频率</th>
+<th>出域策略</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Golden Payload</td>
+<td>通用软件栈</td>
+<td>按版本发布</td>
+<td>一次审批，多次复用</td>
+</tr>
+<tr>
+<td>Customer Overlay</td>
+<td>拓扑/IP/许可/特性</td>
+<td>每项目</td>
+<td>小包快速审批</td>
+</tr>
+<tr>
+<td>Hardware Set</td>
+<td>服务器与配件</td>
+<td>每订单</td>
+<td>标准供应链</td>
+</tr>
+</tbody>
+</table>
+<p>当前痛点往往是把三包打成一个「客户大包」，导致每次出域都像首次。</p>
+<hr />
+<h2>5. 组织与制度要点（流程重建不可省略）</h2>
+<ol>
+<li><strong>明确 BOM 配置归属</strong>：规则与 150% 在 PLM 还是 CPQ/ERP（S13）——写成决策，避免三不管。  </li>
+<li><strong>发布经理角色</strong>：有权锁定 Series/Manifest，对制造与服务是唯一软件来源。  </li>
+<li><strong>禁止「邮件发安装包」</strong>：只允许从发布仓按订单授权下载。  </li>
+<li><strong>AI 件 SLA</strong>：超期未晋级自动冻结；POC 项目关闭必须处置临时件。  </li>
+<li><strong>服务验收以验包+基线为准</strong>：不以「人到现场」为完成定义。  </li>
+</ol>
+<hr />
+<h2>6. 结论与推荐方向（摘要）</h2>
+<p>在「可重建全流程」前提下，业界可收敛的最优形态不是单一「工厂预装」或单一「现场安装」，而是：</p>
+<blockquote>
+<p><strong>150% 配置主数据 + 软件双件号发布 +（可选）预配置服务 SKU + 规格化离线部署包</strong>。</p>
+</blockquote>
+<p>详细五方案对比、打分与分期见 <a href="./02-多方案对比报告.md">02-多方案对比报告.md</a>。</p>
+<hr />
+<h2>7. 原文件包</h2>
+<p>完整 14 份原文件摘要见 <a href="./sources/00-索引.md">sources/00-索引.md</a>。</p></section><section class="sec"><h1 id="sec-1">多方案对比报告（假设可重建全流程）</h1>
+<p><strong>前提</strong>：集团内采购/制造/研发/服务流程与 PDM/ERP/仓库策略均可重新设计；目标是支撑客户差异化的服务器集群 + 软件交付，并使研发发布可被服务直接用于客户现场部署。<br />
+<strong>日期</strong>：2026-03-08（Asia/Shanghai）</p>
+<hr />
+<h2>1. 方案全集</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>方案名</th>
+<th>一句话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>工厂全预装 CTO Soft</td>
+<td>客户差异尽量在工厂装进磁盘后出货</td>
+</tr>
+<tr>
+<td>B</td>
+<td>裸机发货 + 现场全安装</td>
+<td>硬件标准出厂；软件完全由服务在客户现场部署</td>
+</tr>
+<tr>
+<td>C</td>
+<td>通用 Appliance + 薄配置</td>
+<td>发布通用载荷；工厂可复制磁盘；现场只注入配置</td>
+</tr>
+<tr>
+<td>D</td>
+<td>集团预配置中心（Staging）</td>
+<td>硬件入预配置仓，完成镜像/集群联调后再发运或上门</td>
+</tr>
+<tr>
+<td>E</td>
+<td>配置驱动混合态（推荐基线）</td>
+<td>150%+CPQ + 双件号软件发布 + 可选工厂/预配置 SKU + 规格化现场安装器</td>
+</tr>
+</tbody>
+</table>
+<p>各方案流程一页纸见 <code>schemes/A</code>–<code>schemes/E</code>。</p>
+<hr />
+<h2>2. 评价维度与权重</h2>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>权重</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>客户差异消化能力</td>
+<td>20%</td>
+<td>软件组合、节点数、预配置深度</td>
+</tr>
+<tr>
+<td>研发→服务直达</td>
+<td>20%</td>
+<td>少搬运、少二次解释、可验包</td>
+</tr>
+<tr>
+<td>出集团/合规可控</td>
+<td>15%</td>
+<td>导出、许可、审计、防私下传包</td>
+</tr>
+<tr>
+<td>与供应链/PDM 亲和</td>
+<td>15%</td>
+<td>能否进正式件号与计划，告别永久 POC</td>
+</tr>
+<tr>
+<td>交付周期</td>
+<td>10%</td>
+<td>订单到可用</td>
+</tr>
+<tr>
+<td>质量与可回滚</td>
+<td>10%</td>
+<td>首件、版本、实例基线</td>
+</tr>
+<tr>
+<td>建置复杂度</td>
+<td>10%</td>
+<td>IT/组织改造量（越高分表示越易建）</td>
+</tr>
+</tbody>
+</table>
+<p>评分 1–5，5 最好。建置复杂度列：5=易，1=难。</p>
+<hr />
+<h2>3. 评分表</h2>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>A 工厂预装</th>
+<th>B 现场全装</th>
+<th>C Appliance</th>
+<th>D 预配置中心</th>
+<th>E 混合基线</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>客户差异消化</td>
+<td>3</td>
+<td>5</td>
+<td>4</td>
+<td>5</td>
+<td>5</td>
+</tr>
+<tr>
+<td>研发→服务直达</td>
+<td>2</td>
+<td>4</td>
+<td>5</td>
+<td>3</td>
+<td>5</td>
+</tr>
+<tr>
+<td>出集团合规</td>
+<td>4</td>
+<td>2</td>
+<td>4</td>
+<td>5</td>
+<td>5</td>
+</tr>
+<tr>
+<td>供应链/PDM 亲和</td>
+<td>4</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+</tr>
+<tr>
+<td>交付周期</td>
+<td>4</td>
+<td>2</td>
+<td>4</td>
+<td>3</td>
+<td>4</td>
+</tr>
+<tr>
+<td>质量与可回滚</td>
+<td>4</td>
+<td>2</td>
+<td>4</td>
+<td>4</td>
+<td>5</td>
+</tr>
+<tr>
+<td>建置复杂度（易高）</td>
+<td>3</td>
+<td>4</td>
+<td>3</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>加权总分</strong></td>
+<td><strong>3.35</strong></td>
+<td><strong>3.15</strong></td>
+<td><strong>3.95</strong></td>
+<td><strong>3.80</strong></td>
+<td><strong>4.55</strong></td>
+</tr>
+</tbody>
+</table>
+<p>计算示例（E）：<br />
+<code>0.2*5 + 0.2*5 + 0.15*5 + 0.15*5 + 0.1*4 + 0.1*5 + 0.1*2 = 4.55</code></p>
+<hr />
+<h2>4. 方案详解</h2>
+<h3>方案 A — 工厂全预装 CTO Soft</h3>
+<p><strong>做法</strong><br />
+硬件 CTO 选项 + 软件镜像/模块作为工厂装载行；Dell/HPE/Lenovo/IBM 同类。Series Software BOM 锁定后 RIM 下发。</p>
+<p><strong>优</strong><br />
+- 到货可用性高<br />
+- 制造质量门禁成熟<br />
+- 合规可卡在出厂前  </p>
+<p><strong>劣</strong><br />
+- 多节点集群拓扑、密钥、对接客户现网的配置不适合全量工厂化<br />
+- 软件变更迫使重新进制造，周期长<br />
+- 「研发直达服务」弱，研发被工厂发布火车绑死  </p>
+<p><strong>适用</strong>：标准化机型、镜像稳定、单机或同构节点预装为主。</p>
+<h3>方案 B — 裸机 + 现场全安装</h3>
+<p><strong>做法</strong><br />
+制造只出合格裸机/标准 OS；服务携带或临下载全量软件在客户现场安装。</p>
+<p><strong>优</strong><br />
+- 最贴近「研发→服务」直觉<br />
+- 客户现场差异可最大化响应<br />
+- 建置相对轻（若不建发布体系）  </p>
+<p><strong>劣</strong><br />
+- 出域与现场网络一卡住就全面停工<br />
+- 质量依赖个人，难审计<br />
+- 硬件 BOM 与软件现实脱节，PDM 更难管<br />
+- 交付周期长、返工多  </p>
+<p><strong>适用</strong>：项目制、台量极小、客户机房具备良好条件；<strong>不适合作为集团主航道</strong>。</p>
+<h3>方案 C — 通用 Appliance + 薄配置</h3>
+<p><strong>做法</strong><br />
+参照 OpenShift Appliance：Lab 构建自包含通用镜像/离线仓库；可按节点复制；现场挂配置包完成部署。Cisco 的 package/verify/deploy 作为安装控制面。</p>
+<p><strong>优</strong><br />
+- 完美支持断网与弹性节点数<br />
+- 研发发布对象清晰（版本化 payload）<br />
+- 出域审批可针对「版本」而非「每客户大包」<br />
+- 服务作业标准化（验包→安装）  </p>
+<p><strong>劣</strong><br />
+- 需要专业制品工程与兼容矩阵<br />
+- 工厂若只复制磁盘，对「已在集团内完成业务联调」的诉求较弱（需叠加 D）  </p>
+<p><strong>适用</strong>：软件栈重、集群化、现场网络差——与本司服务器集群场景高度匹配。</p>
+<h3>方案 D — 集团预配置中心（Staging / Integration Center）</h3>
+<p><strong>做法</strong><br />
+硬件入预配置仓；按订单完成镜像、组网、集群安装、客户参数注入、测试；再发运整机柜或上门迁移。类似 HPE Factory Express Level 4 集成中心。</p>
+<p><strong>优</strong><br />
+- 最强「集团内预配置」<br />
+- 出域前可完整验收<br />
+- 可吸收高度定制而不污染量产 BOM  </p>
+<p><strong>劣</strong><br />
+- 场地、人员、库存、周转成本高<br />
+- 易变成新瓶颈；若无配置器与发布库，只是把现场问题搬回家  </p>
+<p><strong>适用</strong>：高价值、强定制、客户验收严；作为 <strong>SKU 可选项</strong>，不宜唯一路径。</p>
+<h3>方案 E — 配置驱动混合态（推荐重建基线）</h3>
+<p><strong>做法（拼装业界最优构件）</strong></p>
+<ol>
+<li><strong>主数据</strong>：产品族 150% BOM（硬件模块 + 软件功能 + 许可 + 服务包）；AI 件仅 Early 视图。  </li>
+<li><strong>软件双件号</strong>：Planning Part（可售）↔ Engineering Release（可装）；附 SBOM 与校验和。  </li>
+<li><strong>订单</strong>：CPQ 输出 100% 软硬清单 + 服务 SKU。  </li>
+<li><strong>履约路由（按单选择）</strong>  </li>
+<li>标准节点：可工厂装 Golden 或出厂后由预配置中心批量写入  </li>
+<li>复杂项目：进预配置中心（D）  </li>
+<li>客户现场限制多：发 Appliance Bundle + Overlay，服务 verify 后安装（C）  </li>
+<li><strong>唯一软件来源</strong>：发布仓；禁止旁路。  </li>
+<li><strong>闭环</strong>：现场回写 As-Maintained 实例 BOM。  </li>
+</ol>
+<p><strong>优</strong><br />
+- 覆盖本司全部陈述痛点<br />
+- 用服务 SKU 消化「例外」，用 150% 消化「组合」，用 Appliance 消化「出域与断网」<br />
+- 与 PDM 兼容：正式结构走量产视图；项目预配置走服务单  </p>
+<p><strong>劣</strong><br />
+- 一次性建置面最大（主数据、CPQ、制品库、预配置能力、安装器）<br />
+- 需要跨部门治理委员会  </p>
+<hr />
+<h2>5. 与「当前 POC-only」的决裂策略</h2>
+<p>无论选哪案，重建时建议强制：</p>
+<table>
+<thead>
+<tr>
+<th>规则</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POC ≠ 无主数据</td>
+<td>POC 使用 Early 视图，有编码、有负责人、有关闭日期</td>
+</tr>
+<tr>
+<td>晋级门禁</td>
+<td>试制→量产：无 SBOM/兼容矩阵/发布说明不可晋级</td>
+</tr>
+<tr>
+<td>临时件配额</td>
+<td>AI 件数量与账龄 KPI 进研发/项目考核</td>
+</tr>
+<tr>
+<td>订单必须可解析</td>
+<td>无配置器输出则不可下制造与不可领软件包</td>
+</tr>
+<tr>
+<td>服务只领「已发布」</td>
+<td>测试包需单独「预发布」通道与客户知情</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>6. 推荐落地路径（在选 E 的前提下）</h2>
+<h3>第一期 — 打通「研发→服务」最小闭环（先止血）</h3>
+<ul>
+<li>建立软件发布仓 + Manifest + 校验和 + SBOM  </li>
+<li>规定服务只从发布仓按项目授权下载  </li>
+<li>提供安装器：<code>package / verify / deploy</code>（可先脚本化）  </li>
+<li>Golden Payload 与 Customer Overlay 拆分  </li>
+<li><strong>不打断</strong>现有硬件供应链  </li>
+</ul>
+<p><strong>退出标准</strong>：任一试点项目现场安装 100% 来自已发布 Bundle，零 U 盘/邮件包。</p>
+<h3>第二期 — 主数据与订单配置</h3>
+<ul>
+<li>梳理产品族 150%（硬件节点档位、软件模块、许可、服务 SKU）  </li>
+<li>CPQ 或轻量配置器；输出订单 100%  </li>
+<li>P/AI 件治理与 Early/量产视图  </li>
+<li>Planning↔Engineering 映射  </li>
+</ul>
+<p><strong>退出标准</strong>：新订单不再手写 POC BOM 即可驱动软硬件履约清单。</p>
+<h3>第三期 — 履约形态产品化</h3>
+<ul>
+<li>上线服务 SKU：工厂预装 / 预配置中心 / 现场部署  </li>
+<li>预配置中心作业标准与产能  </li>
+<li>实例 BOM 回写 PDM/服务资产  </li>
+</ul>
+<p><strong>退出标准</strong>：销售可选交付形态；财务可计价；质量可审计。</p>
+<hr />
+<h2>7. 方案选择决策树</h2>
+<pre><code class="language-text">客户是否必须在集团内完成业务联调验收？
+  ├─ 是 → 订单勾选「预配置中心」SKU（D），载荷仍用 C 的版本化包
+  └─ 否 → 现场是否断网/无外网？
+        ├─ 是 → Appliance/离线 Bundle（C）
+        └─ 否 → 是否镜像极少变更且同构节点？
+              ├─ 是 → 工厂预装（A）可降低现场工时
+              └─ 否 → 现场规格化安装（C 的在线模式）
+</code></pre>
+<p><strong>主航道仍是 E</strong>：上面分支都是 E 的履约路由，而不是四套平行组织。</p>
+<hr />
+<h2>8. 风险登记</h2>
+<table>
+<thead>
+<tr>
+<th>风险</th>
+<th>影响</th>
+<th>缓解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>只上工具不上治理</td>
+<td>重回私下传包</td>
+<td>发布仓 ACL + 审计 + 服务 KPI</td>
+</tr>
+<tr>
+<td>150% 建模过细</td>
+<td>主数据瘫痪</td>
+<td>先模块级，不先文件级</td>
+</tr>
+<tr>
+<td>预配置中心变堆库存</td>
+<td>资金与周转恶化</td>
+<td>按订单拉式入库，设老化告警</td>
+</tr>
+<tr>
+<td>工厂预装与现场安装双源</td>
+<td>版本漂移</td>
+<td>单一 Engineering Release 喂所有渠道</td>
+</tr>
+<tr>
+<td>合规部门否决出域</td>
+<td>服务停摆</td>
+<td>版本级长期许可证 + Overlay 快速通道</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>9. 结论</h2>
+<ul>
+<li><strong>单选 A</strong>：解决不了集群化与频繁软件变更。  </li>
+<li><strong>单选 B</strong>：与集团管控和可重复交付冲突。  </li>
+<li><strong>C 与 D</strong> 都是关键能力，但单独不足。  </li>
+<li><strong>重建基线应选 E</strong>：用配置主数据统一「卖什么」，用双件号发布统一「装什么」，用服务 SKU 统一「在哪里配」，用验包安装器统一「现场怎么干」。  </li>
+</ul>
+<p>配套原文件见 <code>sources/</code>；术语见 <code>03-术语与对象模型.md</code>。</p></section><section class="sec"><h1 id="sec-2">术语与对象模型（建议统一语言）</h1>
+<h2>1. 物料与件号</h2>
+<table>
+<thead>
+<tr>
+<th>术语</th>
+<th>含义</th>
+<th>建议用法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Planning Part / 可售件</td>
+<td>客户/销售可订、进报价与订单</td>
+<td>OS 选件、软件套件、服务包、机型 CTO 选项</td>
+</tr>
+<tr>
+<td>Engineering Part / 工程件</td>
+<td>可构建、可校验、可装载的实际工件</td>
+<td>镜像版本、Helm chart、驱动包、安装器</td>
+</tr>
+<tr>
+<td>P 件</td>
+<td>常见于集团内「正式生产/采购件」</td>
+<td>保留给可量产、可计划的硬件与标准软件授权件</td>
+</tr>
+<tr>
+<td>AI 件 / 临时件</td>
+<td>研发或项目临时编码</td>
+<td>仅允许出现在 Early/试制视图；晋级或关闭，禁止长期代替量产件</td>
+</tr>
+<tr>
+<td>Service SKU</td>
+<td>可下单的服务（装镜像、现场部署、预配置）</td>
+<td>与硬件行并存，吸收定制复杂度</td>
+</tr>
+<tr>
+<td>MPN</td>
+<td>厂家型号</td>
+<td>外购硬件/软件授权映射</td>
+</tr>
+</tbody>
+</table>
+<h2>2. BOM 视图</h2>
+<table>
+<thead>
+<tr>
+<th>视图</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>150% / Super / Modular BOM</td>
+<td>产品族全部合法选项</td>
+</tr>
+<tr>
+<td>100% 订单 BOM</td>
+<td>本单实际软硬清单</td>
+</tr>
+<tr>
+<td>Early / POC BOM</td>
+<td>概念与试验，允许临时件</td>
+</tr>
+<tr>
+<td>试制 BOM</td>
+<td>小批量验证</td>
+</tr>
+<tr>
+<td>量产 BOM</td>
+<td>受控释放，供采购制造</td>
+</tr>
+<tr>
+<td>Series Software BOM</td>
+<td>系列×区域×语言级软件超级清单</td>
+</tr>
+<tr>
+<td>SBOM</td>
+<td>软件成分透明度（合规/安全）</td>
+</tr>
+<tr>
+<td>实例 BOM / As-Maintained</td>
+<td>序列号级已交付配置快照</td>
+</tr>
+</tbody>
+</table>
+<h2>3. 软件交付对象</h2>
+<table>
+<thead>
+<tr>
+<th>对象</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Golden Payload / Appliance</td>
+<td>与客户无关的通用运行时包</td>
+</tr>
+<tr>
+<td>Customer Overlay / Config Spec</td>
+<td>主机名、许可证、拓扑、特性开关等薄配置</td>
+</tr>
+<tr>
+<td>Media Kit / Bundle</td>
+<td>可离线传输的验包单元（含校验和与 SBOM）</td>
+</tr>
+<tr>
+<td>Manifest</td>
+<td>版本+工件+配置的声明式清单</td>
+</tr>
+<tr>
+<td>Factory Image</td>
+<td>工厂可装载磁盘/分区镜像</td>
+</tr>
+<tr>
+<td>Installation Data File</td>
+<td>工厂安装工具消费的元数据</td>
+</tr>
+</tbody>
+</table>
+<h2>4. 流程闸门</h2>
+<table>
+<thead>
+<tr>
+<th>闸门</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First Article / 首件</td>
+<td>客户/质量确认后再放量</td>
+</tr>
+<tr>
+<td>RIM / RTM</td>
+<td>Release to Manufacturing</td>
+</tr>
+<tr>
+<td>Verify-Bundle</td>
+<td>现场安装前工件齐套校验</td>
+</tr>
+<tr>
+<td>Export / License Gate</td>
+<td>出集团与许可合规</td>
+</tr>
+</tbody>
+</table>
+<h2>5. 角色链（目标态）</h2>
+<p>研发发布工程件 → 发布经理锁定系列软件 BOM/Manifest → 制造/预配置中心消费工厂交付物或服务 SKU → 服务工程师领取验包通过的 Bundle + 订单配置 → 客户现场部署 → 回写实例基线。</p></section><section class="sec"><h1 id="sec-3">方案 A — 工厂全预装 CTO Soft</h1>
+<h2>流程</h2>
+<pre><code class="language-text">客户规格/镜像立项
+  → 技术规格单 + 合规/许可
+  → 工程制作工厂装载脚本与 Image/Module
+  → 首件确认（First Article）
+  → Series/订单软件清单锁定
+  → RIM 下发工厂
+  → 制造：装硬件 + 装软件
+  → 出厂测试 → 发运 → 现场轻量验收
+</code></pre>
+<h2>系统对象</h2>
+<ul>
+<li>硬件 CTO BOM  </li>
+<li>Series Software BOM / 工厂 Installation Data  </li>
+<li>服务行：Image Load（可选）</li>
+</ul>
+<h2>何时选</h2>
+<p>同构节点、镜像稳定、希望到货即用。</p></section><section class="sec"><h1 id="sec-4">方案 B — 裸机发货 + 现场全安装</h1>
+<h2>流程</h2>
+<pre><code class="language-text">标准硬件订单 → 制造裸机/标准机 → 发运
+研发/项目准备安装介质（易旁路）
+服务上门：现场下载或携包 → 安装配置 → 验收
+</code></pre>
+<h2>系统对象</h2>
+<ul>
+<li>硬件量产 BOM  </li>
+<li>软件常在 PDM 外流转（痛点）</li>
+</ul>
+<h2>何时选</h2>
+<p>极小批量试验；<strong>不建议作主航道</strong>。</p></section><section class="sec"><h1 id="sec-5">方案 C — 通用 Appliance + 薄配置</h1>
+<h2>流程</h2>
+<pre><code class="language-text">Lab：构建 Golden Payload（含离线仓库/安装器）
+  → 发布：版本 + SBOM + 校验和
+  → （可选）工厂/仓库：按节点复制磁盘镜像
+  → 项目：生成 Customer Overlay / Config Spec
+  → 服务：verify-bundle → 现场部署 → 回写实例基线
+</code></pre>
+<h2>系统对象</h2>
+<ul>
+<li>Engineering Release（Golden）  </li>
+<li>Overlay 包（每项目）  </li>
+<li>Manifest / Programmable Installer</li>
+</ul>
+<h2>何时选</h2>
+<p>集群、断网、节点数弹性、研发要直达服务。</p></section><section class="sec"><h1 id="sec-6">方案 D — 集团预配置中心</h1>
+<h2>流程</h2>
+<pre><code class="language-text">订单含「预配置」服务 SKU
+  → 硬件入 Staging
+  → 领取已发布 Golden + 本单 Overlay
+  → 上架组网、安装、客户参数、联调测试
+  → 客户/质量验收（出域前）
+  → 整柜发运或现场迁移上电
+  → 回写实例 BOM
+</code></pre>
+<h2>系统对象</h2>
+<ul>
+<li>预配置工单  </li>
+<li>占用库存与产能日历  </li>
+<li>配置文档包</li>
+</ul>
+<h2>何时选</h2>
+<p>高价值、强定制、必须集团内预验收。</p></section><section class="sec"><h1 id="sec-7">方案 E — 配置驱动混合态（推荐基线）</h1>
+<h2>流程</h2>
+<pre><code class="language-text">产品族 150% + 配置规则
+  → CPQ 出订单 100%：硬件 + 软件规划件 + 服务 SKU
+  → 软件规划件解析为 Engineering Release（Golden）+ Overlay 任务
+  → 履约路由：
+       · 工厂预装 SKU → A
+       · 预配置中心 SKU → D
+       · 现场部署 SKU → C
+  → 所有路由消费同一发布仓
+  → 实例基线回写 PDM/服务资产
+</code></pre>
+<h2>系统对象</h2>
+<ul>
+<li>150% / 100% BOM  </li>
+<li>Planning ↔ Engineering 映射  </li>
+<li>发布仓 + SBOM  </li>
+<li>服务 SKU 目录  </li>
+<li>As-Maintained 实例</li>
+</ul>
+<h2>何时选</h2>
+<p>作为重建默认架构；A/C/D 降级为路由选项。</p></section><section class="sec"><h1 id="sec-8">原文件与参考资料索引</h1>
+<p>本目录不是简单链接列表，而是把每份业界公开资料整理成「可内部传阅的原文件摘要」：含出处、适用场景、关键机制摘录、与本司问题的映射。</p>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>文件</th>
+<th>厂商/机构</th>
+<th>主题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S01</td>
+<td><a href="./S01-Dell-Factory-Imaging.md">S01-Dell-Factory-Imaging.md</a></td>
+<td>Dell</td>
+<td>工厂镜像装载与客户定制配置服务</td>
+</tr>
+<tr>
+<td>S02</td>
+<td><a href="./S02-HP-ePic-Software-BOM-Patent.md">S02-HP-ePic-Software-BOM-Patent.md</a></td>
+<td>HP/HPE（专利）</td>
+<td>Series Software BOM、工厂交付物、RIM</td>
+</tr>
+<tr>
+<td>S03</td>
+<td><a href="./S03-HPE-Factory-Express.md">S03-HPE-Factory-Express.md</a></td>
+<td>HPE</td>
+<td>Factory Express 镜像装载与 Level 4 集成</td>
+</tr>
+<tr>
+<td>S04</td>
+<td><a href="./S04-Lenovo-Factory-Integrated.md">S04-Lenovo-Factory-Integrated.md</a></td>
+<td>Lenovo</td>
+<td>工厂集成服务、镜像云门户、上电首启</td>
+</tr>
+<tr>
+<td>S05</td>
+<td><a href="./S05-IBM-Product-Customization.md">S05-IBM-Product-Customization.md</a></td>
+<td>IBM</td>
+<td>软件镜像服务与固件个性化</td>
+</tr>
+<tr>
+<td>S06</td>
+<td><a href="./S06-Cisco-Programmable-Installer.md">S06-Cisco-Programmable-Installer.md</a></td>
+<td>Cisco</td>
+<td>规格驱动打包、验包、断网安装</td>
+</tr>
+<tr>
+<td>S07</td>
+<td><a href="./S07-Cisco-5G-Software-Delivery.md">S07-Cisco-5G-Software-Delivery.md</a></td>
+<td>Cisco</td>
+<td>Manifest、软件目录、构建与发布管理</td>
+</tr>
+<tr>
+<td>S08</td>
+<td><a href="./S08-RedHat-OpenShift-Appliance.md">S08-RedHat-OpenShift-Appliance.md</a></td>
+<td>Red Hat</td>
+<td>通用 Appliance 镜像 + 现场配置 ISO</td>
+</tr>
+<tr>
+<td>S09</td>
+<td><a href="./S09-150pct-Modular-BOM.md">S09-150pct-Modular-BOM.md</a></td>
+<td>Tacton / PLM 实践</td>
+<td>150%/Modular/Super BOM + CPQ</td>
+</tr>
+<tr>
+<td>S10</td>
+<td><a href="./S10-Huawei-iBOM-IPDCenter.md">S10-Huawei-iBOM-IPDCenter.md</a></td>
+<td>华为</td>
+<td>Part/BOM 多视图、主数据协同</td>
+</tr>
+<tr>
+<td>S11</td>
+<td><a href="./S11-NTIA-SBOM-Minimum-Elements.md">S11-NTIA-SBOM-Minimum-Elements.md</a></td>
+<td>NTIA</td>
+<td>SBOM 最小要素与交付实践</td>
+</tr>
+<tr>
+<td>S12</td>
+<td><a href="./S12-Dell-Windchill-PLM.md">S12-Dell-Windchill-PLM.md</a></td>
+<td>Dell / PTC</td>
+<td>软硬数据同仓、配置结构与变更</td>
+</tr>
+<tr>
+<td>S13</td>
+<td><a href="./S13-PLM-CTO-BOM-Home.md">S13-PLM-CTO-BOM-Home.md</a></td>
+<td>Krios 等</td>
+<td>CTO 业务中 BOM 配置归属（PLM vs ERP）</td>
+</tr>
+<tr>
+<td>S14</td>
+<td><a href="./S14-HPE-CTO-BOM-Scale.md">S14-HPE-CTO-BOM-Scale.md</a></td>
+<td>HPE / o9</td>
+<td>CTO BOM 规模与供应链可视化</td>
+</tr>
+</tbody>
+</table>
+<p>说明：公开资料无法覆盖大厂全部内部 SOP；摘要聚焦<strong>可验证的机制设计</strong>，而非臆造流程细节。</p></section><section class="sec"><h1 id="sec-9">S01 Dell Configuration Services — Factory Imaging</h1>
+<h2>出处</h2>
+<ul>
+<li>标题：Dell Configuration Services / Software Imaging Services（Service Description）</li>
+<li>URL：https://i.dell.com/sites/csdocuments/Legal_Docs/en/us/dell-configuration-services-sd-us.pdf</li>
+<li>相关：CFI Image Integration Contract<br />
+  https://i.dell.com/sites/csdocuments/shared-content_services_documents/en/cfi-image-integration-contract.pdf</li>
+</ul>
+<h2>一句话机制</h2>
+<p>客户（或 Dell）提供经校验的软件镜像；Dell 在工厂制造流程中装载该镜像及约定定制项，并要求 First Article（首件）确认后再放量。</p>
+<h2>关键流程摘录</h2>
+<ol>
+<li><strong>立项</strong>：用 Technical Specification Form 固化技术需求；客户签署导出合规（Export Compliance）。</li>
+<li><strong>提交镜像</strong>：FTA / Image Assist / 物理介质。</li>
+<li><strong>工程开发</strong>：编写工厂装载脚本与定制项。</li>
+<li><strong>制造校验</strong>：在 Dell 制造流程中验证镜像可正确装载。</li>
+<li><strong>首件确认</strong>：强烈建议 Customer Review Unit 或 Online First Article；确认后再用于批量订单。</li>
+<li><strong>放量</strong>：工厂保证按提交镜像复制装载。</li>
+</ol>
+<h2>对客户的责任边界</h2>
+<ul>
+<li>客户自测镜像在目标硬件上可用；保留副本。</li>
+<li>镜像不得含 PII；非 Dell OEM OS 需提供 product key。</li>
+<li>客户负责镜像内软件许可。</li>
+</ul>
+<h2>与本司问题映射</h2>
+<table>
+<thead>
+<tr>
+<th>本司痛点</th>
+<th>Dell 做法启示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>软件出集团难</td>
+<td>把「可出厂装载的镜像」定义为正式交付物，走项目化配置服务，而非临时拷贝</td>
+</tr>
+<tr>
+<td>客户差异大</td>
+<td>每个客户一个 Configuration Project + Spec Form，而不是硬改标准 BOM</td>
+</tr>
+<tr>
+<td>现场安装慢</td>
+<td>工厂预装后到货即可用；复杂项仍可保留现场服务</td>
+</tr>
+<tr>
+<td>BOM 只能 POC</td>
+<td>镜像本身可作为「软件配置件」进入订单行，硬件仍走标准 CTO</td>
+</tr>
+</tbody>
+</table>
+<h2>可复用设计点</h2>
+<ul>
+<li><strong>规格单驱动</strong>（Technical Spec Form）而非口头需求</li>
+<li><strong>首件门禁</strong>后再量产</li>
+<li><strong>导出/许可合规</strong>作为出厂前置条件</li>
+<li>工厂只负责「按已批准工件装载」，不承担业务逻辑正确性</li>
+</ul></section><section class="sec"><h1 id="sec-10">S02 HP/HPE — Software Integration &amp; Factory Deployment（专利）</h1>
+<h2>出处</h2>
+<ul>
+<li>专利公开：US20120036049A1<br />
+  https://patents.google.com/patent/US20120036049A1/en</li>
+<li>USPTO PDF：https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20120036049</li>
+</ul>
+<h2>一句话机制</h2>
+<p>用「客户可见规划件（SKU/CTO 选项）」与「工程软件发布件」双层模型，生成 <strong>Series Software BOM</strong>，再锁定并产出工厂交付物（Image / Module / Installation Data），经 RIM 下发工厂。</p>
+<h2>关键对象模型</h2>
+<h3>双库推送</h3>
+<ul>
+<li><strong>DB Hero</strong>：客户可见软件数据（OS、CTO/BTO 选项、网站展示软件等）及 SKU。</li>
+<li><strong>ePic（综合全局库）</strong>：周期性接收 DB Hero 推送；同时管理客户不可见软件（驱动、补丁、工具等）。</li>
+</ul>
+<h3>工程检入</h3>
+<p>开发者/供应商/工程师将软件检入全局库，附带供工艺工具使用的元数据。</p>
+<h3>Series Software BOM</h3>
+<ul>
+<li>针对某 <strong>产品系列 / 语言 / 区域</strong> 的详细软件 BOM。</li>
+<li>包含可安装到该系列机器上的全部软件发布物（image、module），不是某一台配置的最终 BOM。</li>
+<li>由工程件目标信息、规划件-工程件关联、DB Hero 组件 BOM 自动生成，再人工处理例外。</li>
+<li>与恢复介质、安装数据合并，生成工厂 <strong>Installation Data File</strong>。</li>
+</ul>
+<h3>冻结与工厂下发</h3>
+<ol>
+<li>对特定 series/language/region <strong>冻结/锁定</strong> BOM。</li>
+<li>生成工厂交付物：software image、software modules、data。</li>
+<li>测试验证。</li>
+<li>Planner/PM 发 <strong>RIM（Release to Manufacturing）</strong>。</li>
+<li>自动生成安装数据文件；工厂下载最新文件与镜像/模块，剔除过期文件。</li>
+<li>车间系统把组件清单交给安装工具执行。</li>
+</ol>
+<h2>与本司问题映射</h2>
+<table>
+<thead>
+<tr>
+<th>本司痛点</th>
+<th>专利机制启示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P 件 / AI 件混乱</td>
+<td>显式拆分 <strong>Planning Part（可售/可订）</strong> 与 <strong>Engineering Part（可构建/可装）</strong></td>
+</tr>
+<tr>
+<td>软件进不了正式 BOM</td>
+<td>用 Series Software BOM 作为「系列级软件超级清单」，订单再解析为实例装载清单</td>
+</tr>
+<tr>
+<td>出包麻烦</td>
+<td>工厂消费的是锁定后的 Image/Module/IDF，而不是研发临时目录</td>
+</tr>
+<tr>
+<td>区域/语言/OS 变体</td>
+<td>用 series×language×region 维度管理，而不是为每个客户复制整棵 BOM</td>
+</tr>
+</tbody>
+</table>
+<h2>可复用设计点</h2>
+<ul>
+<li><strong>可见规划件 vs 工程发布件</strong> 解耦</li>
+<li><strong>系列级软件 BOM → 工厂安装数据包</strong> 两段式</li>
+<li><strong>锁定 → RTM/RIM → 工厂自动拉取</strong> 发布闸门</li>
+<li>例外用人工编辑 Series SW BOM，而不是绕开系统</li>
+</ul></section><section class="sec"><h1 id="sec-11">S03 HPE Factory Express — Image Load &amp; Level 4</h1>
+<h2>出处</h2>
+<ul>
+<li>Factory Express Image Load and Software Management Services<br />
+  https://www.hpe.com/services/hpe/pdf/4aa5-5952enw</li>
+<li>Factory Express Level 4<br />
+  https://www.hpe.com/us/en/collaterals/collateral.a50003229enw.html</li>
+</ul>
+<h2>一句话机制</h2>
+<p>把客户定制从「现场折腾」前移到工厂/集成中心：装镜像、改 OS/固件/RAID/网络/分区，甚至机柜集成与启动服务；复杂项目配专职工厂 PM。</p>
+<h2>Image Load 要点</h2>
+<ul>
+<li>客户提供镜像（CDR/DVD、FTP、硬盘等），HPE 在全球工厂装载。</li>
+<li><strong>不含</strong>镜像制备与内容修改（另购 Image Modification &amp; QA）。</li>
+<li>客户负责许可并签署授权/免责。</li>
+<li>本地盘装载时常需同时订 RAID 等 CTO 选项。</li>
+<li>可保留镜像供后续订单复用。</li>
+</ul>
+<h2>Level 4 集成能力（摘录）</h2>
+<p>除 Level 3 外增加专职 PM 与更复杂配置/启动：</p>
+<ul>
+<li>装指定 OS、驱动、补丁</li>
+<li>固件/BIOS、主机名/IP、LVM/内核参数、交换区</li>
+<li>内部/外部存储 RAID、外置盘装 OS</li>
+<li>硬件分区（支持机型）</li>
+<li>装 HPE/第三方应用（可不做应用配置）</li>
+<li>收集并解锁软件 code word</li>
+<li>完整测试与配置文档包</li>
+</ul>
+<p>POC/基础设施设计需求时指向 Level 5。</p>
+<h2>与本司问题映射</h2>
+<table>
+<thead>
+<tr>
+<th>本司痛点</th>
+<th>HPE 做法启示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>客户要求在集团内预配置</td>
+<td>用分级服务（Image Load → Level N）吸收复杂度，而不是塞进标准制造 BOM</td>
+</tr>
+<tr>
+<td>交付软件与服务器数量因客而异</td>
+<td>按台/机柜计价的工厂服务行项目，与硬件 CTO 行并存</td>
+</tr>
+<tr>
+<td>研发想直达服务</td>
+<td>Level 4 明确：集成中心工程师与客户技术接口对齐设计参数，产出 integration package</td>
+</tr>
+</tbody>
+</table>
+<h2>可复用设计点</h2>
+<ul>
+<li><strong>服务分级目录</strong>（复杂度可售、可计价、可排产）</li>
+<li><strong>镜像制备 / 装载 / 应用配置</strong> 拆开售卖与责任</li>
+<li><strong>工厂 PM + 配置文档包</strong> 作为复杂交付标配</li>
+<li>客户镜像可归档复用，形成「客户配置基线」</li>
+</ul></section><section class="sec"><h1 id="sec-12">S04 Lenovo Factory Integrated / ProvisionNow</h1>
+<h2>出处</h2>
+<ul>
+<li>Factory Integrated Services<br />
+  https://www.lenovo.com/us/en/services/deployment-services/factory-integrated-services/</li>
+<li>Imaging Flyer<br />
+  https://static.lenovo.com/na/services/pdfs/4390_Cloud_Imaging_Flyer_FINAL_High_Res.pdf</li>
+<li>ProvisionNow Configuration Brochure<br />
+  https://techtoday.lenovo.com/sites/default/files/2026-03/provision-now-configuration-brochure-ww-en.pdf</li>
+<li>Imaging &amp; First Boot<br />
+  https://static.lenovo.com/na/services/pdfs/fact-encryp.pdf</li>
+</ul>
+<h2>一句话机制</h2>
+<p>30+ 工厂定制选项（镜像、固件、RAID、资产标签、机柜集成等）；通过云门户提交镜像 → 兼容性校验 → 客户批准 → 下发制造装载；部分首启动作可在工厂完成。</p>
+<h2>Quick Image 流程</h2>
+<ol>
+<li>客户上传自建镜像，或由 Lenovo 代建</li>
+<li>Lenovo 校验与硬件兼容性</li>
+<li>放入云门户供客户批准</li>
+<li>批准后下发制造，出厂前装载</li>
+</ol>
+<h2>能力分层（摘要）</h2>
+<ul>
+<li><strong>No-Test Image Load</strong>：按原样装载，仅验证可启动</li>
+<li><strong>Essential Image Load</strong>：仅 OS+驱动</li>
+<li><strong>Pro / Ultra Imaging</strong>：脚本、版本、语言、完整定制</li>
+<li><strong>First Boot Services</strong>：Sysprep、驱动、杀毒、加密、加域等前移工厂</li>
+</ul>
+<h2>与本司问题映射</h2>
+<table>
+<thead>
+<tr>
+<th>本司痛点</th>
+<th>Lenovo 做法启示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>软件包出集团审批重</td>
+<td>用「受控门户 + 批准门禁」替代邮件/U 盘；批准即授权制造消费</td>
+</tr>
+<tr>
+<td>客户差异</td>
+<td>选项目录化；镜像版本化管理</td>
+</tr>
+<tr>
+<td>现场时间紧</td>
+<td>First Boot 把可标准化的上电步骤工厂化</td>
+</tr>
+</tbody>
+</table>
+<h2>可复用设计点</h2>
+<ul>
+<li><strong>镜像生命周期</strong>：上传 → 校验 → 批准 → 制造引用 → 复用</li>
+<li><strong>测试深度可选项</strong>（No-Test / Essential / Full）控制成本与风险</li>
+<li>工厂服务与硬件订单解耦计价</li>
+</ul></section><section class="sec"><h1 id="sec-13">S05 IBM Product Customization Services</h1>
+<h2>出处</h2>
+<ul>
+<li>Product Customization Services — System x / BladeCenter<br />
+  https://www.ibm.com/support/pages/product-customization-services-part-numbers-and-prices-ibm-system-x-and-bladecenter</li>
+</ul>
+<h2>一句话机制</h2>
+<p>把「交付前配置」产品化为可订购服务件号：硬件集成、软件镜像（创建/迁移/验证/装载）、资产标签、OS/固件个性化。</p>
+<h2>软件镜像服务组合</h2>
+<table>
+<thead>
+<tr>
+<th>服务</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Image Creation</td>
+<td>建客户定制镜像（单 OS、单语言 + 应用）</td>
+</tr>
+<tr>
+<td>Additional Language</td>
+<td>多语言扩展</td>
+</tr>
+<tr>
+<td>Migrate/Modify</td>
+<td>迁到新机型或增应用</td>
+</tr>
+<tr>
+<td>Image Verification</td>
+<td>测试计划审批 + 功能验证</td>
+</tr>
+<tr>
+<td>Check Custom Image</td>
+<td>准备客户镜像用于制造装载（不含功能测试）</td>
+</tr>
+<tr>
+<td>Image Load</td>
+<td>按台收费预装</td>
+</tr>
+</tbody>
+</table>
+<p>许可：IBM 需对镜像内软件收许可证费，除非客户证明已有许可。</p>
+<h2>OS / Firmware Personalization</h2>
+<p>标准项示例：分区方案、OS 个性化、BIOS/CMOS。<br />
+增强项示例：计算机名/工作组/组织名、非默认驱动器位。</p>
+<h2>与本司问题映射</h2>
+<table>
+<thead>
+<tr>
+<th>本司痛点</th>
+<th>IBM 做法启示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>服务无法下单</td>
+<td><strong>服务本身要有件号/价目</strong>，才能进订单、进供应链计划</td>
+</tr>
+<tr>
+<td>POC BOM 走不通</td>
+<td>硬件走标准件号；定制走「服务件号」叠加，不必把临时软件塞进量产物料主数据</td>
+</tr>
+<tr>
+<td>责任不清</td>
+<td>Creation / Verification / Load 分拆，责任与收费对齐</td>
+</tr>
+</tbody>
+</table>
+<h2>可复用设计点</h2>
+<ul>
+<li><strong>服务件号化（Service SKU）</strong></li>
+<li>镜像制备与装载分阶段收费</li>
+<li>许可证明作为制造前置</li>
+</ul></section><section class="sec"><h1 id="sec-14">S06 Cisco Programmable Installer（CX）</h1>
+<h2>出处</h2>
+<ul>
+<li>Use the Programmable Installer<br />
+  https://www.cisco.com/c/en/us/support/docs/cx/cx-cloud/cx225819-programmable-installer.html</li>
+</ul>
+<h2>一句话机制</h2>
+<p>用 YAML <strong>规格（intent）</strong> 描述拓扑/版本/平台/授权；控制面负责 <strong>打包 → 验包 → 编排安装</strong>；自动化面（Ansible）执行；支持在线与 air-gapped。</p>
+<h2>分层架构</h2>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Specification</td>
+<td>拓扑、版本、平台、路径、entitlements</td>
+</tr>
+<tr>
+<td>Control plane</td>
+<td>打包、bundle 校验、vault、校验驱动、编排 CLI</td>
+</tr>
+<tr>
+<td>Automation plane</td>
+<td>主机准备、K8s 生命周期、产品安装与 Day-1 配置</td>
+</tr>
+<tr>
+<td>Artifacts</td>
+<td>二进制、镜像、charts、OVA、tarball</td>
+</tr>
+</tbody>
+</table>
+<h2>端到端数据流</h2>
+<ol>
+<li><strong>Package</strong>：下载/暂存工件，可选打成可离线传输的 tarball  </li>
+<li><strong>Verify</strong>：解析 spec，解析期望工件（含平台过滤与 entitlement），报告 ready / missing  </li>
+<li><strong>Deploy</strong>：spec + vault 驱动 playbook，对 engagement 派生的 inventory 执行</li>
+</ol>
+<h2>对交付组织的价值（原文意图）</h2>
+<ul>
+<li>减少手工</li>
+<li>在长时安装前尽早暴露缺包/错配</li>
+<li>跨产品拓扑标准化自动化，同时保留环境参数化</li>
+</ul>
+<h2>与本司问题映射</h2>
+<table>
+<thead>
+<tr>
+<th>本司痛点</th>
+<th>Cisco 做法启示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>研发直达服务/现场</td>
+<td>「发布物」= <strong>可验证的安装包 + 声明式规格</strong>，服务工程师只消费 verify 通过的 bundle</td>
+</tr>
+<tr>
+<td>客户现场网络受限</td>
+<td>原生支持 air-gap 传输与安装</td>
+</tr>
+<tr>
+<td>客户配置差异</td>
+<td>通用工件 + 每客户/每项目 spec（intent），而不是每客一个不可复用镜像</td>
+</tr>
+<tr>
+<td>出包难质检</td>
+<td><strong>验包门禁</strong>作为服务开工条件</td>
+</tr>
+</tbody>
+</table>
+<h2>可复用设计点</h2>
+<ul>
+<li>Intent 与 Artifact 分离</li>
+<li>Install 前强制 <code>verify-bundle</code></li>
+<li>多应用组合打包（如 CNC+NSO）</li>
+<li>Secrets 与规格分离（vault）</li>
+</ul></section><section class="sec"><h1 id="sec-15">S07 Cisco — Efficient Software Delivery Framework（5G）</h1>
+<h2>出处</h2>
+<ul>
+<li>An Efficient Software Delivery Framework for 5G Environment<br />
+  https://www.cisco.com/c/dam/en/us/solutions/collateral/executive-perspectives/cto-cdaf.pdf</li>
+</ul>
+<h2>一句话机制</h2>
+<p>软件不以「逐功能」监管；在通向生产的路径上按逻辑组认证，再聚合成可集体部署的 <strong>Manifest</strong>（含设备配置 JSON/XML/YAML 乃至 Ansible）。</p>
+<h2>框架阶段</h2>
+<ol>
+<li>Scope Management  </li>
+<li>Development Management  </li>
+<li>Build Management  </li>
+<li>Test Management  </li>
+<li>Governance Management  </li>
+<li>Release Management  </li>
+<li>Deployment Management  </li>
+</ol>
+<h2>软件目录（Catalog）建议要素</h2>
+<ul>
+<li>供应商自注册与自动交付</li>
+<li>按供应商查看发布</li>
+<li>应用发布详情与硬件需求规格</li>
+<li>实验室当前版本 vs 最近认证版本</li>
+<li>生产行为视图</li>
+<li>缺陷/测试等 KPI</li>
+</ul>
+<h2>Build 管理要点</h2>
+<ul>
+<li>声明基础设施类型（VM / K8s）</li>
+<li>从 Manifest/Helm 解析资源需求</li>
+<li>资源看板 + 预约审批</li>
+<li>审批通过后走编排管道（NSO/Ansible/Jenkins+Helm 等）</li>
+</ul>
+<h2>与本司问题映射</h2>
+<table>
+<thead>
+<tr>
+<th>本司痛点</th>
+<th>框架启示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>只有 POC BOM</td>
+<td>用 <strong>Catalog + Manifest</strong> 管理可交付软件版本，硬件 BOM 与软件 Manifest 关联，而不是把所有软件细节塞进硬件物料清单</td>
+</tr>
+<tr>
+<td>客户差异配置</td>
+<td>Manifest 携带配置；硬件数量由订单/拓扑决定</td>
+</tr>
+<tr>
+<td>研发→服务断点</td>
+<td>Catalog 同时服务研发认证态与生产部署态</td>
+</tr>
+</tbody>
+</table>
+<h2>可复用设计点</h2>
+<ul>
+<li>Manifest 作为「软件+配置」发布单元</li>
+<li>认证聚合后再上生产</li>
+<li>软件目录成为跨角色单一入口</li>
+</ul></section><section class="sec"><h1 id="sec-16">S08 Red Hat OpenShift Appliance / Disconnected</h1>
+<h2>出处</h2>
+<ul>
+<li>openshift/appliance User Guide<br />
+  https://github.com/openshift/appliance/blob/master/docs/user-guide.md</li>
+<li>OpenShift-based Appliance Builder（Customer Portal）<br />
+  https://access.redhat.com/articles/7065136</li>
+<li>Disconnected environments<br />
+  https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/html-single/disconnected_environments/index</li>
+</ul>
+<h2>一句话机制</h2>
+<p>在连通环境构建<strong>自包含通用磁盘镜像</strong>（含安装器与完整 release payload）；工厂/现场只做 <code>dd</code> 写入；<strong>集群特定配置</strong>用另制的 configuration ISO 注入——通用载荷与客户配置彻底分离。</p>
+<h2>三段场所模型</h2>
+<table>
+<thead>
+<tr>
+<th>场所</th>
+<th>动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lab</td>
+<td>构建 sparse raw 镜像（含 agentboot、agentdata 等分区）</td>
+</tr>
+<tr>
+<td>Factory</td>
+<td>将同一通用镜像写入多台同规格磁盘</td>
+</tr>
+<tr>
+<td>User site</td>
+<td>挂载 cluster configuration ISO，完成安装</td>
+</tr>
+</tbody>
+</table>
+<h2>设计要点</h2>
+<ul>
+<li>镜像对多集群可复用（同磁盘规格、同版本）</li>
+<li>断网安装不依赖外网与外部 registry</li>
+<li>现场只携带「差异配置」，不重复搬运巨型 payload（若已预置）</li>
+</ul>
+<h2>与本司问题映射</h2>
+<table>
+<thead>
+<tr>
+<th>本司痛点</th>
+<th>Red Hat 做法启示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>客户配置要在集团预配</td>
+<td><strong>预置通用运行时</strong>；客户差异尽量留在「薄配置层」</td>
+</tr>
+<tr>
+<td>软件出集团麻烦</td>
+<td>一次构建、多次复制；出站对象是标准 Appliance 工件 + 小配置包</td>
+</tr>
+<tr>
+<td>服务器台数因客而异</td>
+<td>硬件数量与软件 payload 版本解耦；按节点复制同一镜像</td>
+</tr>
+<tr>
+<td>研发直达服务</td>
+<td>服务交付的是已发布 Appliance 版本 + 项目 config，而不是现场从源码/制品库现捞</td>
+</tr>
+</tbody>
+</table>
+<h2>可复用设计点</h2>
+<ul>
+<li><strong>Golden Payload ≠ Customer Config</strong></li>
+<li>Lab 构建 / Factory 复制 / Site 配置 三阶段</li>
+<li>版本化、可校验的离线包（镜像/registry mirror）</li>
+</ul></section><section class="sec"><h1 id="sec-17">S09 150% / Modular / Super BOM + CPQ</h1>
+<h2>出处</h2>
+<ul>
+<li>Tacton：What is the 150% BOM<br />
+  https://www.tacton.com/cpq-blog/what-is-the-150-percent-bom/</li>
+<li>DemystifyingPLM：What is a Modular BOM<br />
+  https://www.demystifyingplm.com/what-is-modular-bom</li>
+<li>Nora IPLM Configuration &amp; Variant Management<br />
+  https://www.noraplm.com/product/all-modules/configuration-and-variant-management/configuration-variant-management-software/</li>
+</ul>
+<h2>一句话机制</h2>
+<p>维护一份包含全部合法模块/选项/互斥件的 <strong>150%（Super/Modular）BOM</strong>；用配置规则从中解析出订单级 <strong>100% BOM</strong>。不给每个客户手工复制一棵完整 BOM。</p>
+<h2>结构分工</h2>
+<table>
+<thead>
+<tr>
+<th>对象</th>
+<th>归属</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>150% eBOM</td>
+<td>PLM/PDM</td>
+<td>工程可选项全集</td>
+</tr>
+<tr>
+<td>配置逻辑</td>
+<td>CPQ / CLM / PLM 规则</td>
+<td>约束、互斥、依赖、有效性</td>
+</tr>
+<tr>
+<td>150% mBOM</td>
+<td>制造工程</td>
+<td>工厂/工艺可选项全集</td>
+</tr>
+<tr>
+<td>100% 订单 BOM</td>
+<td>ERP/MES 消费</td>
+<td>本单实际采购/装配清单</td>
+</tr>
+</tbody>
+</table>
+<h2>关键原则</h2>
+<ul>
+<li>150% 中存在「永不在同一成品共存」的互斥件，这是正常的。</li>
+<li>变体 BOM 是<strong>派生结果</strong>，Modular BOM 才是权威结构。</li>
+<li>规则不同步到 CPQ，就会在销售端产生非法配置。</li>
+</ul>
+<h2>与本司问题映射</h2>
+<table>
+<thead>
+<tr>
+<th>本司痛点</th>
+<th>150% BOM 启示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每客户软件与服务器数量不同</td>
+<td>服务器数量、软件模块、许可证、服务包都是选项；订单解析生成实例</td>
+</tr>
+<tr>
+<td>BOM 只能 POC</td>
+<td>POC 应用 Early/试制视图；量产用受控 150%→100% 释放，而不是永远停在临时结构</td>
+</tr>
+<tr>
+<td>P 件 / AI 件</td>
+<td>在 150% 中按选项类管理；AI/软件模块可以是可配置选项节点</td>
+</tr>
+</tbody>
+</table>
+<h2>可复用设计点</h2>
+<ul>
+<li><strong>一个产品族一棵超级结构</strong>，而不是 N 个客户 N 棵树</li>
+<li>销售配置与工程规则同源</li>
+<li>软件模块作为配置特征进入 150%，落地为软件发布件或服务 SKU</li>
+</ul></section><section class="sec"><h1 id="sec-18">S10 华为智能 BOM / IPDCenter 产品主数据</h1>
+<h2>出处</h2>
+<ul>
+<li>智能 BOM 协同软件（华为云 Stack 文档）<br />
+  https://support.huawei.com/enterprise/zh/doc/EDOC1100521537/d6377aea</li>
+<li>产品主数据协同服务<br />
+  https://www.huaweicloud.com/product/ipdcenter/pdm.html</li>
+<li>IPDCenter 上云与实施服务说明书<br />
+  https://support.huaweicloud.com/productdesc-professionalservices/ipdcenterimpl1.html</li>
+</ul>
+<h2>一句话机制</h2>
+<p>以 Part/BOM 为主数据核心：分类编码、多视图 BOM（Early/试制/量产）、MPN、变更闭环；通过统一生命周期模型打通研发—制造—采购—服务协同。</p>
+<h2>功能要点</h2>
+<ul>
+<li>Part 管理：自制/采购、版本、生命周期</li>
+<li>BOM：数量、位号等结构；层次决定生产与调测物流方式</li>
+<li>图档/文档关联</li>
+<li>MPN（厂家型号）支撑采购</li>
+<li>变更请求/指令/通知与影响分析</li>
+<li>RBAC：主体对客体在生命周期条件下的细粒度权限</li>
+</ul>
+<h2>多视图与优选</h2>
+<ul>
+<li>Early BOM、试制 BOM、量产 BOM 并存与转换</li>
+<li>多维度优选/替代（产业、子公司、产品线等）</li>
+<li>Part 级与 BOM 级单向/双向替代</li>
+</ul>
+<h2>与本司问题映射</h2>
+<table>
+<thead>
+<tr>
+<th>本司痛点</th>
+<th>华为实践启示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>只有 POC 能过</td>
+<td>正式承认 <strong>Early/试制视图</strong>；POC 不该挤占量产视图，但应有晋级路径</td>
+</tr>
+<tr>
+<td>集团软件包管控严</td>
+<td>对软件 Part 设生命周期与下载权限；「出集团」变成受控状态迁移，而不是例外流程</td>
+</tr>
+<tr>
+<td>跨采购制造服务</td>
+<td>BOM 层次设计要同时服务生产与调测/交付物流</td>
+</tr>
+</tbody>
+</table>
+<h2>可复用设计点</h2>
+<ul>
+<li><strong>多视图 BOM</strong> 合法化阶段性结构</li>
+<li>软件/服务也可纳入 Part 分类体系（费用件、服务件）</li>
+<li>变更影响分析覆盖软硬关联</li>
+</ul></section><section class="sec"><h1 id="sec-19">S11 NTIA — SBOM Minimum Elements</h1>
+<h2>出处</h2>
+<ul>
+<li>The Minimum Elements For a Software Bill of Materials (SBOM)<br />
+  https://www.ntia.gov/files/ntia/publications/sbom_minimum_elements_report.pdf</li>
+<li>报告页：https://www.ntia.gov/report/2021/minimum-elements-software-bill-materials-sbom</li>
+<li>Sharing and Exchanging SBOMs<br />
+  https://www.ntia.gov/sites/default/files/publications/ntia_sbom_sharing_exchanging_sboms-10feb2021_0.pdf</li>
+<li>Software Consumers Playbook<br />
+  https://www.ntia.gov/files/ntia/publications/software_consumers_sbom_acquisition_management_and_use_-_final.pdf</li>
+</ul>
+<h2>一句话机制</h2>
+<p>软件交付物应伴随机器可读的成分清单（SPDX / CycloneDX / SWID），覆盖最小数据字段，并约定生成频率、深度、分发与访问控制。</p>
+<h2>最小要素三类</h2>
+<ol>
+<li><strong>Data Fields</strong>：Supplier、Component、Version、Unique IDs、Dependency、Author、Timestamp  </li>
+<li><strong>Automation Support</strong>：自动生成与机器可读  </li>
+<li><strong>Practices</strong>：Frequency、Depth、Known Unknowns、Distribution/Delivery、Access Control、Accommodation of Mistakes  </li>
+</ol>
+<h2>分发含义</h2>
+<ul>
+<li>SBOM 可随软件实例，或通过版本 URL/门户提供</li>
+<li>可用既有机制：设备内存储、仓库、客户门户、自动交换</li>
+<li>非公开 SBOM 需约定访问控制</li>
+</ul>
+<h2>与本司问题映射</h2>
+<table>
+<thead>
+<tr>
+<th>本司痛点</th>
+<th>SBOM 启示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>软件包「黑盒出厂」难审计</td>
+<td>每个发布包强制附 SBOM + 校验和，作为服务验收与合规材料</td>
+</tr>
+<tr>
+<td>客户现场版本不清</td>
+<td>安装包、SBOM、硬件序列号三者绑定形成交付基线</td>
+</tr>
+<tr>
+<td>供应链安全要求上升</td>
+<td>把 SBOM 当作与硬件 BOM 平行的「软件成分视图」</td>
+</tr>
+</tbody>
+</table>
+<h2>可复用设计点</h2>
+<ul>
+<li>发布门禁：无 SBOM 不可 RTM</li>
+<li>现场验包：校验和 + SBOM 版本一致</li>
+<li>与漏洞库映射用于售后</li>
+</ul></section><section class="sec"><h1 id="sec-20">S12 Dell — Windchill 统一产品数据仓</h1>
+<h2>出处</h2>
+<ul>
+<li>How Dell Accelerates Product Development Worldwide Using PTC Pro/ENGINEER and Windchill<br />
+  https://i.dell.com/sites/content/business/solutions/power/en/Documents/How_Dell_Accelerates_Product_Development_Worldwide_Using_PTC_Pro_ENGINEER_and_Windchill_Software.pdf</li>
+</ul>
+<h2>一句话机制</h2>
+<p>用单一产品数据仓库管理 ECAD/MCAD、<strong>software builds</strong>、BOM、可配置产品结构与相关文档，并统一变更/配置/发布流程。</p>
+<h2>能力摘录</h2>
+<ul>
+<li>Single product-data repository（含软件构建与可配置结构）</li>
+<li>变更、配置、项目、发布过程管理</li>
+<li>伙伴与非工程师的受控访问</li>
+<li>Web 可扩展全球访问</li>
+</ul>
+<h2>与本司问题映射</h2>
+<table>
+<thead>
+<tr>
+<th>本司痛点</th>
+<th>启示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>软件在 PDM 外流转</td>
+<td>软件构建应进入与硬件同一 PLM/PDM 仓，至少建立权威索引</td>
+</tr>
+<tr>
+<td>站点间 FTP/邮件传包</td>
+<td>用受控库替代点对点传输</td>
+</tr>
+<tr>
+<td>配置结构缺失</td>
+<td>「可配置产品结构」是 CTO 的前提，不只是零件列表</td>
+</tr>
+</tbody>
+</table>
+<h2>可复用设计点</h2>
+<ul>
+<li>软硬同仓或软硬索引同源</li>
+<li>发布与变更电子流覆盖软件构建</li>
+</ul></section><section class="sec"><h1 id="sec-21">S13 PLM in Standard vs CTO — BOM 配置归属</h1>
+<h2>出处</h2>
+<ul>
+<li>PLM in Standard Product and CTO businesses（Krios）<br />
+  https://www.krios.fi/plm-in-standard-product-and-cto-businesses/</li>
+</ul>
+<h2>一句话机制</h2>
+<p>CTO/大规模定制下，PLM 必须管理模块化与变异；关键决策是 <strong>BOM 配置能力放在 PLM 还是 ERP</strong>，且必须覆盖软件与文档配置，而不仅是机电。</p>
+<h2>要点</h2>
+<ul>
+<li>标准产品 PLM ≠ CTO PLM；后者重心在 variability</li>
+<li>BOM 配置「归属」决定 PLM–ERP 关系边界</li>
+<li>端到端配置可使每台设备生成序列号级资产 BOM、备件目录、甚至实例 3D/文档，服务安装与维保</li>
+</ul>
+<h2>与本司问题映射</h2>
+<table>
+<thead>
+<tr>
+<th>本司痛点</th>
+<th>启示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>流程走不通</td>
+<td>先明确：订单配置解析发生在哪套系统；权责不清会导致永远 POC</td>
+</tr>
+<tr>
+<td>服务现场安装</td>
+<td>目标应是「实例级交付包」（序列号 + 软硬 BOM + 文档），而非仅发货清单</td>
+</tr>
+<tr>
+<td>软件配置</td>
+<td>软件必须纳入同一配置决策，否则服务拿到的永远是残缺信息</td>
+</tr>
+</tbody>
+</table>
+<h2>可复用设计点</h2>
+<ul>
+<li>书面决定 BOM 配置系统归属</li>
+<li>为服务输出序列号级配置快照</li>
+</ul></section><section class="sec"><h1 id="sec-22">S14 HPE CTO BOM 规模现实</h1>
+<h2>出处</h2>
+<ul>
+<li>o9 Solutions 转述 HPE CTO 供应链实践（公开帖）<br />
+  https://www.linkedin.com/posts/o9solutions_aim10xontour-supplychain-digitaltransformation-activity-7245165548890689537-Pgl4</li>
+</ul>
+<h2>一句话机制</h2>
+<p>HPE 公开表述管理约 <strong>20 万</strong> BOM；CTO 业务的复杂度要求专门的 BOM 可视化与供应链决策系统，而不是人工表格。</p>
+<h2>与本司问题映射</h2>
+<ul>
+<li>「客户多、组合多」不是本司独有；大厂用 <strong>模块化 + 配置器 + 供应链数字孪生</strong> 承载，而不是为每单维护永久手工 BOM。</li>
+<li>若本司要重建流程，IT 与主数据投入必须按「组合爆炸」量级规划，否则会回到 POC 捷径。</li>
+</ul>
+<h2>可复用设计点</h2>
+<ul>
+<li>接受 CTO 数据规模，投资可视化与规则，而不是禁止变异</li>
+<li>BOM 治理是供应链能力，不只是研发文档工作</li>
+</ul></section>
+</main>
+<script>
+const drawer=document.getElementById('drawer'), mask=document.getElementById('mask');
+const open=()=>{drawer.classList.add('open');mask.classList.add('open')};
+const close=()=>{drawer.classList.remove('open');mask.classList.remove('open')};
+document.getElementById('menuBtn').onclick=(e)=>{e.preventDefault();open()};
+document.getElementById('closeBtn').onclick=(e)=>{e.preventDefault();close()};
+mask.onclick=close;
+document.querySelectorAll('#drawer a').forEach(a=>a.addEventListener('click',close));
+</script>
+</body></html>
