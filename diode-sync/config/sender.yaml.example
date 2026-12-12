@@ -1,0 +1,25 @@
+# 容器内源目录固定挂载为 /data/src
+source_dir: /data/src
+interval: 30
+concurrency: 1
+mirror_delete: true
+use_rename: true
+rescan_interval: 86400
+exclude:
+  - "*.tmp"
+  - "*.swp"
+  - ".DS_Store"
+state_dir: /var/lib/diode-sync
+audit_dir: /var/log/diode-sync
+# 非当日审计自动 gzip；年龄 >= N 天删除（0=不删）；日界按 timezone
+audit_retain_days: 30
+audit_compress: true
+audit_timezone: Asia/Shanghai
+
+# 默认：直连接收端。非透明网闸时改为网闸代理地址。
+ftp:
+  host: 192.168.2.10
+  port: 21
+  user: diode
+  password_file: /run/secrets/ftp_password
+  connect_timeout: 30

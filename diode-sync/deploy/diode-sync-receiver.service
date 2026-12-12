@@ -1,0 +1,14 @@
+[Unit]
+Description=Diode Sync Receiver (FTP mirror accept)
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/lib/diode-sync/run-receiver.sh
+ExecStop=/usr/local/lib/diode-sync/stop-receiver.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
