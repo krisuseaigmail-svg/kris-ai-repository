@@ -37,12 +37,12 @@ CSV 为 UTF-8 带 BOM，表头：
 
 ### 压缩与老化
 
-每轮批次写完摘要后维护一次：
+按 `audit_timezone`（默认 `Asia/Shanghai`）本地日界切分文件名。维护时机：每轮摘要后、推送端约每小时、接收端约每小时。
 
-- `audit_compress=true`（默认）：将**非当日**的 `audit-*.csv` / `summary-*.txt` 压成 `.gz`，并删除原文件
-- `audit_retain_days=30`（默认）：按文件名中的日期删除超过保留天数的文件（含 `.gz`）；设为 `0` 表示只压缩不删除
+- `audit_compress=true`（默认）：将**非当日**的 `audit-*.csv` / `summary-*.txt` 压成 `.gz`
+- `audit_retain_days=30`（默认）：文件名日期年龄 **≥ N 天** 则删除（含 `.gz`）；`0` 表示只压缩不删除
 
-对应 `site.env`：`AUDIT_COMPRESS`、`AUDIT_RETAIN_DAYS`。
+对应 `site.env`：`AUDIT_COMPRESS`、`AUDIT_RETAIN_DAYS`、`AUDIT_TIMEZONE`。
 
 ## 本地开发
 
@@ -62,13 +62,13 @@ pytest
 ```bash
 chmod +x pack.sh
 ./pack.sh
-# 产物: dist/diode-sync-1.0.0-sles15.6-x86_64.tar.gz
+# 产物: dist/diode-sync-1.0.1-sles15.6-x86_64.tar.gz
 ```
 
 包内含：
 
 - Docker 官方 Linux x86_64 静态引擎
-- `docker save` 导出的 `diode-sync:1.0.0` 镜像（内含 Python 3.12、pyftpdlib、watchdog、PyYAML）
+- `docker save` 导出的 `diode-sync:1.0.1` 镜像（内含 Python 3.12、pyftpdlib、watchdog、PyYAML）
 - `install.sh` 与 systemd 单元
 
 目标机不执行 `docker pull` / `pip install` / `zypper refresh`。
@@ -78,8 +78,8 @@ chmod +x pack.sh
 两端使用同一个压缩包。**务必先装接收端，再装推送端**。完整步骤、验收清单与排障见 [INSTALL.md](INSTALL.md)。
 
 ```bash
-tar -xzf diode-sync-1.0.0-sles15.6-x86_64.tar.gz
-cd diode-sync-1.0.0-sles15.6-x86_64
+tar -xzf diode-sync-1.0.1-sles15.6-x86_64.tar.gz
+cd diode-sync-1.0.1-sles15.6-x86_64
 cp site.env.example site.env
 # 编辑 site.env：FTP_PASSWORD、RECEIVER_HOST、源/目标目录
 sudo ./install.sh receiver   # 接收端
@@ -97,8 +97,9 @@ sudo ./install.sh sender     # 推送端
 - `SENDER_DATA_DIR`：推送端宿主机源目录（容器内只读挂载为 `/data/src`）
 - `RECEIVER_DATA_DIR`：接收端宿主机目标目录（挂载为 `/data/dst`）
 - `PASSIVE_START` / `PASSIVE_END`：被动端口段，默认 `50000-50100`
-- `AUDIT_RETAIN_DAYS`：审计保留天数，默认 `30`；`0` 表示不删除
+- `AUDIT_RETAIN_DAYS`：审计保留天数，默认 `30`（年龄 ≥ N 天删除）；`0` 表示不删除
 - `AUDIT_COMPRESS`：是否压缩非当日审计，默认 `true`
+- `AUDIT_TIMEZONE`：审计日界时区，默认 `Asia/Shanghai`
 
 高级项（默认不配置）：
 

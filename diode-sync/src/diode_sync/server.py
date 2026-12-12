@@ -20,6 +20,11 @@ from .scan import META_DIR, normalize_rel
 logger = logging.getLogger(__name__)
 
 
+def _is_manifest_rel(rel: str) -> bool:
+    rel = normalize_rel(rel)
+    return rel == MANIFEST_REL or rel.endswith("/manifest.csv")
+
+
 class AuditingFTPHandler(FTPHandler):
     audit: AuditLogger
     dest_dir: Path
@@ -43,7 +48,8 @@ class AuditingFTPHandler(FTPHandler):
             result="成功",
             note="FTP STOR 完成",
         )
-        if rel == MANIFEST_REL or rel.endswith("/manifest.csv"):
+        # 默认 use_rename 时清单先 STOR 到 .part，再 RNTO；此处只覆盖直写清单的场景
+        if _is_manifest_rel(rel):
             self._schedule_reconcile()
 
     def on_incomplete_file_received(self, file: str) -> None:
@@ -59,6 +65,35 @@ class AuditingFTPHandler(FTPHandler):
             result="失败",
             note="不完整传输",
         )
+
+    def ftp_RNTO(self, path: str):  # noqa: N802
+        """RNTO 完成后若目标是清单，再触发对齐。
+
+        推送端默认 use_rename：先 STOR 临时 .part，再 RNTO 成最终路径。
+        pyftpdlib 只在 STOR 完成时调用 on_file_received，不会在 rename 后再调一次，
+        因此必须在这里识别最终清单路径，否则严格镜像删除永远不会执行。
+        """
+        result = super().ftp_RNTO(path)
+        rel = self._rel_from_handler_path(path)
+        if result and _is_manifest_rel(rel):
+            logger.info("清单 RNTO 完成，调度对齐: %s", rel)
+            self._schedule_reconcile()
+        return result
+
+    def _rel_from_handler_path(self, path: str) -> str:
+        dest_root = Path(self.dest_dir).resolve()
+        candidates = [Path(path)]
+        try:
+            candidates.append(Path(self.fs.ftp2fs(path)))
+        except Exception:
+            pass
+        for dest in candidates:
+            try:
+                resolved = dest if dest.is_absolute() else (dest_root / dest)
+                return normalize_rel(str(resolved.resolve().relative_to(dest_root)))
+            except Exception:
+                continue
+        return normalize_rel(str(path).lstrip("/"))
 
     def _schedule_reconcile(self) -> None:
         with self._reconcile_lock:
@@ -90,6 +125,7 @@ def run_receiver(cfg: ReceiverConfig) -> None:
         "接收端",
         retain_days=cfg.audit_retain_days,
         compress=cfg.audit_compress,
+        timezone_name=cfg.audit_timezone,
     )
     authorizer = DummyAuthorizer()
     authorizer.add_user(cfg.ftp_user, cfg.ftp_password, str(dest), perm="elradfmwMT")
@@ -105,6 +141,24 @@ def run_receiver(cfg: ReceiverConfig) -> None:
     handler.timeout = 300
     handler.use_sendfile = False
 
+    stop = threading.Event()
+
+    def _maintenance_loop() -> None:
+        # 即使长时间无清单更新，也按本地日界做审计压缩/老化
+        while not stop.wait(3600):
+            try:
+                stats = audit.maintain()
+                logger.info(
+                    "接收端审计维护 compressed=%s deleted=%s",
+                    stats.compressed,
+                    stats.deleted,
+                )
+            except Exception:
+                logger.exception("接收端审计维护失败")
+
+    maint_thread = threading.Thread(target=_maintenance_loop, name="audit-maintain", daemon=True)
+    maint_thread.start()
+
     address = (cfg.listen_host, cfg.listen_port)
     server = FTPServer(address, handler)
     server.max_cons = 50
@@ -118,4 +172,7 @@ def run_receiver(cfg: ReceiverConfig) -> None:
         cfg.public_ip,
         dest,
     )
-    server.serve_forever()
+    try:
+        server.serve_forever()
+    finally:
+        stop.set()

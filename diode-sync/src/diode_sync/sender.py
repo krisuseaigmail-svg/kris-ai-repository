@@ -160,6 +160,7 @@ def run_sender(cfg: SenderConfig) -> None:
         "推送端",
         retain_days=cfg.audit_retain_days,
         compress=cfg.audit_compress,
+        timezone_name=cfg.audit_timezone,
     )
     trigger = threading.Event()
     stop = threading.Event()
@@ -170,6 +171,7 @@ def run_sender(cfg: SenderConfig) -> None:
     observer.start()
 
     last_full = 0.0
+    last_audit_maintain = 0.0
     logger.info("推送端启动，源目录=%s，目标=%s:%s", cfg.source_dir, cfg.ftp_host, cfg.ftp_port)
 
     try:
@@ -194,6 +196,18 @@ def run_sender(cfg: SenderConfig) -> None:
                 )
             except Exception:
                 logger.exception("同步轮次失败")
+            # 额外按小时维护一次，避免仅依赖批次摘要时遗漏日切
+            if now - last_audit_maintain >= 3600:
+                try:
+                    mstats = audit.maintain()
+                    logger.info(
+                        "推送端审计维护 compressed=%s deleted=%s",
+                        mstats.compressed,
+                        mstats.deleted,
+                    )
+                except Exception:
+                    logger.exception("推送端审计维护失败")
+                last_audit_maintain = now
             if not triggered:
                 # 周期扫描也会触发，无额外动作
                 pass

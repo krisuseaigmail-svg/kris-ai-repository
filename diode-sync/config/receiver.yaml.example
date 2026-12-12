@@ -9,6 +9,7 @@ state_dir: /var/lib/diode-sync
 audit_dir: /var/log/diode-sync
 audit_retain_days: 30
 audit_compress: true
+audit_timezone: Asia/Shanghai
 
 passive_ports:
   start: 50000

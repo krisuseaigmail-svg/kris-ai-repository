@@ -52,8 +52,13 @@ def test_audit_csv_bom_and_summary(tmp_path: Path):
 def test_audit_compress_and_retain(tmp_path: Path):
     audit = AuditLogger(tmp_path, "推送端", retain_days=7, compress=True)
     today = date(2026, 3, 10)
+    # 年龄 2 天：应压缩保留
     recent = tmp_path / "audit-sender-2026-03-08.csv"
     recent.write_text("时间,批次\nold,1\n", encoding="utf-8-sig")
+    # 年龄恰好 7 天：应删除
+    boundary = tmp_path / "summary-sender-2026-03-03.txt"
+    boundary.write_text("boundary\n", encoding="utf-8")
+    # 年龄更大：应删除
     old = tmp_path / "summary-sender-2026-02-01.txt"
     old.write_text("old summary\n", encoding="utf-8")
     today_file = tmp_path / "audit-sender-2026-03-10.csv"
@@ -61,9 +66,10 @@ def test_audit_compress_and_retain(tmp_path: Path):
 
     stats = audit.maintain(today=today)
     assert stats.compressed == 1
-    assert stats.deleted == 1
+    assert stats.deleted == 2
     assert not recent.exists()
     assert (tmp_path / "audit-sender-2026-03-08.csv.gz").exists()
+    assert not boundary.exists()
     assert not old.exists()
     assert today_file.exists()
     rows = read_audit_rows(tmp_path / "audit-sender-2026-03-08.csv.gz")
@@ -80,6 +86,22 @@ def test_audit_retain_zero_keeps_old_but_compresses(tmp_path: Path):
     assert stats.compressed == 1
     assert (tmp_path / "audit-receiver-2025-01-01.csv.gz").exists()
     assert not old.exists()
+
+
+def test_audit_next_local_day_compresses(tmp_path: Path):
+    audit = AuditLogger(
+        tmp_path,
+        "推送端",
+        retain_days=30,
+        compress=True,
+        timezone_name="Asia/Shanghai",
+    )
+    yesterday = tmp_path / "audit-sender-2026-03-09.csv"
+    yesterday.write_text("时间,批次\ny,1\n", encoding="utf-8-sig")
+    stats = audit.maintain(today=date(2026, 3, 10))
+    assert stats.compressed == 1
+    assert (tmp_path / "audit-sender-2026-03-09.csv.gz").exists()
+    assert not yesterday.exists()
 
 
 def test_manifest_roundtrip(tmp_path: Path):

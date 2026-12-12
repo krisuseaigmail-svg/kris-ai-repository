@@ -21,8 +21,8 @@
 ### 2.1 两端共同准备
 
 ```bash
-tar -xzf diode-sync-1.0.0-sles15.6-x86_64.tar.gz
-cd diode-sync-1.0.0-sles15.6-x86_64
+tar -xzf diode-sync-1.0.1-sles15.6-x86_64.tar.gz
+cd diode-sync-1.0.1-sles15.6-x86_64
 cp site.env.example site.env
 vi site.env
 ```
@@ -97,8 +97,9 @@ sudo systemctl stop diode-sync-receiver
 
 审计粗粒度配置（`site.env`）：
 
+- `AUDIT_TIMEZONE=Asia/Shanghai`：按此时区本地日界切分文件名
 - `AUDIT_COMPRESS=true`：非当日文件打成 `.gz`
-- `AUDIT_RETAIN_DAYS=30`：按文件名日期老化；`0` = 只压缩不删
+- `AUDIT_RETAIN_DAYS=30`：年龄 ≥ N 天删除；`0` = 只压缩不删
 
 ## 5. 排障
 

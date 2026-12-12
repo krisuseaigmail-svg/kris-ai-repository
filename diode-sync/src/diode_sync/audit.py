@@ -11,6 +11,7 @@ import threading
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 logger = logging.getLogger(__name__)
 
@@ -32,13 +33,29 @@ _AUDIT_NAME_RE = re.compile(
     r"^(?:audit|summary)-(?:sender|receiver)-(\d{4}-\d{2}-\d{2})\.(?:csv|txt)(?:\.gz)?$"
 )
 
+# 现场默认按中国本地日界切分/老化；可用 AUDIT_TIMEZONE 覆盖。
+DEFAULT_AUDIT_TZ = "Asia/Shanghai"
+
+
+def resolve_audit_tz(name: str | None = None):
+    tz_name = (name or DEFAULT_AUDIT_TZ).strip() or DEFAULT_AUDIT_TZ
+    try:
+        return ZoneInfo(tz_name)
+    except Exception:
+        logger.warning("无效审计时区 %s，回退 %s", tz_name, DEFAULT_AUDIT_TZ)
+        return ZoneInfo(DEFAULT_AUDIT_TZ)
+
+
+def audit_now(tz_name: str | None = None) -> datetime:
+    return datetime.now(resolve_audit_tz(tz_name))
+
 
 def utc_now() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%f")[:-3] + "Z"
 
 
-def today_stamp(today: date | None = None) -> str:
-    day = today or datetime.now(timezone.utc).date()
+def today_stamp(today: date | None = None, tz_name: str | None = None) -> str:
+    day = today or audit_now(tz_name).date()
     return day.strftime("%Y-%m-%d")
 
 
@@ -85,20 +102,22 @@ class AuditLogger:
         *,
         retain_days: int = 30,
         compress: bool = True,
+        timezone_name: str = DEFAULT_AUDIT_TZ,
     ):
         self.audit_dir = Path(audit_dir)
         self.role = role  # 推送端 / 接收端
         self.role_key = "sender" if role in {"推送端", "发送端"} else "receiver"
         self.retain_days = max(0, int(retain_days))
         self.compress = bool(compress)
+        self.timezone_name = timezone_name or DEFAULT_AUDIT_TZ
         self.audit_dir.mkdir(parents=True, exist_ok=True)
         self._lock = threading.Lock()
 
     def _csv_path(self, today: date | None = None) -> Path:
-        return self.audit_dir / f"audit-{self.role_key}-{today_stamp(today)}.csv"
+        return self.audit_dir / f"audit-{self.role_key}-{today_stamp(today, self.timezone_name)}.csv"
 
     def _summary_path(self, today: date | None = None) -> Path:
-        return self.audit_dir / f"summary-{self.role_key}-{today_stamp(today)}.txt"
+        return self.audit_dir / f"summary-{self.role_key}-{today_stamp(today, self.timezone_name)}.txt"
 
     def write(
         self,
@@ -167,8 +186,7 @@ class AuditLogger:
 
     def _maintain_locked(self, today: date | None = None) -> AuditMaintenanceStats:
         stats = AuditMaintenanceStats()
-        day = today or datetime.now(timezone.utc).date()
-        cutoff = None if self.retain_days <= 0 else day - timedelta(days=self.retain_days)
+        day = today or audit_now(self.timezone_name).date()
 
         for path in sorted(self.audit_dir.iterdir()):
             if not path.is_file():
@@ -178,18 +196,20 @@ class AuditLogger:
                 stats.skipped += 1
                 continue
 
-            if cutoff is not None and file_day < cutoff:
+            age_days = (day - file_day).days
+            # 保留 N 天：年龄 >= N 即删（含恰好满 N 天的文件）
+            if self.retain_days > 0 and age_days >= self.retain_days:
                 try:
                     path.unlink(missing_ok=True)
                     stats.deleted += 1
-                    logger.info("审计老化删除: %s", path.name)
+                    logger.info("审计老化删除: %s (age=%sd)", path.name, age_days)
                 except OSError as exc:
                     logger.warning("审计老化删除失败 %s: %s", path, exc)
                 continue
 
-            if file_day >= day:
+            if age_days < 1:
                 continue
-            if not self.compress or path.suffix == ".gz":
+            if not self.compress or path.name.endswith(".gz"):
                 continue
             try:
                 self._compress_file(path)
@@ -219,7 +239,7 @@ class AuditLogger:
 def read_audit_rows(path: Path) -> list[dict[str, str]]:
     if not path.exists():
         return []
-    if path.suffix == ".gz":
+    if path.suffix == ".gz" or path.name.endswith(".gz"):
         with gzip.open(path, "rt", encoding="utf-8-sig", newline="") as fh:
             return list(csv.DictReader(fh))
     with path.open("r", encoding="utf-8-sig", newline="") as fh:

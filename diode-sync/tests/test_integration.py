@@ -172,25 +172,26 @@ def test_add_overwrite_delete_and_audit(sync_env):
     assert stats.uploaded == 0
     assert stats.skipped == 1
 
-    # 删除本地文件，远端应对齐删除
+    # 删除本地文件：use_rename 下清单经 RNTO 落地，接收端必须自动对齐删除
     f1.unlink()
     stats = run_once(cfg, state, sender_audit)
     _wait_file(dst / MANIFEST_REL)
-    time.sleep(1.5)
-    # 若自动对齐未跑完，手工再对齐一次
-    if (dst / "dir" / "one.txt").exists():
-        reconcile_dest(dst, AuditLogger(sync_env["receiver_audit_dir"], "接收端"))
-    assert not (dst / "dir" / "one.txt").exists()
+    deadline = time.time() + 8
+    while time.time() < deadline:
+        if not (dst / "dir" / "one.txt").exists():
+            break
+        time.sleep(0.1)
+    assert not (dst / "dir" / "one.txt").exists(), "接收端未因清单 RNTO 自动删除多余文件"
+    receiver_csvs = list(Path(sync_env["receiver_audit_dir"]).glob("audit-receiver-*.csv"))
+    assert receiver_csvs
+    recv_rows = read_audit_rows(receiver_csvs[0])
+    assert any(r["动作"] == "删除" and r["相对路径"] == "dir/one.txt" for r in recv_rows)
 
     # 审计 CSV
     sender_csvs = list(Path(cfg.audit_dir).glob("audit-sender-*.csv"))
     assert sender_csvs
     rows = read_audit_rows(sender_csvs[0])
     assert any(r["动作"] == "上传" and r["结果"] == "成功" for r in rows)
-
-    receiver_csvs = list(Path(sync_env["receiver_audit_dir"]).glob("audit-receiver-*.csv"))
-    assert receiver_csvs
-    recv_rows = read_audit_rows(receiver_csvs[0])
     assert any(r["动作"] == "接收" and r["结果"] == "成功" for r in recv_rows)
 
 

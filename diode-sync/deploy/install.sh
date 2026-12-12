@@ -57,6 +57,7 @@ SENDER_RESCAN_INTERVAL="${SENDER_RESCAN_INTERVAL:-86400}"
 SENDER_USE_RENAME="${SENDER_USE_RENAME:-true}"
 AUDIT_RETAIN_DAYS="${AUDIT_RETAIN_DAYS:-30}"
 AUDIT_COMPRESS="${AUDIT_COMPRESS:-true}"
+AUDIT_TIMEZONE="${AUDIT_TIMEZONE:-Asia/Shanghai}"
 
 # 推送端实际连接地址
 CONNECT_HOST="${FTP_HOST:-${RECEIVER_HOST}}"
@@ -183,6 +184,7 @@ state_dir: /var/lib/diode-sync
 audit_dir: /var/log/diode-sync
 audit_retain_days: ${AUDIT_RETAIN_DAYS}
 audit_compress: ${AUDIT_COMPRESS}
+audit_timezone: ${AUDIT_TIMEZONE}
 ftp:
   host: ${CONNECT_HOST}
   port: ${CONNECT_PORT}
@@ -202,6 +204,7 @@ state_dir: /var/lib/diode-sync
 audit_dir: /var/log/diode-sync
 audit_retain_days: ${AUDIT_RETAIN_DAYS}
 audit_compress: ${AUDIT_COMPRESS}
+audit_timezone: ${AUDIT_TIMEZONE}
 passive_ports:
   start: ${PASSIVE_START}
   end: ${PASSIVE_END}

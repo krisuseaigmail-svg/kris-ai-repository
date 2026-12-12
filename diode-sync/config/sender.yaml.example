@@ -11,9 +11,10 @@ exclude:
   - ".DS_Store"
 state_dir: /var/lib/diode-sync
 audit_dir: /var/log/diode-sync
-# 非当日审计自动 gzip；超过 N 天按文件名日期删除（0=不删）
+# 非当日审计自动 gzip；年龄 >= N 天删除（0=不删）；日界按 timezone
 audit_retain_days: 30
 audit_compress: true
+audit_timezone: Asia/Shanghai
 
 # 默认：直连接收端。非透明网闸时改为网闸代理地址。
 ftp:

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "diode-sync"
-version = "1.0.0"
+version = "1.0.1"
 description = "单向网闸 FTP 目录镜像同步（推送端 → 接收端）"
 readme = "README.md"
 requires-python = ">=3.9"

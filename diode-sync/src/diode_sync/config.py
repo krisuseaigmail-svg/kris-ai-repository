@@ -26,6 +26,7 @@ class SenderConfig:
     audit_dir: Path = Path("/var/log/diode-sync")
     audit_retain_days: int = 30
     audit_compress: bool = True
+    audit_timezone: str = "Asia/Shanghai"
     connect_timeout: int = 30
 
 
@@ -43,7 +44,21 @@ class ReceiverConfig:
     audit_dir: Path = Path("/var/log/diode-sync")
     audit_retain_days: int = 30
     audit_compress: bool = True
+    audit_timezone: str = "Asia/Shanghai"
     mirror_delete: bool = True
+
+
+def _as_bool(value: Any, default: bool) -> bool:
+    if value is None:
+        return default
+    if isinstance(value, bool):
+        return value
+    text = str(value).strip().lower()
+    if text in {"1", "true", "yes", "on"}:
+        return True
+    if text in {"0", "false", "no", "off"}:
+        return False
+    return default
 
 
 def _read_password(path: str | Path | None, inline: str | None = None) -> str:
@@ -83,7 +98,8 @@ def load_sender_config(path: str | Path) -> SenderConfig:
         state_dir=_as_path(data.get("state_dir"), "/var/lib/diode-sync"),
         audit_dir=_as_path(data.get("audit_dir"), "/var/log/diode-sync"),
         audit_retain_days=int(data.get("audit_retain_days", 30)),
-        audit_compress=bool(data.get("audit_compress", True)),
+        audit_compress=_as_bool(data.get("audit_compress"), True),
+        audit_timezone=str(data.get("audit_timezone") or "Asia/Shanghai"),
         connect_timeout=int(ftp.get("connect_timeout", 30)),
     )
 
@@ -105,8 +121,9 @@ def load_receiver_config(path: str | Path) -> ReceiverConfig:
         state_dir=_as_path(data.get("state_dir"), "/var/lib/diode-sync"),
         audit_dir=_as_path(data.get("audit_dir"), "/var/log/diode-sync"),
         audit_retain_days=int(data.get("audit_retain_days", 30)),
-        audit_compress=bool(data.get("audit_compress", True)),
-        mirror_delete=bool(data.get("mirror_delete", True)),
+        audit_compress=_as_bool(data.get("audit_compress"), True),
+        audit_timezone=str(data.get("audit_timezone") or "Asia/Shanghai"),
+        mirror_delete=_as_bool(data.get("mirror_delete"), True),
     )
 
 
