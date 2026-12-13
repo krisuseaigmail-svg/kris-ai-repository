@@ -4,9 +4,12 @@
  */
 import pptxgen from "pptxgenjs";
 import { createRequire } from "module";
-import { copyFileSync, existsSync } from "fs";
+import { copyFileSync, existsSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from "fs";
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
+import { tmpdir } from "os";
+import { execFileSync } from "child_process";
+import JSZip from "jszip";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DOCS = join(__dirname, "..");
@@ -20,8 +23,8 @@ const ARTIFACT = "/opt/cursor/artifacts/方案2-USB-C一线通触摸屏-完整�
 
 const THEME = {
   name: "Cleanroom Signal",
-  headFontFace: "Arial",
-  bodyFontFace: "Arial",
+  headFontFace: "Microsoft YaHei",
+  bodyFontFace: "Microsoft YaHei",
   colors: {
     dk1: "12171C",
     lt1: "FFFFFF",
@@ -51,6 +54,8 @@ const C = {
   dark: "12171C",
 };
 
+const FONT = "Microsoft YaHei";
+
 const FOOTER = "超聚变 2288H V7 · USB-C 一线通触摸屏技术方案";
 
 const pres = new pptxgen();
@@ -66,6 +71,7 @@ function foot(s, n) {
     w: 11.4,
     h: 0.25,
     fontSize: 10,
+    fontFace: FONT,
     color: C.mute,
     margin: 0,
     isTextBox: true,
@@ -76,6 +82,7 @@ function foot(s, n) {
     w: 0.5,
     h: 0.25,
     fontSize: 10,
+    fontFace: FONT,
     color: C.mute,
     align: "right",
     margin: 0,
@@ -91,6 +98,7 @@ function h1(s, title, sub) {
     h: 0.5,
     fontSize: 30,
     bold: true,
+    fontFace: FONT,
     color: C.ink,
     margin: 0,
     isTextBox: true,
@@ -102,6 +110,7 @@ function h1(s, title, sub) {
       w: 12.2,
       h: 0.32,
       fontSize: 14,
+      fontFace: FONT,
       color: C.body,
       margin: 0,
       isTextBox: true,
@@ -121,7 +130,7 @@ function panel(s, x, y, w, h, fill = C.wash) {
 }
 
 function cell(text, opts = {}) {
-  return { text, options: { fontSize: 13, color: C.ink, ...opts } };
+  return { text, options: { fontSize: 13, fontFace: FONT, color: C.ink, ...opts } };
 }
 
 // —— 1 封面 ——
@@ -135,6 +144,7 @@ function cell(text, opts = {}) {
     w: 11,
     h: 0.4,
     fontSize: 16,
+    fontFace: FONT,
     color: C.teal,
     bold: true,
     margin: 0,
@@ -146,17 +156,19 @@ function cell(text, opts = {}) {
     w: 11.5,
     h: 0.7,
     fontSize: 36,
+    fontFace: FONT,
     bold: true,
     color: C.white,
     margin: 0,
     isTextBox: true,
   });
-  s.addText("一张线，同时完成显示、触控与供电", {
+  s.addText("单线同时完成显示、触控与供电", {
     x: 0.85,
     y: 3.3,
     w: 11.5,
     h: 0.45,
     fontSize: 20,
+    fontFace: FONT,
     color: "A8C8BF",
     margin: 0,
     isTextBox: true,
@@ -169,6 +181,7 @@ function cell(text, opts = {}) {
       w: 11,
       h: 1.4,
       fontSize: 15,
+      fontFace: FONT,
       color: "B0B8C0",
       margin: 0,
       isTextBox: true,
@@ -180,12 +193,12 @@ function cell(text, opts = {}) {
 {
   const s = pres.addSlide();
   s.addShape(pres.shapes.RECTANGLE, { x: 0, y: 0, w: 13.3, h: 7.5, fill: { color: C.white } });
-  h1(s, "现场要解决什么", "移动工作站太重；现场需要轻薄、可拿取、可触摸操作的显示终端");
+  h1(s, "现场需求与目标", "移动工作站过重，现场采用轻薄可持、可触摸操作的显示终端");
 
   const left = [
-    ["服务器现实", "只有 HDMI 出画面、USB 走数据，没有可用的原生 USB-C 视频主机口"],
-    ["人机交互", "检修时要边看 GNOME 桌面边点触操作，不能靠键鼠工作站"],
-    ["工程底线", "不改主板；优先成熟产品；终态屏侧尽量一根线"],
+    ["服务器接口", "提供 HDMI 视频输出与 USB 数据通道，不具备可用的原生 USB-C 视频主机口"],
+    ["人机交互", "检修过程需在 GNOME 桌面完成查看与触控操作，键鼠工作站形态不适用"],
+    ["工程约束", "不改造主板；优先成熟产品；终态形态为屏幕侧单线连接"],
   ];
   left.forEach((row, i) => {
     const y = 1.5 + i * 1.7;
@@ -196,6 +209,7 @@ function cell(text, opts = {}) {
       w: 5.5,
       h: 0.35,
       fontSize: 15,
+      fontFace: FONT,
       bold: true,
       color: C.teal,
       margin: 0,
@@ -207,6 +221,7 @@ function cell(text, opts = {}) {
       w: 5.5,
       h: 0.55,
       fontSize: 14,
+      fontFace: FONT,
       color: C.ink,
       margin: 0,
       isTextBox: true,
@@ -220,19 +235,21 @@ function cell(text, opts = {}) {
     w: 5.3,
     h: 0.35,
     fontSize: 14,
+    fontFace: FONT,
     bold: true,
     color: C.teal,
     margin: 0,
     isTextBox: true,
   });
   s.addText(
-    "把笔记本上常见的「USB-C 一线通」能力，搬到只有 HDMI 的服务器旁边：\n\n一根线到屏幕 = 1080p 画面 + 触摸 + 供电。",
+    "在仅具备 HDMI 输出的服务器侧复现笔记本常见的 USB-C 一线通能力：\n\n屏幕侧单线同时承载 1080p 画面、触摸与供电。",
     {
       x: 7.15,
       y: 2.45,
       w: 5.3,
       h: 2.4,
       fontSize: 16,
+      fontFace: FONT,
       color: C.white,
       margin: 0,
       isTextBox: true,
@@ -244,6 +261,7 @@ function cell(text, opts = {}) {
     w: 5.3,
     h: 0.7,
     fontSize: 13,
+    fontFace: FONT,
     color: "A8B0B8",
     margin: 0,
     isTextBox: true,
@@ -255,7 +273,7 @@ function cell(text, opts = {}) {
 {
   const s = pres.addSlide();
   s.addShape(pres.shapes.RECTANGLE, { x: 0, y: 0, w: 13.3, h: 7.5, fill: { color: C.white } });
-  h1(s, "系统怎么接", "服务器不直接出 USB-C 视频；中间必须有有源转换器充当「主机」");
+  h1(s, "系统架构", "服务器侧无原生 USB-C 视频主机口，由有源转换器承担主机角色");
 
   const nodes = [
     { t: "2288H", d: "HDMI\nUSB\n市电" },
@@ -272,6 +290,7 @@ function cell(text, opts = {}) {
       w: 2.6,
       h: 0.4,
       fontSize: 16,
+      fontFace: FONT,
       bold: true,
       color: C.ink,
       align: "center",
@@ -284,6 +303,7 @@ function cell(text, opts = {}) {
       w: 2.6,
       h: 1.3,
       fontSize: 14,
+      fontFace: FONT,
       color: C.body,
       align: "center",
       margin: 0,
@@ -296,6 +316,7 @@ function cell(text, opts = {}) {
         w: 0.4,
         h: 0.4,
         fontSize: 22,
+        fontFace: FONT,
         bold: true,
         color: C.teal,
         margin: 0,
@@ -318,6 +339,7 @@ function cell(text, opts = {}) {
       w: 3.5,
       h: 0.4,
       fontSize: 15,
+      fontFace: FONT,
       bold: true,
       color: C.teal,
       margin: 0,
@@ -329,6 +351,7 @@ function cell(text, opts = {}) {
       w: 3.5,
       h: 1.15,
       fontSize: 14,
+      fontFace: FONT,
       color: C.ink,
       margin: 0,
       isTextBox: true,
@@ -337,11 +360,11 @@ function cell(text, opts = {}) {
   foot(s, 3);
 }
 
-// —— 4 为什么难 ——
+// —— 4 关键约束 ——
 {
   const s = pres.addSlide();
   s.addShape(pres.shapes.RECTANGLE, { x: 0, y: 0, w: 13.3, h: 7.5, fill: { color: C.white } });
-  h1(s, "难点不在屏幕，在转换侧", "消费级便携触摸屏很成熟；能同时做好视频+触摸+供电的转换产品稀缺");
+  h1(s, "关键约束：转换侧能力分裂", "便携触摸屏供应成熟；同时具备视频、触摸回传与对屏供电的转换产品稀缺");
 
   s.addTable(
     [
@@ -356,6 +379,7 @@ function cell(text, opts = {}) {
           color: ri === 0 ? C.white : C.ink,
           bold: ri === 0 || ci === 0,
           fontSize: 13,
+          fontFace: FONT,
         })
       )
     ),
@@ -365,20 +389,21 @@ function cell(text, opts = {}) {
       w: 12.2,
       colW: [3.4, 1.6, 2.4, 2.2, 2.6],
       border: [{ pt: 0.5, color: C.line }],
-      fontFace: "Arial",
+      fontFace: "Microsoft YaHei",
       valign: "middle",
     }
   );
 
   panel(s, 0.55, 4.55, 12.2, 2.1, C.dark);
   s.addText(
-    "因此方案策略是：先用成熟屏 + 宣称三功能齐全的有源线做最小闭环；屏选双 Type-C，单线供电不够时立刻退成「信号一口 + 电源一口」，保证画面和触摸仍能跑通。只有成熟组合反复失败，才考虑定制服务器侧转换盒——不自研整屏。",
+    "方案策略：采用成熟触摸屏与宣称具备视频、触摸、供电能力的有源线构成最小闭环；屏幕选用双 Type-C，单线供电不足时切换为「信号一口 + 电源一口」，确保画面与触摸可验证。成熟组合多次无法闭合时，再评估定制服务器侧转换盒，不开展整屏自研。",
     {
       x: 0.85,
       y: 4.85,
       w: 11.6,
       h: 1.5,
       fontSize: 15,
+      fontFace: FONT,
       color: C.white,
       margin: 0,
       isTextBox: true,
@@ -419,6 +444,7 @@ function cell(text, opts = {}) {
     w: 7.1,
     h: 0.35,
     fontSize: 16,
+    fontFace: FONT,
     bold: true,
     color: C.teal,
     margin: 0,
@@ -432,6 +458,7 @@ function cell(text, opts = {}) {
       w: 7.1,
       h: 1.8,
       fontSize: 14,
+      fontFace: FONT,
       color: C.ink,
       margin: 0,
       isTextBox: true,
@@ -445,19 +472,21 @@ function cell(text, opts = {}) {
     w: 7.1,
     h: 0.35,
     fontSize: 16,
+    fontFace: FONT,
     bold: true,
     color: C.teal,
     margin: 0,
     isTextBox: true,
   });
   s.addText(
-    "主机 HDMI + USB-A → 屏侧 Type-C 弯头\n方向正确：服务器接便携屏；宣称一线通 + 触摸 + 供电\n低成本、可快速试错；供电能力需上机实测确认",
+    "主机 HDMI + USB-A → 屏侧 Type-C 弯头\n方向正确：服务器接便携屏；宣称一线通 + 触摸 + 供电\n采购周期短、成本可控；对屏供电能力以上机实测结果为准",
     {
       x: 5.4,
       y: 5.2,
       w: 7.1,
       h: 1.25,
       fontSize: 14,
+      fontFace: FONT,
       color: C.ink,
       margin: 0,
       isTextBox: true,
@@ -470,7 +499,7 @@ function cell(text, opts = {}) {
 {
   const s = pres.addSlide();
   s.addShape(pres.shapes.RECTANGLE, { x: 0, y: 0, w: 13.3, h: 7.5, fill: { color: C.white } });
-  h1(s, "接线：主路径与回退", "先冲单线；供电不够立即双口，不卡死联调");
+  h1(s, "主路径与回退路径", "优先屏幕侧单线；供电不足时切换双 Type-C 分路，保证联调可继续");
 
   panel(s, 0.55, 1.45, 12.2, 2.5, C.dark);
   s.addText("主路径 · 屏幕侧单线", {
@@ -479,6 +508,7 @@ function cell(text, opts = {}) {
     w: 11.5,
     h: 0.4,
     fontSize: 16,
+    fontFace: FONT,
     bold: true,
     color: C.teal,
     margin: 0,
@@ -492,6 +522,7 @@ function cell(text, opts = {}) {
       w: 11.5,
       h: 1.2,
       fontSize: 17,
+      fontFace: FONT,
       color: C.white,
       margin: 0,
       isTextBox: true,
@@ -505,19 +536,21 @@ function cell(text, opts = {}) {
     w: 11.5,
     h: 0.4,
     fontSize: 16,
+    fontFace: FONT,
     bold: true,
     color: C.rust,
     margin: 0,
     isTextBox: true,
   });
   s.addText(
-    "皮乐仕 → 一口：视频 + 触摸\n原装 5V3A → 另一口：只供电\n单线失败时仍可证明：协议、画面、触控都能闭环；再决定是否换转换器或定制转换盒",
+    "皮乐仕 → 一口：视频 + 触摸\n原装 5V3A → 另一口：只供电\n单线失败时仍可完成协议、画面与触控闭环验证，并据此决定更换转换器或启动转换盒定制评估",
     {
       x: 0.9,
       y: 5.0,
       w: 11.5,
       h: 1.35,
       fontSize: 15,
+      fontFace: FONT,
       color: C.ink,
       margin: 0,
       isTextBox: true,
@@ -530,7 +563,7 @@ function cell(text, opts = {}) {
 {
   const s = pres.addSlide();
   s.addShape(pres.shapes.RECTANGLE, { x: 0, y: 0, w: 13.3, h: 7.5, fill: { color: C.white } });
-  h1(s, "采购最小集与备用件", "先买能开测的，再备对照，不铺开全量选品");
+  h1(s, "采购最小集与备用件", "以可开测最小集为主，对照件按需增补，不扩大选品范围");
 
   s.addTable(
     [
@@ -548,6 +581,7 @@ function cell(text, opts = {}) {
           color: ri === 0 ? C.white : C.ink,
           bold: ri === 0 || ci === 0,
           fontSize: 13,
+          fontFace: FONT,
         })
       )
     ),
@@ -557,17 +591,18 @@ function cell(text, opts = {}) {
       w: 12.2,
       colW: [2.8, 5.6, 3.8],
       border: [{ pt: 0.5, color: C.line }],
-      fontFace: "Arial",
+      fontFace: "Microsoft YaHei",
       valign: "middle",
     }
   );
 
-  s.addText("不进入本方案：电池便携屏（洁净室与无电池原则冲突）；Type-C→HDMI 反方向线；非触摸便携屏。", {
+  s.addText("本方案不采用：内置电池便携屏、Type-C→HDMI 反方向线材、非触摸便携屏。", {
     x: 0.55,
     y: 6.35,
     w: 12.2,
     h: 0.45,
     fontSize: 13,
+    fontFace: FONT,
     color: C.body,
     margin: 0,
     isTextBox: true,
@@ -579,7 +614,7 @@ function cell(text, opts = {}) {
 {
   const s = pres.addSlide();
   s.addShape(pres.shapes.RECTANGLE, { x: 0, y: 0, w: 13.3, h: 7.5, fill: { color: C.white } });
-  h1(s, "如何判定成功", "只认服务器 + SUSE 实测；笔记本 Windows 测通不算数");
+  h1(s, "验收标准与阶段结论", "以服务器 + SUSE 实测为准；笔记本 Windows 环境结果不作为验收依据");
 
   const gates = [
     ["画面", "1920×1080@60 稳定"],
@@ -596,6 +631,7 @@ function cell(text, opts = {}) {
       w: 2.6,
       h: 0.35,
       fontSize: 14,
+      fontFace: FONT,
       bold: true,
       color: C.teal,
       margin: 0,
@@ -607,6 +643,7 @@ function cell(text, opts = {}) {
       w: 2.6,
       h: 0.7,
       fontSize: 14,
+      fontFace: FONT,
       color: C.ink,
       margin: 0,
       isTextBox: true,
@@ -628,6 +665,7 @@ function cell(text, opts = {}) {
       w: 2.6,
       h: 0.35,
       fontSize: 18,
+      fontFace: FONT,
       bold: true,
       color: C.teal,
       margin: 0,
@@ -639,6 +677,7 @@ function cell(text, opts = {}) {
       w: 2.6,
       h: 0.3,
       fontSize: 14,
+      fontFace: FONT,
       bold: true,
       color: C.white,
       margin: 0,
@@ -650,6 +689,7 @@ function cell(text, opts = {}) {
       w: 2.6,
       h: 0.3,
       fontSize: 12,
+      fontFace: FONT,
       color: "A8B0B8",
       margin: 0,
       isTextBox: true,
@@ -658,13 +698,14 @@ function cell(text, opts = {}) {
 
   panel(s, 0.55, 5.3, 12.2, 1.4);
   s.addText(
-    "下一步：按最小集采购 → 单线联调 → 不够电则双口 → SUSE 长稳 → 按 A/B/C/D 定形态。洁净室材料评估并行，不挡电性能。",
+    "实施顺序：按最小集采购，完成单线联调；供电不足则启用双口分路；在 SUSE 完成长稳验证后，按 A/B/C/D 确定产品形态。洁净室材料评估与电性能验证并行推进。",
     {
       x: 0.85,
       y: 5.65,
       w: 11.6,
       h: 0.8,
       fontSize: 15,
+      fontFace: FONT,
       color: C.ink,
       margin: 0,
       isTextBox: true,
@@ -675,6 +716,23 @@ function cell(text, opts = {}) {
 
 await pres.writeFile({ fileName: OUT });
 await applyTheme(OUT, THEME);
+
+// Force theme East-Asian / Hans slots to Microsoft YaHei
+{
+  const buf = readFileSync(OUT);
+  const zip = await JSZip.loadAsync(buf);
+  const themeFile = zip.file("ppt/theme/theme1.xml");
+  let xml = await themeFile.async("string");
+  xml = xml.replace(/<a:ea typeface="[^"]*"/g, `<a:ea typeface="${FONT}"`);
+  xml = xml.replace(/(<a:font script="Hans" typeface=")[^"]*(")/g, `$1${FONT}$2`);
+  zip.file("ppt/theme/theme1.xml", xml);
+  const out = await zip.generateAsync({
+    type: "nodebuffer",
+    compression: "DEFLATE",
+  });
+  writeFileSync(OUT, out);
+}
+
 console.log("Wrote", OUT);
 if (existsSync(dirname(ARTIFACT))) {
   copyFileSync(OUT, ARTIFACT);
