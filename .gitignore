@@ -1,1 +1,4 @@
 __pycache__/
+*.pyc
+node_modules/
+docs/usb-c-handheld-touchscreen/scripts/node_modules/

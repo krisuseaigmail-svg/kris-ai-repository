@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>方案2 · USB-C一线通触摸屏 · 完整技术方案</title>
+  <style>
+    :root {
+      --bg: #0f1317;
+      --panel: #1a1f24;
+      --text: #f4f6f8;
+      --mute: #8b9aa5;
+      --teal: #0e7c66;
+      --line: #2a333c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 1.25rem;
+      background: rgba(15, 19, 23, 0.92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 650;
+      letter-spacing: 0.01em;
+    }
+    header p {
+      margin: 0.2rem 0 0;
+      color: var(--mute);
+      font-size: 0.8rem;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    a.btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.55rem 0.9rem;
+      border-radius: 0.45rem;
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    a.btn-primary {
+      background: var(--teal);
+      color: #fff;
+    }
+    a.btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--line);
+    }
+    a.btn:hover { filter: brightness(1.08); }
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 3rem;
+    }
+    .toc {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .toc a {
+      color: var(--mute);
+      text-decoration: none;
+      font-size: 0.85rem;
+      padding: 0.45rem 0.6rem;
+      border: 1px solid var(--line);
+      border-radius: 0.4rem;
+      background: var(--panel);
+    }
+    .toc a:hover { color: var(--text); border-color: var(--teal); }
+    .slide {
+      margin-bottom: 1.75rem;
+      scroll-margin-top: 5rem;
+    }
+    .slide figcaption {
+      margin: 0 0 0.45rem;
+      color: var(--mute);
+      font-size: 0.85rem;
+    }
+    .slide img {
+      width: 100%;
+      height: auto;
+      border-radius: 0.5rem;
+      border: 1px solid var(--line);
+      background: #000;
+      display: block;
+    }
+    footer {
+      text-align: center;
+      color: var(--mute);
+      font-size: 0.8rem;
+      padding: 1rem;
+      border-top: 1px solid var(--line);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>方案2 · USB-C 一线通触摸屏 · 完整技术方案</h1>
+      <p>超聚变 2288H V7 · 洁净室检修 · 14 页 · 2026-12-13</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href="./方案2-USB-C一线通触摸屏-完整技术方案.pptx" download>下载 PPTX</a>
+      <a class="btn btn-secondary" href="./方案2-USB-C一线通触摸屏-完整技术方案.pdf" download>下载 PDF</a>
+    </div>
+  </header>
+  <main>
+    <nav class="toc" aria-label="目录">
+      <a href="#s01">封面</a>
+      <a href="#s02">01 执行摘要</a>
+      <a href="#s03">02 场景与需求</a>
+      <a href="#s04">03 系统架构</a>
+      <a href="#s05">04 协议与规范</a>
+      <a href="#s06">05 约束全景</a>
+      <a href="#s07">06 路径对比</a>
+      <a href="#s08">07 市场洞察</a>
+      <a href="#s09">08 屏幕选型</a>
+      <a href="#s10">09 转换器选型</a>
+      <a href="#s11">10 冻结最小集</a>
+      <a href="#s12">11 BOM</a>
+      <a href="#s13">12 验收判定</a>
+      <a href="#s14">13 结论决策</a>
+    </nav>
+
+    <figure class="slide" id="s01"><figcaption>封面</figcaption><img src="./slides/tech-01.jpg" alt="封面" loading="eager" /></figure>
+    <figure class="slide" id="s02"><figcaption>01 执行摘要</figcaption><img src="./slides/tech-02.jpg" alt="执行摘要" loading="lazy" /></figure>
+    <figure class="slide" id="s03"><figcaption>02 场景与需求拆解</figcaption><img src="./slides/tech-03.jpg" alt="场景与需求" loading="lazy" /></figure>
+    <figure class="slide" id="s04"><figcaption>03 系统架构与角色模型</figcaption><img src="./slides/tech-04.jpg" alt="系统架构" loading="lazy" /></figure>
+    <figure class="slide" id="s05"><figcaption>04 关键协议与行业规范</figcaption><img src="./slides/tech-05.jpg" alt="协议与规范" loading="lazy" /></figure>
+    <figure class="slide" id="s06"><figcaption>05 约束全景</figcaption><img src="./slides/tech-06.jpg" alt="约束全景" loading="lazy" /></figure>
+    <figure class="slide" id="s07"><figcaption>06 三条工程路径对比</figcaption><img src="./slides/tech-07.jpg" alt="路径对比" loading="lazy" /></figure>
+    <figure class="slide" id="s08"><figcaption>07 市场洞察</figcaption><img src="./slides/tech-08.jpg" alt="市场洞察" loading="lazy" /></figure>
+    <figure class="slide" id="s09"><figcaption>08 屏幕选型</figcaption><img src="./slides/tech-09.jpg" alt="屏幕选型" loading="lazy" /></figure>
+    <figure class="slide" id="s10"><figcaption>09 转换器选型</figcaption><img src="./slides/tech-10.jpg" alt="转换器选型" loading="lazy" /></figure>
+    <figure class="slide" id="s11"><figcaption>10 冻结方案：最小技术验证集</figcaption><img src="./slides/tech-11.jpg" alt="冻结最小集" loading="lazy" /></figure>
+    <figure class="slide" id="s12"><figcaption>11 最小可采购 BOM</figcaption><img src="./slides/tech-12.jpg" alt="BOM" loading="lazy" /></figure>
+    <figure class="slide" id="s13"><figcaption>12 验收门槛与阶段判定</figcaption><img src="./slides/tech-13.jpg" alt="验收判定" loading="lazy" /></figure>
+    <figure class="slide" id="s14"><figcaption>13 结论与请求决策</figcaption><img src="./slides/tech-14.jpg" alt="结论决策" loading="lazy" /></figure>
+  </main>
+  <footer>在线预览页 · 可直接下载 PPTX / PDF · 基于 docs/usb-c-handheld-touchscreen 研究报告蒸馏</footer>
+</body>
+</html>
