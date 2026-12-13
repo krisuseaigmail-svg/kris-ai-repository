@@ -563,50 +563,54 @@ function cell(text, opts = {}) {
 {
   const s = pres.addSlide();
   s.addShape(pres.shapes.RECTANGLE, { x: 0, y: 0, w: 13.3, h: 7.5, fill: { color: C.white } });
-  h1(s, "采购最小集与备用件", "以可开测最小集为主，对照件按需增补，不扩大选品范围");
+  h1(s, "采购最小集与备用件", "以可开测最小集为主，对照件按需增补；价格为公开渠道快照");
 
   s.addTable(
     [
-      ["角色", "型号", "备注"],
-      ["触摸屏", "优派 TD1600-2", "主选；双口可回退"],
-      ["有源线", "皮乐仕 HDMI→C 带触摸供电弯头 1 m", "下单锁死「带供电触摸」SKU"],
-      ["屏电源", "随屏 5V3A", "回退路径用"],
-      ["功率计", "USB-C 功率计 ×1", "判断供电是否够"],
-      ["视频对照（可选）", "绿联 CM323", "画面基线"],
-      ["触摸对照（可选）", "Lindy 43423", "文档写明支持 touch"],
+      ["角色", "型号", "参考价", "备注"],
+      ["触摸屏", "优派 TD1600-2", "约 ¥1599", "主选；双口可回退"],
+      ["有源线", "皮乐仕 HDMI→C 带触摸供电弯头 1 m", "约 ¥119", "锁死「带供电触摸」SKU"],
+      ["屏电源", "随屏 5V3A", "含在屏价", "回退路径用"],
+      ["功率计", "USB-C 功率计 ×1", "约 ¥50–100", "判断供电是否够"],
+      ["视频对照（可选）", "绿联 CM323", "约 ¥150–200", "画面基线"],
+      ["触摸对照（可选）", "Lindy 43423", "约 £25–39", "官方 Supports touch"],
     ].map((row, ri) =>
       row.map((t, ci) =>
         cell(t, {
           fill: { color: ri === 0 ? C.dark : ri === 1 || ri === 2 ? "E6F3EF" : ri % 2 ? "EEF2F4" : C.white },
           color: ri === 0 ? C.white : C.ink,
-          bold: ri === 0 || ci === 0,
-          fontSize: 13,
+          bold: ri === 0 || ci === 0 || ci === 2,
+          fontSize: 12,
           fontFace: FONT,
         })
       )
     ),
     {
       x: 0.55,
-      y: 1.4,
+      y: 1.35,
       w: 12.2,
-      colW: [2.8, 5.6, 3.8],
+      colW: [2.4, 5.0, 2.0, 2.8],
       border: [{ pt: 0.5, color: C.line }],
       fontFace: "Microsoft YaHei",
       valign: "middle",
     }
   );
 
-  s.addText("本方案不采用：内置电池便携屏、Type-C→HDMI 反方向线材、非触摸便携屏。", {
-    x: 0.55,
-    y: 6.35,
-    w: 12.2,
-    h: 0.45,
-    fontSize: 13,
-    fontFace: FONT,
-    color: C.body,
-    margin: 0,
-    isTextBox: true,
-  });
+  panel(s, 0.55, 5.55, 12.2, 1.15);
+  s.addText(
+    "最小集合计（屏 + 有源线 + 功率计）：约 ¥1768–1818。可选对照另计。下单前以实时报价为准。\n本方案不采用：内置电池便携屏、Type-C→HDMI 反方向线材、非触摸便携屏。",
+    {
+      x: 0.8,
+      y: 5.75,
+      w: 11.7,
+      h: 0.8,
+      fontSize: 13,
+      fontFace: FONT,
+      color: C.ink,
+      margin: 0,
+      isTextBox: true,
+    }
+  );
   foot(s, 7);
 }
 
