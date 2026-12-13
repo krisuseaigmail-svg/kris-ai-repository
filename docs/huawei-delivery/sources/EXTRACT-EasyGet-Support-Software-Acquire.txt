@@ -1,0 +1,36 @@
+华为现场/服务获取软件包路径摘录（公开安装指南，2026-12 采集）
+
+一、推荐路径：EasyGet + ICS Lite
+1. 登录 EasyGet：https://info.support.huawei.com/comdev/easyget/
+2. 按产品/方案、用户类型、局点/部署场景筛选软件包清单
+3. 「全量申请」→ 审批通过后勾选包 → 用 ICS Lite 下载
+4. 同步下载资料与数字签名（.p7s / .asc）
+说明：软件包发布约两天后 EasyGet 才可见下载信息（NCE 安装指南英文版）
+
+二、备选路径：support.huawei.com 产品页「软件」页签
+1. 登录华为企业网技术支持网站
+2. 搜索产品名（如 EasySuite / iMaster NCE-HisecInsight）
+3. 进入产品支持页 →「软件」页签按版本下载软件包 + 签名文件
+
+三、安装前强制门禁：OpenPGP / PGPVerify
+- 包与签名同目录；用 PGPVerify + KEYS/KEYS.txt 校验
+- 全 PASS 才可装；WARN/FAIL 禁止使用，重新下载或联系支持
+- 企业客户工具：https://support.huawei.com/enterprise/zh/tool/pgp-verify-TL1000000054
+
+四、EasySuite 现场消费方式
+- 工具包三分法：安装工具包 / 规划或解决方案包 / 业务软件包
+- 本地加载到 EasySuite 解压目录 var/software/，或在线拉取
+- 「准备软件包」页 Check Integrity → 全部就绪后再环境检查与安装
+
+五、HCC Turnkey（云栈本地交付）
+- 交付机可在客户 DC（本地交付）或远程交付中心 + 客户侧 Agent
+- WinSCP 上传插件/软件包/签名到 Turnkey 节点指定目录
+- 系统自动校验软件包齐套后再 Install
+- 硬件初始配置与软件部署分离：硬件 checklist 本地完成，软件走 Turnkey 编排
+
+来源：
+- https://support.huawei.com/enterprise/zh/doc/EDOC1100509217/8f1d10e2
+- https://support.huawei.com/enterprise/zh/doc/EDOC1100558368/c40af3e5
+- https://support.huawei.com/enterprise/en/doc/EDOC1100356264
+- https://support.huawei.com/enterprise/en/doc/EDOC1100404234/df593267
+- https://support.huawei.com/enterprise/en/doc/EDOC1100404234/4cfac432
