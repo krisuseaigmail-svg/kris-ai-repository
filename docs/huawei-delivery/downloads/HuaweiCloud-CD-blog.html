@@ -1,0 +1,944 @@
+
+            <!doctype html>
+
+
+<html lang="zh-CN" site="china">
+    <head>
+        <meta charset="UTF-8">
+<meta name="applicable-device" content="pc,mobile">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+<meta name="baidu-site-verification" content="nsMgQr28vc" />
+<meta http-equiv="x-dns-prefetch-control" content="on">
+
+<link  rel="icon" href="/favicon.ico" />
+<link rel="stylesheet" href="https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-site/archive/china/static/v2_resources/css/global.css" />
+<link rel="stylesheet" type="text/css" href="https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-develop/archive/china/zh-cn/developer/developer-page/css/developer-common.css" />
+<script src="https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-develop/archive/china/zh-cn/developer/developer-page/js/jquery.min.js"></script>
+<link rel="canonical" href="https://bbs.huaweicloud.com/blogs/237972"/>
+        <title>华为云如何构建高效可信的持续交付能力 | 分享实录-云社区-华为云</title>
+        <meta name="keywords" content="价值,devops,团队,高质量,测试,开发者,云社区,华为云"/>
+        <meta name="description" content="软件研发的目的是持续并且快速地交付高质量的有价值的软件给客户。"/>
+        <meta name="templateName" content="blogs-detail-pep2.0">
+        <link rel="stylesheet" type="text/css" href="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources/css/prism-tomorrow.css"/>
+        <link rel="stylesheet" type="text/css" href="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources/css/editor-content.css"/>
+        <link rel="stylesheet" type="text/css" href="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources/css/markdown.css"/>
+        <link rel="stylesheet" type="text/css"  href="https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-site/archive/china/static/v2_resources/css/product-icons.css"/>
+        <script src="https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-site/archive/commons/3rdlib/polyfill/polyfill.min.js"></script>
+        <link rel="stylesheet" type="text/css" href="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources/ydcomm/libs/newblog_css/banner.css"/>
+        <link rel="stylesheet" type="text/css" href="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources/ydcomm/libs/newblog_css/blog-detail.css"/>
+        <script src="https://developer.huaweicloud.com/portal-res-static/developer-preload-header.js?url=https://developer.huaweicloud.com/common/hwcheader2023.html"></script>
+        <script src="https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-develop/archive/china/zh-cn/developer/developer-page/js/developer-pep2-template.js"></script>
+        <script>
+            var detailId = '237972',
+            fuxiStatic = 'https://res-hd.hc-cdn.cn/ecology',
+            staticVersion = '9.3.209',
+            wxTitleText = "华为云如何构建高效可信的持续交付能力 | 分享实录",
+            weixinImg = "https://fileserver.developer.huaweicloud.com/FileServer/getFile/community/355/175/441/0001588043355175441.20250424154803.38030385004534985082887849738706:20261213172426:2415:1BBF2047A1FFCED8B516DF919E2441B7AAFAA1EC748EA4843CBF1A79F67F9B65.png",
+            weixinDomain = "https://bbs-img.huaweicloud.com/blogs/img/",
+            obsDomain = "https://bbs-img.huaweicloud.com",
+            // blogs-js.js 的变量
+            blogId = "f63b3f7eefac41538e3b21d42c222d1b",
+            sourceUid  = "0888ba8b1000f3891fd6c000d257dc84",
+            is_lock = "0",
+            bloggerId = "1588043355175441",
+            ssoDomain = "https://auth.huaweicloud.com",
+            bbsDomain = "https://bbs.huaweicloud.com",
+            developerDomain = "https://developer.huaweicloud.com",
+            curBlogTitle = "华为云如何构建高效可信的持续交付能力 | 分享实录",
+            curBlogId = "f63b3f7eefac41538e3b21d42c222d1b",
+            pageNo =  "1",
+            _blogsStatus = parseInt("3"),
+            _isLock = parseInt("0"),
+            _notPassReason = "",
+            devdataDomain = "https://devdata.huaweicloud.com";
+            var blog_attachment_appId = "7243D4285EFB4DC9AEF2E5CC3511AC50";
+            var advUrl = "www.huaweicloud.com/ad/blog_bottom.html";
+            var advId = "pep-ad-img_1664508731473";
+            var tags = "DevOps,云原生";
+            var blogValue = {
+                blog_id: blogId,
+                tag: tags,
+                title : curBlogTitle,
+            }
+        </script>
+        <style>
+            :not(pre) > code{
+                max-width: 100%;
+            }
+            html {
+                scroll-padding-top: 80px;
+            }
+        </style>
+        <script src="https://res-hd.hc-cdn.cn/eco-devkit-cdn/1.0.48/eco-security.js"></script>
+        <script>
+          EUI.security.startProtection({
+            disableScriptText: false,
+            checkAttrAssignment: false,
+            disableDocumentWrite: false,
+            confirmBeforeRedirect: false,
+            disableTimerText: false,
+            protectJQueryDomApi: false,
+          });
+        </script>
+    </head>
+    <body id="blogs_detial_home_page">
+        <script>
+            !function(x, n) {
+                window[n] = window[n] || {};
+                window[n].config = {
+                    "appId": "65F5EB2606914739A5D5D464DF6DFFB0",
+                    "setting": "perf,jsTrack,api,uba,rtti",
+                    "crossOriginApi": true,
+                    "hashMode": true,
+                    "closeReportFMP": true,
+                    "smartJsErr": true,
+                    "sendResource": true,
+                    "options": {
+                        "api": {
+                        "headers": [
+                            ""
+                        ],
+                        "query": true,
+                        "body": true
+                        },
+                        "whiteScreen": {
+                            "rootElements": [
+                                "html",
+                                "body",
+                                "#app",
+                                "#root"
+                            ]
+                        }
+                    }
+                }
+                var o = document.createElement('script');
+                o.src = x, o.async = !0;
+                var d = document.body.firstChild;
+                document.body.insertBefore(o, d);
+            }('https://res.hc-cdn.com/FurionSdk/furion-cdn.min.js', '__fr');
+        </script> 
+        
+        
+    
+         
+                <script>window.$aioList = [ "" ]; window.$aioCdnPrefix = 'https://res.hc-cdn.com/';</script>
+            
+
+<script>
+    window.gConfig =  window.gConfig || {};
+    window.gConfig.isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    var hClassName;
+    if(window.gConfig.isMobile){
+        hClassName = ' phone';
+    }else{
+        hClassName = ' pc';
+    }
+    if(window.$aioList) {
+        for(var i=0; i<window.$aioList.length; i++) {
+            if(window.$aioCdnPrefix){
+                var cdnprefix = location.host.indexOf('.cn') !== -1 && (window.$aioList[i].indexOf('cnpm-pep-components') !== -1 || window.$aioList[i].indexOf('cnpm-pep-solution-thirdParty') !== -1 || window.$aioList[i].indexOf('cnpm-pep-experience-process') !== -1 || window.$aioList[i].indexOf('cnpm-pep-htmlcomponent') !== -1) ? 'https://portal.hc-cdn.com/' : window.$aioCdnPrefix;
+                if(window.$aioList[i].length>0) {
+                    document.write('<link rel="stylesheet" href="' + cdnprefix + window.$aioList[i]+'/' + (window.gConfig.isMobile?'m':'pc')+'/index.css" />');
+                }
+            } else {
+                if(window.$aioList[i].length>0) {
+                    document.write('<link rel="stylesheet" href="https://res.hc-cdn.com/'+window.$aioList[i]+'/'+(window.gConfig.isMobile?'m':'pc')+'/index.css" />');
+                }
+            }
+        }
+    }
+    var root = document.documentElement;
+    root.className += hClassName ; 
+</script>
+<link rel="stylesheet" type="text/css" href="https://portal.hc-cdn.com/cnpm-baseui/2.8.11/index.css" />
+
+    
+
+
+        <hd-header></hd-header>
+        
+        <div id="content" data-site="china">
+            <div class="message-tip" style="display: none">冒泡提示</div>
+            
+            
+            <div class="main-content main-content-blog-detail">
+                
+<!-- 页签PC&mb start -->
+<ul class="por-breadcrumb">
+  <li class="por-breadcrumb-item">
+      <a class="por-link-blue" href="https://bbs.huaweicloud.com" target="_blank"
+        rel="noopener noreferrer">云社区</a>
+  </li>
+  <li class="por-breadcrumb-item">
+      <a class="por-link-blue" href="https://bbs.huaweicloud.com/blogs" target="_blank"
+        rel="noopener noreferrer">博客</a>
+  </li>
+  <li class="por-breadcrumb-item">
+      <!-- 博客详情标题 -->
+      华为云如何构建高效可信的持续交付能力 | 分享实录
+  </li>
+</ul>
+<!-- 页签PC&mb end -->
+                <div class="tips-wrapper" hidden><div class="page-transit-tips"></div></div>
+                <div class="wrapper-main">
+                    
+<ul class="float-left-lists">
+  <li id="float-comment" mate_data_ts="bbs_blogdetail_comment.click.华为云如何构建高效可信的持续交付能力 | 分享实录" class="list-item item-comment"><i class="icon-float-list icon-float-comment"></i></li>
+  <li id="float-vote" mate_data_ts="bbs_blogdetail_like.click.华为云如何构建高效可信的持续交付能力 | 分享实录" class="list-item item-vote"><i class="icon-float-list icon-float-vote"></i></li>
+  <li id="float-like" mate_data_ts="bbs_blogdetail_collect.click.华为云如何构建高效可信的持续交付能力 | 分享实录" class="list-item item-like"><i class="icon-float-list icon-float-like"></i></li>
+  <li id="float-share" class="list-item item-share hasTips">
+      <i class="icon-float-list icon-float-share"></i>
+      <div class="float-tips-block">
+          <ul class="float-share-list">
+              <li class="item-weixin">
+                  <span class="icon-float-share-list icon-share-weixin"></span>
+                  <p class="por-text-caption-t1">微信</p>
+                  <div class="share-tips">
+                    <p class="qrcode-cover weixin-share"></p>
+                  </div>
+              </li>
+              <li class="item-weibo" mate_data_ts="bbs_blogDetail_share.click.weibo_华为云如何构建高效可信的持续交付能力 | 分享实录">
+                <a href="https://service.weibo.com/share/share.php?title=华为云如何构建高效可信的持续交付能力 | 分享实录&nbsp;软件研发的目的是持续并且快速地交付高质量的有价值的软件给客户。&url=https://bbs.huaweicloud.com/blogs/237972" target="_blank" rel="noopener noreferrer">
+                  <span class="icon-float-share-list icon-share-weibo"></span>
+                  <p class="por-text-caption-t1">微博</p>
+                  <div class="share-tips">
+                    <p class="weibo-share">分享文章到微博</p>
+                  </div>
+                </a>
+              </li>
+              <li class="item-link" mate_data_ts="bbs_blogDetail_share.click.link_华为云如何构建高效可信的持续交付能力 | 分享实录">
+                    <span class="icon-float-share-list icon-share-link"></span>
+                    <p class="por-text-caption-t1">复制链接</p>
+                    <div class="share-tips">
+                        <p class="link-share">复制链接到剪贴板</p>
+                    </div>
+              </li>
+          </ul>
+      </div>
+  </li>
+</ul>
+                    <div class="cloud-blog-detail-left">
+                        
+
+<div class="blog-content-body">
+    <!-- 博客标题 -->
+    <h1 class="cloud-blog-detail-title">华为云如何构建高效可信的持续交付能力 | 分享实录</h1>
+    <!-- 博主博客信息PC&mb start -->
+    <div class="common-blog-icons common-blog-icons-cloud-blog">
+        <div id="report_btn" class="report-btn" data-type="1">举报</div>
+        <div class="m-author-min-head color_text_weaken_dark">
+            <a href="/community/usersnew/id_1588043355175441" class="author-min-head target_self" target="_blank" rel="noopener noreferrer">
+                <img id="headImg" referrerpolicy="no-referrer" class="authorImg currentImg" path="https://res.hc-cdn.com/ecology/5.12.102/v2_resources/ydcomm/images/default_user.png" src="https://res.hc-cdn.com/ecology/5.12.102/v2_resources/ydcomm/images/default_user.png">
+            </a>
+            <a class="sub-content-username por-link-red" href="/community/usersnew/id_1588043355175441" target="_blank" rel="noopener noreferrer">Cynthia成</a>
+            <span class="article-write-time isPc"> 发表于 2021/01/18 11:16:36</span>
+            <span class="article-write-time isMb">2021/01/18</span>
+        </div>
+        <div class="m-blog-view-info color_text_weaken_dark">
+            <i class="icon-view"></i>
+            <span class="view-count" data-count="16250"></span>
+            <i class="icon-comment"></i>
+            <span class="comment-count" data-count="0"></span>
+            <i class="icon-vote"></i>
+            <span class="vote-count" data-count="2"></span>
+        </div>
+        <div id="edit_delete"></div>
+    </div>
+    <!-- 博主博客信息PC&mb end -->
+    <!-- 博客摘要 start -->
+    <div class="cloud-blog-detail-summary ">
+        【摘要】 软件研发的目的是持续并且快速地交付高质量的有价值的软件给客户。
+    </div>
+    <!-- 博客摘要 end -->
+
+    <!-- 博客正文内容 start -->
+    <div class="cloud-blog-detail-content-wrap">
+        <div class="cloud-blog-detail-content blog-content-block-0" id="blogContent">
+            <p><b>一、高效可信的持续交付<span></span></b></p>
+<p><b>1.1 </b><b>软件研发的目的<span></span></b></p>
+<p>持续交付是一个大家平时提得比较多的话题，高效是持续交付的目的，具体到华为云的场景下，<b>持续交付的最终目的是高效和可信两者的结合。<span></span></b></p>
+<p>总体而言，<b>软件研发的目的是持续并且快速地交付高质量的有价值的软件给客户。</b>首先研发是一个快速且持续交付的过程；其次研发是面向客户的，交付的软件必须是对客户而言高质量且有价值的，而质量是多方位多维度的，其衡量标准除了价值以外，还包括稳定性、安全性、可靠性、可扩展性等。<span></span></p>
+<p><b>1.2 </b><b>软件生命周期<span></span></b></p>
+<p><img alt="1.png" class="mce_image  lazyload" id="image_images_161093936213715" src="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources/ydcomm/libs/images/loading.gif" data-src="https://fileserver.developer.huaweicloud.com/FileServer/getFile/community/355/175/441/0001588043355175441.20250424154802.54736890327464780133809656343766:20261213172426:2415:62D297E7CE236611269FE6160752F79A2359CA36263EC9AC04B8A938455DAB69.png" referrerpolicy="no-referrer"></p>
+<p>从<b>软件生命周期管理的全过程</b>来看，产品的<span>idea</span>产生后，进入开发，然后到部署发布，最后到运维，这是一个端到端的完整的流程，每个环节缺一不可。<span></span></p>
+<ul> 
+ <li>开发环节，会有针对性地做各种测试，包括静态测试、动态测试、黑盒测试、白盒测试、灰盒测试等，这些测试会在不同的环境之上分层进行，由不同的角色去承载；<span></span></li> 
+ <li>发布环节包括对在制品的管理，发布什么是由前端的发布计划决定的；<span></span></li> 
+ <li>每个环节都有部署的动作，自动化部署的过程会衔接前端的开发过程。<span></span></li> 
+</ul>
+<p><b>往深一层：<span></span></b></p>
+<ul> 
+ <li>整个前端更多的是创新的过程，在这个过程中可以看到很多方法论，比如设计思维、精益创业、数字化转型等，这里的创新代表的是业务侧的诉求，传统业务需要通过新的方法、新的技术来实现赋能和转型；<span></span></li> 
+ <li>创新的idea落到研发环节去实现，开发部署发布有CI/CD进行支撑；<span></span></li> 
+ <li>最后到运维和运营，不只是上线后需要运营，像现在服务类的产品都讲究云化，既然是一个<span>service</span>，就需要对<span>service</span>构建整套面向用户、面向内容、面向产品的运营体系。<span></span></li> 
+</ul>
+<p>回到业务侧，将上述从产品到研发的流程映射到整个<b>产品生命周期</b><b>。</b></p>
+<ul> 
+ <li>偏前端的阶段是增值类的，产品创新是有价值的，写的代码也是有价值的；<span></span></li> 
+ <li>而偏后端的阶段则是非增值的，比如测试，对最终客户来说是必要但不增值的。<span></span></li> 
+</ul>
+<p>增值的部分，我们追求的是最终的效果；非增值的部分，我们追求的是效率，即我要<b>高效地完成这个过程，以便于达到最后的结果。<span></span></b></p>
+<p>要通过过程来保证效果，因此过程也是必不可少的。但在这些过程中有很多工作是重复的，比如测试、部署，我们需要通过自动化的方式去赋能。这就是我们通常讲的<b><span>DevOps</span>的意义，通过自动化的流程和工具，让机器去完成重复性的工作。<span></span></b></p>
+<p>观全貌我们不难发现，在整个软件<span>/</span>产品生命周期，<b>质量</b>通过逐层的测试、验证、反馈等贯穿始终。另外，其中也包括大量<b>安全</b>类的活动，比如在产品创新阶段要考虑安全性的诉求；在开发过程通过黑盒、白盒、静态、动态等测试保证安全。<span></span></p>
+<p>最后落到<b>可信</b>的层面，华为整个研发体系服务于整体的业务诉求，大家都知道，华为处于通信行业，通信是一个关乎国计民生的领域，对安全的要求非常高，提供的产品和服务必须可靠可信，因此我们做了很多可信工程的设计。<span></span></p>
+<p><b>二、可信工程<span></span></b></p>
+<p><b>2.1 </b><b>华为软件工程建设历程<span></span></b></p>
+<p><img alt="2.png" class="mce_image  lazyload" id="image_images_161093938074366" src="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources/ydcomm/libs/images/loading.gif" data-src="https://fileserver.developer.huaweicloud.com/FileServer/getFile/community/355/175/441/0001588043355175441.20250424154803.58291461825353451958211295258454:20261213172426:2415:3F1AE0ABAB9D773EE8B5162530FAC70CE01D77E133E16BD0F2AC23AE1DA39646.png" referrerpolicy="no-referrer">自上世纪四五十年代起，开始有了第一台大型计算机，软件工程也随之兴起并发展至今。华为成立于1987年，最开始是单兵作业或小团队作业的方式，后来随着业务的增长团队规模不断扩大，如何支撑大规模集团军作业？为解决这一问题，我们开始引入IPD，由此进入<b>IPD1.0时代。</b>随着互联网技术的发展，有了敏捷开发、CMMI、DevOps持续交付、云原生等方法论和实践，我们将这些优秀的方法论和实践合并到IPD1.0的框架中，使之更灵活地适应实际的软件研发需求。</p>
+<p>2019年起，我们开始做<b><span>IPD2.0</span>，</b>其中<b>一个非常关键的点是可信。<span></span></b></p>
+<p><b>2.2 </b><b>何为“可信”<span></span></b></p>
+<p>我们先来给“可信”下个定义。<span></span></p>
+<p><b>可信是每个系统在业务意图之外同时具有韧性、<span>Security</span>安全性、隐私性、<span>Safety</span>安全性、可靠性、可用性六个特征的确定性程度。<span></span></b></p>
+<p><img alt="3.png" class="mce_image  lazyload" id="image_images_16109393929908" src="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources/ydcomm/libs/images/loading.gif" data-src="https://fileserver.developer.huaweicloud.com/FileServer/getFile/community/355/175/441/0001588043355175441.20250424154803.17559280970871905344835134708382:20261213172426:2415:B7828CD2ED0CD8BD40A68E2C1ECDBCDED384F92545637B1B87C8D94FFC0D93D0.png" referrerpolicy="no-referrer"></p>
+<p>也就是说，每个系统在业务意图（即功能性诉求）之外，还需要同时具备<b><span>6</span>个特性：</b><span></span></p>
+<ul> 
+ <li><b>韧性</b>，服务宕机是否能够自动拉起来？系统能否经受得住大规模并发冲击？<span></span></li> 
+ <li><b>安全性，</b>这里有两个单词代表安全性特质：<b><span>Security</span>和<span>Safety</span>。</b>其中<span>Security</span>侧重数据安全、信息安全，<span>Safety</span>侧重环境安全等。<span></span></li> 
+ <li>除此以外，还需要考虑<b>隐私性、可靠性、可用性</b>等特质。<span></span></li> 
+</ul>
+<p>华为的可信工程将这6个特性作为基本的诉求，再关联业务意图，高效地完成业务目标，带给客户价值的同时兼顾可信。<span></span></p>
+<p><b>2.3 </b><b>可信价值流框架<span></span></b></p>
+<p>如果大家了解精益等实践，就知道<b>研发实际上是一个价值流交付的过程。</b>那么，可信价值流框架是什么样的呢？<b>可信价值流框架是产品生命周期端到端的过程，以终为始，我们要的是结果安全、结果可信、过程可信，</b>即我们通过过程的可信达到结果可信赖、可依赖、安全的目标。<span></span></p>
+<p><b>将整个产品生命周期进行拆解：<span></span></b></p>
+<ul> 
+ <li>在安全治理层面，我们需要有可信治理，包括可信要求、责任和权利、分层级治理、人才和文化等；<span></span></li> 
+ <li>在过程可信层面，要有相关的确定性预防、确定性应对、机密性、完整性、一致性和双向可跟踪性、风险管理等，在过程中做到整体把控；<span></span></li> 
+ <li>最后到结果可信层面，包括前文提到的<span>6</span>个特性。<span></span></li> 
+</ul>
+<p>再细化下来，又涉及到<b>产品定义阶段、产品实现阶段、产品预发布阶段、产品使用阶段等，</b>每个阶段都在传统软件工程的基础之上，加入具体的动作去满足整体可信的要求。比如，产品定义阶段，在规划和设计中考虑可信诉求；产品实现阶段，考虑编码是否安全、编译是否多次可用，交付给不同客户的软件包是否正确，测试是否可重复<span>……</span>在产品预发布和使用阶段也会有很多相应的策略实现可信。<span></span></p>
+<p>技术层面，我们通过使用建模和仿真技术、密码学的加解密协议、操作系统可信等<b>技术使能可信。<span></span></b></p>
+<p>这是<b>一条完整的通过过程可信达到结果可信的路径，最终我们通过各级度量进行持续改进。<span></span></b></p>
+<p><b>2.4 </b><b>华为云<span>HE2E DevOps</span>框架<span>v2.0</span></b><b></b></p>
+<p><b><img alt="4.png" class="mce_image  lazyload" id="image_images_161093942182225" src="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources/ydcomm/libs/images/loading.gif" data-src="https://fileserver.developer.huaweicloud.com/FileServer/getFile/community/355/175/441/0001588043355175441.20250424154803.44783072328074310922048738752929:20261213172426:2415:4F594CAD8579E8F204EC395E8B4026938DB0D78F976484DFAF7120EA1D53EC7B.png" referrerpolicy="no-referrer"></b></p>
+<p><b>华为云集合业界先进理念和华为<span>30</span>年研发经验，总结出一套可操作可落地的端到端一站式开发方法论和工具链——华为云<span>HE2E DevOps</span>框架。<span></span></b></p>
+<ul> 
+ <li>首先，它是<b>端到端的<span>DevOps</span>开发框架，</b>包括从规划设计到迭代开发到持续测试再到持续交付的全过程。我们认为仅仅只做好工程端不足以支撑整个业务，一定要延伸并回归到业务侧，实现端到端的闭环。<span></span></li> 
+ <li>其次，它的整个过程融合了大量以<b>可信</b>为目的的手段，去支撑整个<span>DevOps</span>流程。<span></span></li> 
+</ul>
+<p>华为云<span>HE2E DevOps</span>自<span>2018</span>年发布<span>1.0</span>版本，到今年发展为<span>2.0</span>版本。<b>华为云<span>HE2E DevOps</span>框架<span>v2.0</span>整体分为<span>6</span>大阶段：规划与设计、开发与集成、测试与反馈、安全与审计、部署与发布、运维与监控。</b>本文将着重介绍工程端的内容，包括开发与集成、测试与反馈、安全与审计、部署与发布。<span></span></p>
+<p><b>三</b><b>、</b><b>开发与集成</b></p>
+<p><b>3.1 </b><b>CloudNative</b><b>实践</b><b></b></p>
+<p>云的服务本身就是生于云长于云的，因此我们一直在做CloudNative实践，<b>在架构、工程交付、全功能团队、云环境四部分不断优化，持续提升质量。</b></p>
+<ul> 
+ <li>架构优化，架构整体进行微服务改造，统一微服务框架到<span>SpringCloud</span>里，进行业务拆分架构解耦，轻量级通信。<span></span></li> 
+ <li>全功能团队，架构拆分后，团队需要根据架构做相应的验收和匹配。我们试点服务化全功能团队，单个Service由<span>2-Pizza</span>小团队对开发、测试、部署上线、运维端到端负责。<span></span></li> 
+ <li>工程交付，践行<span>DevOps</span>交付模式，构建端到端交付流水线，微服务独立开发、构建、测试、部署、发布、现网运维。<span></span></li> 
+ <li>研发全云化，依赖研发云<span>I</span>层和<span>P</span>层资源和成熟基础服务，基于华为云打造云化服务工具链和环境。<span></span></li> 
+</ul>
+<p><b>3.2 Cloud Native</b><b>能力构建铁三角</b></p>
+<p>从以上4个方面我们不难得出<b>构建云原生的</b><b>Cloud Native</b><b>能力必不可少的铁三角：架构、组织、工程，</b>我认为中间还应该加上<b>价值交付。</b>回到最初那句话：<b>研发的目的是持续并且快速的交付高质量的有价值的软件给客户。</b><b></b></p>
+<p><b>1</b><b>）架构层面<span></span></b></p>
+<ul> 
+ <li><b>采用服务化架构<span>/</span>微服务架构实现全面解耦。</b>把系统划分为多个功能内聚、粒度合适、业务边界清晰、独立自治的服务<span>/</span>微服务。<span></span></li> 
+ <li><b>使用自服务、敏捷的云化基础设施服务。</b>依赖底层云化基础设施的服务提供运行资源，使用云监控服务监控自身运行状态，同时根据运行状态出发运维事件，实现弹性伸缩、故障自愈等。<span></span></li> 
+ <li><b>通过<span>API</span>重用云原生公共服务提供的基础能力和架构能力。</b>不管内部还是外部的服务之间，都可以通过<span>API</span>的方式自动生成相关接口和用例，来进行构建和定义，包括数字化转型里的开放平台、开放银行等都是通过<span>API</span>来进行支撑。现在比较流行的说法“<span>API</span>经济”可以了解一下，此处不展开。<span></span></li> 
+</ul>
+<p><b>2</b><b>）工程层面<span></span></b></p>
+<ul> 
+ <li>系统与环境、流程、配置解耦，人员团队之间也进行相应的解耦与匹配。<span></span></li> 
+ <li>DevOps，运维和开发相互融合，高度协同，共担职责。<span></span></li> 
+ <li>实践极速迭代，持续交付，快速相应业务变化，缩短<span>TTM</span>。<span></span></li> 
+</ul>
+<p><b>3</b><b>）组织层面<span></span></b></p>
+<ul> 
+ <li>全功能团队，团队中包括产品、架构、设计、开发、测试、运维等角色，吃自己的狗粮，自己的产品一定要自己去上线发布和维护，每个人轮岗去负责发布的过程，这样所有人都知道产品上线发布的流程。这样做有几个好处：技能的相互传递、打造全栈，不会依赖于某一个角色。<span></span></li> 
+ <li>云化运维团队，基于云平台提供的监控、报警等能力，成立专门的团队负责系统运行时的质量，保证系统可用性和业务无中断的升级、回滚。运维团队更多的是构建工具平台和流程，进行赋能。<span></span></li> 
+</ul>
+<p><b>3.3</b><b>微服务化目标<span></span></b></p>
+<ul> 
+ <li>系统解耦，功能内聚，提升需求交付效率。通过业务的拆解和解耦，让系统敏捷起来。<span></span></li> 
+ <li>践行<span>API First</span>。通过服务化，让服务提供者和消费者之间通过微服务<span>API</span>建立契约。<span></span></li> 
+ <li>低成本可伸缩架构。可灵活进行水平、横向扩展，平滑上云，架构上支撑应用市场业务的快速发展。<span></span></li> 
+ <li>服务自治。通过在线的微服务治理结合云平台，实现微服务的弹性伸缩、熔断降级等。<span></span></li> 
+ <li>探索一体化服务团队。建立<span>2-Pizza Team</span>，通过全功能团队的建设，让业务真正敏捷起来。<span></span></li> 
+</ul>
+<p><b>3.4</b><b>微服务实践 <span>- </span>顶层统一设计<span></span></b></p>
+<p>总结起来是：<b>大兵团作战，顶层设计，统一认识，组织赋能。</b>角色上分为研发<span>&amp;</span>运维团队、设计<span>&amp;</span>开发<span>&amp;</span>测试骨干、架构师，每个角色要做什么，通过培训和赋能的方式来进行定义和支撑。<span></span></p>
+<p><b>3.5 </b><b>微服务<span>12</span>设计原则<span></span></b></p>
+<p>我们有一套一站式的微服务管理平台来支撑微服务的<span>12</span>设计原则。<span></span></p>
+<p><img alt="5.png" class="mce_image  lazyload" id="image_images_161093944131152" src="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources/ydcomm/libs/images/loading.gif" data-src="https://fileserver.developer.huaweicloud.com/FileServer/getFile/community/355/175/441/0001588043355175441.20250424154804.83172786136002025137323252382169:20261213172426:2415:0609D0A89738F06A2FC570128E47F50B65B5AF21C2ADD12477CF6CADC5D2D712.png" referrerpolicy="no-referrer"><b>3.6 </b><b>Clean Code</b></p>
+<p><b>1</b><b>）<span>Clean Code</span>机制<span></span></b></p>
+<p>业界一致认为，编写<span>Clean Code</span>能有效减少漏洞，降低系统脆弱性，是实现软件可信的重要举措。我们内部也非常强调<b><span>Clean Code</span>（代码整洁），建立起一整套完整、具备快速反馈能力、可持续生成好代码的机制。</b><b></b></p>
+<p>华为有自己的Clean Code定义和文化。通过Committer机制、门禁机制、代码极致共享等做相关过程的支撑，通过开发者测试对整体质量进行把控；并建立三层模型和六级标准，支撑实时代码评估、版本交付阶段性评估和产品长期演进的年度评估。<span></span></p>
+<p><b>2</b><b>）</b><b>Clean Code</b><b>评估</b></p>
+<p>业界<span>Clean Code</span>评估标准是：高效、可移植、安全、简介、可靠、可测试。<b>华为持续对业界最新标准进行有效的代码评估，并结合实践建立了三层质量模型和六级质量评分标准。<span></span></b></p>
+<p><b>关键举措</b>包括：建设分级标准，我们会对不同系统进行评级；开发可视化工具；建立定期评估指导场景；持续对标业界刷新评估模型。<span></span></p>
+<p><b>3.7&nbsp; </b><b>华为</b><b>Committer</b><b>工程实践<span></span></b></p>
+<p>Committer来源于开源社区，大家都知道开源社区的协作模式是分布在全球各地的开发者以协同贡献的方式进行开发，代码贡献者的能力、水平、责任心等参差不齐，因此必须在代码入库之前进行<span>Committer</span>评审以保证质量。华为内部也有开源的机制，借鉴这一实践，形成自己的Committer机制。<span></span></p>
+<p><b>华为的<span>Committer</span>机制实际上是一套流程来保证整体的代码质量，包括三个角色：<span></span></b></p>
+<ul> 
+ <li>Developer，负责创建本地代码分支、本地开发、开发自检与测试等工作；<span></span></li> 
+ <li>Reviewer，负责对代码进行检视；<span></span></li> 
+ <li>Committer，负责做最后的质量把关。</li> 
+</ul>
+<p>底层通过IT基础设施来保证编译部署、测试等过程，通过自动化工具使能，减轻评审的重复劳动。<span></span></p>
+<p><b>整个</b><b>Committer</b><b>流程由几个核心点：<span></span></b></p>
+<ul> 
+ <li>代码的开发、提交与合入权限应要分离，以避免攻击者冒用员工权限植入恶意代码；<span></span></li> 
+ <li>通过检视和审核的意见对工程师进行辅导提升团队软件能力。<span></span></li> 
+ <li>入库审核还能反向驱动前端代码检视提升，促进<span>Developer</span>具备编写<span>Clean Code</span>的能力。<span></span></li> 
+</ul>
+<p><b>四、测试与反馈<span></span></b></p>
+<p><b>4.1 </b><b>华为云全场景测试服务框架<span></span></b></p>
+<p><b>华为云全场景测试服务框架</b><b>提供一站式端到端测试自动化智能化解决方案，为企业构建测试中台，提升企业测试专业度及测试效能。</b>整个测试框架分为三大块：测试设计、设计执行、测试分析，包括测试设计、测试用例管理、服务接口测试、<span>WebUI</span>测试、终端测试、性能测试、安全测试、导流测试、在线测试及测试分析报告等功能。底层有一套完整的测试管理平台来支撑。<span></span></p>
+<p><b>全场景测试服务有</b><b>3</b><b>个要点</b><b>：</b><b></b></p>
+<ul> 
+ <li><b>Test Left</b><b>，</b><b>测试左移</b><b>。</b>在研发或产品生命周期的早期阶段就可以介入和开展测试，并且测试的工作不是只由测试人员来承担，也就是说测试是一个活动，而不是一个独立的角色。<span></span></li> 
+ <li><b>Automate Everything</b><b>：尽可能多自动化</b>。在业务早期阶段，快速构建起来做一些验证，所有这些测试用例逐渐都要变成自动化的方式，这样才能重复性地、一遍一遍地支撑业务快速交付的过程。<span></span></li> 
+ <li><b>Test Right</b><b>，</b><b>测试右移</b><b>。</b>类生产环境始终不是真正的生产环境，没办法模拟所有生产环境的场景，我们还需要开展大量的线上测试。</li> 
+</ul>
+<p>全流程测试，每个阶段都有对应的测试动作：开发环节有验收测试、单元测试、功能测试、<span>coding</span>里的代码质量把控也是测试；测试环节有回归测试、集成测试、性能测试、安全合规类测试等；部署环节有<span>A/B</span>测试、在线上环境和生产环境做一些复杂测试，还包括吃自己的狗粮等。<span></span></p>
+<p>整个测试会分三级进行，分别是个人级、服务级、产品级。每级的流水线都会涉及到质量活动，流水线也会分层分级：<span></span></p>
+<ul> 
+ <li>个人级流水线的质量活动是从本地开发环境到Alpha环境，包括代码检查单元测试、编译构建、安全扫描、接口测试等，然后通过分支合并到<span>Beta</span>环境；<span></span></li> 
+ <li>服务级流水线的质量活动是从Beta环境到Gamma环境，除了上述测试以外，还需要跑老特性回归测试、浏览器兼容性测试、性能测试等；<span></span></li> 
+ <li>产品级流水线的质量活动是从<span>Gamma</span>环境到生产环境，本层级需要加入专项测试，比如产品级性能测试、可靠性测试、长稳测试、安全测试等。</li> 
+</ul>
+<p><b>4.2 </b><b>微服务交付过程持续开展质量活动</b></p>
+<p>在微服务交付过程中有不同的环境，比如Alpha环境、<span>Beta</span>环境、<span>Gamma</span>环境等，每个环节有相关的质量检查门禁和验收标准，以及现网的质量活动。这些质量活动由不同的角色来承担：<span></span></p>
+<ul> 
+ <li>前端设计阶段，参与的主要是架构师和开发工程师；<span></span></li> 
+ <li>开发过程主要由开发工程师来承担，架构师也会承担开发的工作，但他做得更多的是关键的跨服务之间的设计和开发；<span></span></li> 
+ <li>发布阶段，开发工程师执行发布的动作，测试工程师会从端到端进行质量把控，并对开发工程师进行支撑和赋能。<span></span></li> 
+ <li>生产环境，开发工程师和运维工程师一起对系统进行支撑，测试工程师会做一些现网测试、导流测试、混沌测试等。<span></span></li> 
+</ul>
+<p><b>4.3 </b><b>测试度量指标体系</b></p>
+<p>除了流程以外，我们还会有一些质量定义和度量标准。<b>测试度量标准总体分为两类：</b>过程指标和结果指标。过程度量包括：覆盖率、执行率、测试效率等；结果度量包括：功能测试、性能测试、安全测试、可靠性测试等。<span></span><img alt="6.png" class="mce_image  lazyload" id="image_images_161093945976533" src="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources/ydcomm/libs/images/loading.gif" data-src="https://fileserver.developer.huaweicloud.com/FileServer/getFile/community/355/175/441/0001588043355175441.20250424154804.82136857965066418135170794901671:20261213172426:2415:3FC6991ECC47661CE7C78C74B0210B039264EC3B69F1D3B0C5B3BFFC2E804D8D.png" referrerpolicy="no-referrer"><b>五、安全与审计</b></p>
+<p><b>5.1 DevSecOps</b><b>的价值和实践<span></span></b></p>
+<p>安全和可信直接相关，说到可信，大家自然会联想到安全。权衡<span>DevOps</span>速度与现有安全要求的需求，催生了一个名为<span>DevSecOps</span>的模型。<span></span></p>
+<p>什么是<span>DevSecOps</span>？<b><span>DevSecOps</span>基于“安全问题，人人有责”的原则，它强调应用程序开发人员可以怎样把安全检查与他们的集成和部署流水线构建到一起。</b>简单来说，就是把安全层面的活动渗入到<span>DevOps</span>开发过程的各个环节中。 在华为云的实践中，我们更关注在软件开发过程中植入安全活动保证软件生产的可信可靠和稳定。<span></span></p>
+<p><b>5.2 </b><b>华为企业级安全工程实践<span></span></b></p>
+<p>同样从软件生命周期来看，华为企业级安全工程实践基于<span>DevOps</span>流水线，在计划、编码与构建、验证、发布与运维运营等每个阶段都有相应的安全考核点和实践介入，底层会有标准和规范、技术和能力、工具和流程来支撑，全流程保障网络安全，实现安全设计、安全编码、安全测试、安全运维。<span></span></p>
+<p><b>5.3 CodeCheck</b><b>安全</b><b></b></p>
+<p>华为内部自研了一个工具：<b>CodeCheck</b>，以应对严苛的安全要求，保证整体代码质量和安全。我们分别从能力、效率和生态运营来看<span>CodeCheck</span>。<span></span></p>
+<ul> 
+ <li>能力上对应三个级别：桌面级<span>-</span>编码开发环节，嵌入<span>IDE</span>，编码时执行快速检查；个人门禁级<span>-</span>代码提交入库时，提供入库门禁和规则集，快速检查；版本级<span>-</span>持续集成、持续交付的过程中，提供全量检查、告警闭环处理工程化能力。<span></span></li> 
+ <li>效率上，前端桌面级和个人门禁级可做到秒级至分钟级标准；到了线上环节，因为要跑的环节非常多，所以是小时级。<span></span></li> 
+ <li>生态运营上，我们的工具是对内做服务，对外做客户支撑。<span></span></li> 
+</ul>
+<p><b>5.4 </b><b>安全规则<span></span></b></p>
+<p><b>我们的安全规则来源于两个层面：<span></span></b></p>
+<ul> 
+ <li>外部视角：借鉴外部的规则，将业界的标准和最佳实践沉淀下来，变成安全编码的知识库和规则集。<span></span></li> 
+ <li>内部视角：华为内部有大量的产品线和产品形态，我们定义出<span>TOP10</span>的质量和安全问题，将长期场景梳理和安全检查的经验积累成规则。<span></span></li> 
+</ul>
+<p>业界经常提及的<b>静态分析安全测试（</b><b>SAST</b><b>）</b>包括四层：编译、构建、语法分析、语义分析，安全检查涉及的技术栈明显更深，华为提供全栈能力、多语言支持，支持深入的语义分析能力。如果把质量和安全结合到一起，需要一些规则和引擎来支撑，还需要引入一些智能化的手段，自动检查、自动修复。<span></span></p>
+<p><b>华为内部将规则集分为三层</b><b>：</b><b>公司级</b><b>、</b><b>产品线级</b><b>、</b><b>产品级</b><b>/</b><b>版本级<span>/</span>工程级。</b>公司级规则集包括强制规则集，比如低误报，默认必须扫除，而检视规则集则可根据需要勾选；产品线级规则集和产品级规则集，产品线管理员配置为强制要求，其余的规则集可根据产品特性进行选择。<span></span></p>
+<p><b>整个工具不仅仅是简单的安装</b><b>+</b><b>运行</b><b>，</b><b>而是一个</b><b>MN</b><b>矩阵式的运营体系。</b>从规则定义上来讲，有公司级、产品线级、产品级等不同层级的规则；从时间周期上看，哪些规则放在开发者桌面<span>IDE</span>里、哪些规则要放在流水线里、哪些规则要放在版本构建里，都有一个设计的过程。<span></span></p>
+<p><img alt="7.png" class="mce_image  lazyload" id="image_images_161093947565362" src="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources/ydcomm/libs/images/loading.gif" data-src="https://fileserver.developer.huaweicloud.com/FileServer/getFile/community/355/175/441/0001588043355175441.20250424154805.78037079919851970706903065478813:20261213172426:2415:2B95E1AF508DEBADD2A60C2833FC634F44F706A19C0DEDAA0A6DBC48130DF2FF.png" referrerpolicy="no-referrer"><b>5.5 </b><b>企业级专家服务<span></span></b></p>
+<p>在安全层面，我们提供了企业级专家服务，其服务策略类似于医院看诊。普通“发烧感冒”的诊治，提供基础服务；针对“大病重症”，提供专业的自动化检查能力及工程配套能力；针对“疑难杂症”，提供顾问式专家服务。<span></span></p>
+<p><b>六</b><b>、</b><b>部署与发布</b></p>
+<p><b>6.1 </b><b>持续交付核心实践<span></span></b></p>
+<p>持续交付的过程是和持续开发与集成、自动化测试等关联在一起的。比如分层快速闭环，在测试的时候就会分不同的层级去执行，分层的目的是为了快速反馈和闭环。<span></span></p>
+<p>持续交付的核心实践除分层快速闭环外，还包括：小迭代高节奏交付、自动化<span>&amp;</span>可视化流水线、自动化持续部署、缩短单点耗时、高效标准化环境等。<span></span></p>
+<p><b>6.2 </b><b>发布的分支模型和<span>CI/CD</span>流水线<span></span></b></p>
+<p>自动化部署的背后是标准化环境，需要代码的分支结构和整体的<span>CI/CD</span>流水线有很好的匹配和映射关系。<span></span></p>
+<p>我们从代码主干上拉出来一个代码分支，在上面做相关的开发，提交后自动拉起来一个<span>CI</span>流水线，对代码进行静态检查和自动化构建，包括部署包准备、代码合并等，最终通过个人级别的流水线后，跑到生产环境上，整个过程都是和<span>CI/CD</span>流水线关联在一起的。<span></span></p>
+<p><b>6.3 </b><b>可信</b><b>Built-In</b><b>的流水线</b><b></b></p>
+<p>我们把可信的概念内建到整个流水线里，自动化检查、验证，过程中获取反馈，支持实现<span>CI/CD</span>过程的高效可信。<span></span></p>
+<p>如果代码层面是可信的，到编译构建的时候，可以可重复地高效地构建出来；同时，测试活动中也会加入可信相关的检查点；到上线后，<span>Chaos Monkey</span>等实践也都是跟可信直接相关的，比如我们经常强调的弹性、稳定性等。<span></span></p>
+<p><b>6.4 </b><b>Everything as Code </b><b>一切皆代码<span></span></b></p>
+<p>可能有人会问：怎么防范我的环境里被人植入漏洞？其实环境也好、过程也好，都可以代码化，代码化后就可以把它纳入到整个版本管控中，这样的话所有的修改和变更都可以自动化，也可以针对这些环境和过程进行安全审计。<span></span></p>
+<p>我们称之为<b>Everything as Code </b><b>一切皆代码。</b>除了基础设施以外，编排、配置、测试、数据库、流水线、代码都可以这种方式呈现出来，这样就可以实现版本化、自动化和标准化。再往上到<span>Service</span>也如此，<span>Service as Code</span>实际上就是我们想要强调的<span>API</span>。<span></span></p>
+<p><b>6.5 </b><b>灰度发布策略驱动自动化部署与回滚<span></span></b></p>
+<p>在发布的时候，我们会有各级发布的机制。首先我们会做一级的灰度发布，找一些重点<span>MVP</span>客户，或者内部使用者，发布给自用环境；没问题的话再进行二级灰度，这时会适度扩大范围，开放给全网<span>10%</span>左右的用户；然后再做三级灰度；最后才是全量发布。<span></span></p>
+<p>在这个过程中，一旦任何一级出现问题，马上就可以进行修复和回滚。同时我们会做一些在线导流测试，结合<span>AB</span>测试进行业务层面的探索，我们一直强调<b>通过技术的手段赋能业务。</b><span></span></p>
+<p><b>七</b><b>、总结<span></span></b></p>
+<p>以上介绍的是华为云的DevOps体系，其核心除了通常我们所说的“高效”、“持续交付”以外，更重要的一点是“可信”。我们将这一体系称为<b>“云与安生时代的<span>DevOps</span>体系框架”</b>。<span></span><img alt="8.png" class="mce_image  lazyload" id="image_images_16109394870068" src="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources/ydcomm/libs/images/loading.gif" data-src="https://fileserver.developer.huaweicloud.com/FileServer/getFile/community/355/175/441/0001588043355175441.20250424154805.35483165575902807812197388644817:20261213172426:2415:E1A036B1259FE3C2FEEDE8E2A79D35E3BF66893F05ED460099800B7E7FAD14F1.png" referrerpolicy="no-referrer"></p>
+<p>顶层是商业决策，我们会持续规划、定期审视，固定节奏对其进行相应调整；往下是服务化组织、架构解耦，开发<span>&amp;</span>运维落地；再往下是工具、环境支撑；最底下是服务流程支撑。<span></span></p>
+<p><b>如何去构建这样一套体系</b><b>？</b>我们要始终围绕整体的研发效率目标，选择应用相关的研发工具，以工具承载新型能力，支撑高效作业、持续交付、高效协同、智能化辅助开发、持续反馈与改进，进而构建整个的持续交付能力。<span></span></p>
+<p><span style="color: #95a5a6;">&gt;内容来源：【2020 CSDI SUMMIT中国软件研发管理行业技术峰会】分享实录，原文首发于“百林哲”</span></p>
+<p><span style="color: #95a5a6;">&gt;分享嘉宾：姚冬 </span></p>
+<p><span style="color: #95a5a6;">&gt;嘉宾简介：华为云应用平台部首席技术解决方案架构师，资深DevOps与精益/敏捷专家，华为云享专家，中国DevOps社区核心组织者，IDCF（国际DevOps教练联合会）发起人</span><span></span></p>
+        </div>
+        <div id="blogDialog" class="blogDialog" style="display:none;">
+           <span class="dialogText">推荐</span>
+           <img class="dialogImg" src="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources\images\global\blog-dialog.png">
+           <div class="dialogContent">
+                <p>华为开发者空间发布</p>
+                <p>让每位开发者拥有一台云主机</p>
+            </div>
+        </div>
+        
+
+        
+        
+            
+            <div class="cloud-blog-detail-copyrights">
+            【声明】本内容来自华为云开发者社区博主，不代表华为云及华为云开发者社区的观点和立场。转载时必须标注文章的来源（华为云社区）、文章链接、文章作者等基本信息，否则作者和本社区有权追究责任。如果您发现本社区中有涉嫌抄袭的内容，欢迎发送邮件进行举报，并提供相关证据，一经查实，本社区将立刻删除涉嫌侵权内容，举报邮箱：
+                <a class="mail-contact-address por-link" href="mailto:cloudbbs@huaweicloud.com" >cloudbbs@huaweicloud.com</a>
+                </div>
+            
+        
+        <!-- 版权声明 end -->
+        
+        <div class="blog-menu-footer m-blog-menu-footer-top">
+            
+            
+                <a class="common-blog-menu-btn por-label-type" target="_blank" rel="noopener noreferrer" mate_data_ts="bbs_blogdetail_blogTag.click.DevOps_Blog" title="DevOps" href="https://developer.huaweicloud.com/tags/200245/blog_1">DevOps</a>
+            
+                <a class="common-blog-menu-btn por-label-type" target="_blank" rel="noopener noreferrer" mate_data_ts="bbs_blogdetail_blogTag.click.云原生_Blog" title="云原生" href="https://developer.huaweicloud.com/tags/200001/blog_1">云原生</a>
+            
+        </div>
+        
+        <div id="adSide" style="margin-bottom: 76px;"></div>
+<script src="https://portal.huaweicloud.com/rest/cbc/portalapppublishservice/v1/ad/disp?pos=www.huaweicloud.com/ad/blog_bottom.html&comp=pep-ad-img_1664508731473&containerId=adSide"
+async>
+</script>
+        <ul class="operate-block">
+  <li id="isVote" mate_data_ts="bbs_blogdetail_like.click.华为云如何构建高效可信的持续交付能力 | 分享实录" class="operate-vote flex-vertical-center"><i class="icon-vote"></i><span>点赞</span></li>
+  <li id="isLike" mate_data_ts="bbs_blogdetail_collect.click.华为云如何构建高效可信的持续交付能力 | 分享实录" class="operate-like  flex-vertical-center"><i class="icon-like"></i><span>收藏</span></li>
+  <li id="isFollow" class="operate-follow  flex-vertical-center" manual_data_ts><i class="por-icon por-icon-plus"></i><span>关注作者</span></li>
+</ul>
+
+    </div>
+</div>
+<div class="other-article-block" id="other-block" style="display: none;">
+    <p class="por-text-title-t5 other-title">作者其他文章</p>
+</div>
+<div class="other-article-block" id="other-related-block" style="display: none;">
+    <p class="por-text-title-t5 other-title">相关文章</p>
+</div>
+
+<div class="comment-block" id="comment">
+  <p class="por-text-title-t5">评论（<span id="commentTotalCount">0</span>）</p>
+  <div class="comment-textarea-wrap">
+      <div class="comment-textarea-tips comment-login-tips">
+          登录后可评论，请 <a class="por-link login-btn" href="https://auth.huaweicloud.com/authui/login">登录</a> 或 <a class="por-link regist-btn" href="https://reg.huaweicloud.com/registerui/public/custom/register.html">注册</a>
+      </div>
+      <div class="comment-textarea-cover">
+          <textarea class="comment-textarea" id="textarea-comment-blog" data-real-height="80" maxlength="1000" placeholder="写下您的评论…"></textarea>
+          <span class="comment-textarea-wordwrap"> <var class="comment-textarea-word">0</var>/1000</span>
+          <button class="comment-btn por-btn por-btn-primary por-btn-large comment-section-comment-btn btn-submit-comment" manual_data_ts disabled data-status="1">评论</button>
+      </div>
+      <div class="comment-textarea-tips comment-right-tips">
+        抱歉，系统识别当前为高风险访问，暂不支持该操作
+      </div>
+  </div>
+  <ul class="comment-list">
+  </ul>
+</div>
+
+<div class="mobile-commenter-cover m-blog-user-comment">
+  <div class="mobile-commenter">
+    <textarea class="mobile-comment-textarea" placeholder="说点什么" maxlength="1000"></textarea>
+    <button class="por-btn por-btn-primary por-btn-small mobile-comment-btn" id="send-comment">评论</button>
+    <ul class="operation-block">
+      <li class="operate-vote" id="isVoteMb"><i class="icon-vote"></i></li>
+      <li class="operate-like" id="isLikeMb"><i class="icon-like"></i></li>
+    </ul>
+  </div>
+  <div class="comment-detail mobile-comment-pop por-scrollbar-s">
+    <i class="icon-delete"></i>
+    <h3 class="mobile-comment-title por-text-title-t5">全部回复</h3>
+    <div class="mobile-comment-loader">上滑加载中</div>
+  </div>
+</div>
+
+<div class="pop-block" id="nick-block">
+  <div class="pop-detail-block nick-block">
+    <h3 class="pop-title">设置昵称</h3>
+    <div class="warning-box">
+        <p class="nick-tip">在此一键设置昵称，即可参与社区互动！</p>
+        <input class="nick-input" id="nick-input" type="text" placeholder="点击输入昵称" autocomplete="off"/>
+        <p class="nick-warning" id="nick-warning">*长度不超过10个汉字或20个英文字符，设置后3个月内不可修改。</p>
+        <p class="nick-warning-mb" id="nick-warning-mb">*长度不超过10个汉字或20个英文字符，设置后3个月内不可修改。</p>
+        
+    </div>
+    <div class="btn-block">
+        <a id="nick-confirm" class="btns red-btn small" disabled href="javascript:void(0);">
+            确认
+        </a>
+        <a class="btns white-btn small cancel-btn" href="javascript:void(0);">
+            取消
+        </a>
+    </div>
+    <i class="icon-delete"></i>
+  </div>
+</div>
+
+<script>
+// 自定义防抖函数
+function debounce(func, delay) {
+  let timeout;
+  return function() {
+    const context = this;
+    const args = arguments;
+    clearTimeout(timeout);
+    timeout = setTimeout(() => {
+      func.apply(context, args);
+    }, delay);
+  };
+}
+let blogContentElement = $('.cloud-blog-detail-content-wrap')
+let blogDialogElement = $('#blogDialog')
+let offsetTop = blogContentElement.offset().top; // 获取元素距离顶部的高度
+let windowHeight = window.innerHeight; // 获取当前浏览器高度
+let isVisible = blogDialogElement.css('visibility');
+// 添加点击事件
+blogDialogElement.click(function() {
+    let win = window.open('https://developer.huaweicloud.com/space/devportal/desktop?source=bbs','_blank')
+    win.opener = null
+})
+
+
+// 当特定元素滚动时执行的代码
+$(window).scroll(debounce(function() {
+    let contentHeight = blogContentElement.height(); // 当前元素高度
+    let windowScrollTop = $(window).scrollTop();
+    let isVisible = blogDialogElement.css('visibility');
+    let gapHeight = windowScrollTop + offsetTop - (contentHeight * 0.8)
+    if(gapHeight > 0 ) {
+        blogDialogElement.css('left','24px')
+    } else {
+        blogDialogElement.css('left','-480px')
+    }
+},300));
+</script>
+
+                    </div>
+                    <div class="cloud-blog-detail-right">
+                        <div class="sidebar-cover">
+                            <div data-is-container data-mod-id="topContainer" data-mod-name="topContainer" data-container-name="topContainer">
+                                
+                                
+                            </div>
+                            <div class="sidebar-right" id="about-author" style="display: none;">
+  <h3 class="por-text-title-t6">关于作者</h3>
+</div>
+                            <div class="sidebar-right ad-card judgeImg" id="ad-card" style="display: none;"></div>
+                            <div class="sidebar-right about-nav" style="display: none">
+  <h3 class="por-text-title-t6">目录</h3>
+  <div class="sidebar-content">
+    <ul class="content-list link-list por-scrollbar-s"></ul>
+  </div>
+</div>
+                            <div class="sidebar-right" id="recommend-blog" style="display: none;">
+  <h3 class="por-text-title-t6 hot-recommend">热门推荐<span class="check-more">查看更多<i class="por-icon por-icon-right"></i></span></h3>
+  <div class="sidebar-content">
+  </div>
+</div>
+                            <div class="sidebar-right" id="related-articles" style="display: none;">
+  <h3 class="por-text-title-t6 hot-recommend">相关文章</h3>
+  <div class="sidebar-content">
+  </div>
+</div>
+                            
+<div class="sidebar-right cloud-plan" >
+  <h3 class="por-text-title-t6">加入云驻计划，成为创作者</h3>
+  <div class="sidebar-content">
+    <ul class="content-list link-list por-scrollbar-s">
+    
+        <li class="blogger-item flex-vertical-center">
+            <div class="left">
+                <div class="img-box"></div>
+            </div>
+            <div class="right">
+                <span class="por-text-title-t7" title="华为云周边好礼">华为云周边好礼</span>
+            </div>
+        </li>
+    
+        <li class="blogger-item flex-vertical-center">
+            <div class="left">
+                <div class="img-box"></div>
+            </div>
+            <div class="right">
+                <span class="por-text-title-t7" title="免费体验产品">免费体验产品</span>
+            </div>
+        </li>
+    
+        <li class="blogger-item flex-vertical-center">
+            <div class="left">
+                <div class="img-box"></div>
+            </div>
+            <div class="right">
+                <span class="por-text-title-t7" title="特殊身份标识">特殊身份标识</span>
+            </div>
+        </li>
+    
+        <li class="blogger-item flex-vertical-center">
+            <div class="left">
+                <div class="img-box"></div>
+            </div>
+            <div class="right">
+                <span class="por-text-title-t7" title="线下官方门票">线下官方门票</span>
+            </div>
+        </li>
+    
+        <li class="blogger-item flex-vertical-center">
+            <div class="left">
+                <div class="img-box"></div>
+            </div>
+            <div class="right">
+                <span class="por-text-title-t7" title="内部专家零距离">内部专家零距离</span>
+            </div>
+        </li>
+    
+        <li class="blogger-item flex-vertical-center">
+            <div class="left">
+                <div class="img-box"></div>
+            </div>
+            <div class="right">
+                <span class="por-text-title-t7" title="与10000+优质创作者共同成长">与10000+优质创作者共同成长</span>
+            </div>
+        </li>
+    
+    </ul>
+  </div>
+  <a class="por-btn join-btn" target="_blank" rel="noopener noreferrer" href="https://bbs.huaweicloud.com/contents/reward.html">立即加入</a>
+</div>
+                            <div class="sidebar-right" id="related-product" style="display: none;">
+  <h3 class="por-text-title-t6">相关产品</h3>
+  <div class="sidebar-content">
+  </div>
+</div>
+                        </div>
+                    </div>
+                </div>
+                <div id="report-dialog">
+    <div class="dialog-wrapper">
+      <div class="dialog">
+        <div class="dialog-close"></div>
+        <iframe
+            id="iframe"
+            src=""
+            frameborder="0"
+            style="width: 100%; height: 650px"
+        ></iframe>
+    </div>
+  </div>
+  <div class="curtain"></div>
+</div>
+
+
+
+            </div>
+            
+        </div>
+        <div class="banner-box">
+  <div class="banner">
+      <div class="car-btn new-win"><span>新窗</span></div>
+      <div class="car-btn close"><span>关闭</span></div>
+      <div class="change-box-pre"><i class="change pre"></i></div>
+      <div class="demo">
+          <div class="maxPic-box">
+              <div class="maxPic">
+                  <div class="maxPicBox"><img referrerpolicy="no-referrer" id="mainPic" src="" data-index="0"></div>
+              </div>
+          </div>
+      </div>
+      <div class="change-box-next"><i class="change next"></i></div>
+  </div>
+</div>
+        <script src="https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-develop/archive/china/zh-cn/developer/developer-page/js/developer-modal.js"></script>
+        <script src="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources/ydcomm/js/pop-nick-block.js"></script>
+        <script src="https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-site/archive/commons/web_resoure/framework/portal/pmp/pmp.js"></script>
+        <script src="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources/ydcomm/js/wechat-js.js"></script>
+        <script src="https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-site/archive/commons/3rdlib/jquery/jquery.qrcode.min.js"></script>
+        <script src="https://portal.hc-cdn.com/cnpm-portal-utils/1.2.3/PortalUtils.umd.js"></script>
+        <script src="https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-site/archive/commons/3rdlib/jquery/jquery.mousewheel.min.js"></script>
+        <script src="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources/ydcomm/libs/newblog_js/album.js"></script>
+        <script src="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources/ydcomm/libs/newblog_js/banner.js"></script>
+        <script src="https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-develop/archive/china/zh-cn/developer/developer-page/js/blogdetail.js"></script>
+        <script src="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources/js/prism.js"></script>
+        <div id="footer"></div> 
+<script>
+    var pep2JsCssUrl = 'https://res-static.hc-cdn.cn/aem';
+    var headerLocation = 'https://www.huaweicloud.com';
+    var domainSsoDomain = 'https://auth.huaweicloud.com';
+    var domainBbsDomain = 'https://bbs.huaweicloud.com';
+    var domainPortal = 'https://portal.huaweicloud.com';
+    var cbcBbsImg = 'https://bbs-img.huaweicloud.com';
+    var fuxiStatic = 'https://res-hd.hc-cdn.cn/ecology';
+    var staticVersion = '9.3.209';
+    var domainReg = 'https://reg.huaweicloud.com';
+    var networkBbsDomain = 'https://bbs.huaweicloud.com';
+    var networkDeveloper = 'https://developer.huaweicloud.com';
+    var networkEdu = 'https://edu.huaweicloud.com';
+    var blogId = 'f63b3f7eefac41538e3b21d42c222d1b';
+    var devdataDomain = 'https://devdata.huaweicloud.com';
+    var pep2HtmlUrl = 'https://developer.huaweicloud.com';
+</script>
+<script src="https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-develop/archive/china/zh-cn/developer/developer-page/js/header-message.js"></script>
+<script src="https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-site/archive/commons/apm/wise_trace.min.js"></script>
+<script src="https://res-hd.hc-cdn.cn/ecology/9.3.209/js/v1/jquery.base64.js"></script>
+<script src="https://portal.hc-cdn.com/cnpm-link-to/3.1.9/LinkTo.umd.js"></script>
+<script src="https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-develop/archive/china/zh-cn/developer/developer-page/js/developer-crosssite.js"></script>
+<script src="https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-site/archive/commons/3rdlib/polyfill/polyfill.min.js"></script>
+<script src="https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-site/archive/commons/web_resoure/cms/static/js/v2/appCustom.js"></script>
+<script src="https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-develop/archive/china/zh-cn/developer/developer-page/js/developer-modal.js"></script>
+<script src="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources/ydcomm/js/content-footer-setLocation.js"></script>
+<script src="https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-develop/archive/china/zh-cn/developer/developer-page/js/hd-tracking.js"></script>
+<script src="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources/ydcomm/js/ydcommbi.js"></script>
+
+<script type="text/javascript" src="https://portal.hc-cdn.com/bi/uba.js"></script>
+
+<script src="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources/ydcomm/js/content-footer-login.js"></script>
+<script src="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources/ydcomm/js/content-footer-catchException.js"></script>
+<script src="https://res-hd.hc-cdn.cn/ecology/9.3.209/libs/jquery/jquery.form.js"></script>
+<script src="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources/ydcomm/wechat/js/wxshare.min.js"></script>
+<script src="https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-develop/archive/china/zh-cn/developer/developer-page/js/weixinshare.js"></script>
+<script src="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources/ydcomm/js/content-footer-setName.js"></script>
+<script src="https://res-hd.hc-cdn.cn/ecology/9.3.209/v2_resources/ydcomm/js/content-footer-common.js"></script>
+<script>
+    if(window.$aioList && window.$aioList.length > 0) {
+        for(var i = 0; i < window.$aioList.length; i++) {
+            var tmpComponent = window.$aioList[i];
+            if(tmpComponent) {
+                var tmpComponentInfo = tmpComponent.split("/");
+                if(tmpComponentInfo.length == 2) {
+                    var name = tmpComponentInfo[0];
+                    var version = tmpComponentInfo[1];
+                    var tmpComponentWrapperEle = $('[data-mod-name="' + name + '"]');
+                    var eleVersionAttr = tmpComponentWrapperEle.attr("data-mod-version");
+                    if(eleVersionAttr && eleVersionAttr != version) {
+                        var linkEle = $('head link[href*="' + name + '/' + version + '"]');
+                        linkEle.attr("href", linkEle.attr("href").replace(version, eleVersionAttr));
+                    }
+                }
+            }
+        }
+    }
+</script>
+
+<!--/* 55 trace for some special page */-->
+<script>
+    !function($){
+        if(window.dataLayer && window.dataLayer.push){
+
+            if(window.location.pathname == "/consultation/") {
+                $("#submitBtn").click(function(e){
+                    window.dataLayer.push({
+                        "event": "consultSubmit",
+                        "productName": $("#applicationscene").val()
+                    });
+                })
+            }
+
+            $("#header .header-login").click(function(e){
+                window.dataLayer.push({
+                    "event": "loginIntention"
+                })
+            });
+
+            $("#header .header-register").click(function(e){
+                window.dataLayer.push({
+                    "event": "creationIntention",
+                    "pageType": window.mate_data_ts_pageType,
+                    "pagePosition": "Header"
+                })
+            });
+
+
+        }
+    }(jQuery);
+</script>
+<script>
+    (function(){ var bp = document.createElement('script'); var curProtocol = window.location.protocol.split(':')[0]; if (curProtocol === 'https') { bp.src = 'https://zz.bdstatic.com/linksubmit/push.js'; } else { bp.src = 'http://push.zhanzhang.baidu.com/push.js'; } var s = document.getElementsByTagName("script")[0]; s.parentNode.insertBefore(bp, s); })();
+</script>
+
+<script src="https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-site/archive/commons/apm/wise_trace.min.js?sttl=1.1.74"></script>
+<script>
+    (function($){
+        function setLocaleCookie(name, value) {
+            var cookieString;
+            cookieString = name + "=" + escape(value) + ";path=/;" + "domain=.huaweicloud.com;";
+            document.cookie = cookieString;
+        }
+        if($("html").attr("lang")) {
+            setLocaleCookie('locale', $("html").attr("lang").toLowerCase());
+        }
+    })(jQuery);
+</script>
+
+<script>
+    $("a[href*='/pep-dialog/']").each(function(){
+        var ele = $(this);
+        var href = ele.attr("href");
+        var path = href.replace(/.html/g, "");
+        var ajaxPath = path.indexOf("activity/")==-1?path:path.split("activity/")[1];
+        var arr = path.split("/");
+        var dialogName = arr[arr.length-1];
+        var location_lang=$('html').attr('lang').toLowerCase();
+        var site = $('html').attr('site').toLowerCase() == 'china'? 'china':'hk';  //  站点判断，国内：china；国际站：hk
+        var dialogUrl = (window.location.host.indexOf(".com") != -1&&window.location.host.indexOf("pep.huaweicloud.com") == -1) ? "https://"+window.location.host +"/"+ajaxPath + "/jcr:content/dialog.html?wcmmode=disabled":"/content/cloudbu-site/"+site+"/"+location_lang+"/activity/" +ajaxPath + "/jcr:content/dialog.html?wcmmode=disabled";
+        ele.css('pointer-events','auto');
+        ele.on("click",function (e) {
+            e.stopPropagation();
+            e.preventDefault();
+            if($("body [data-pep-path*='" + dialogName + "']").length !== 0) {
+                $("body [data-pep-path*='" + dialogName + "']").remove();
+            }
+            // dialog for activity
+            $.ajax({
+                url: dialogUrl,
+                success: function(data){
+                    if(data){
+                        data = data.replace('block','none');
+                        $("body").append(data);
+                        $("#modal-rule").html($("body [data-pep-path*='" + dialogName + "']").html());
+                        window.activityModal.show('#modal-rule',true);
+                    }
+                }
+            })
+        });
+    });
+
+    // set fromuser to cookie
+    function $parseQueryString(name) {
+        var reg = new RegExp("(^|&)"+ name +"=([^&]*)(&|$)");
+        var r = window.location.search.substr(1).match(reg);
+        if(r!=null){
+            return unescape(r[2]);
+        }
+        else {
+            return null;
+        }
+    };
+    if($parseQueryString("fromacct")) {
+        var fromacct = $parseQueryString("fromacct");
+        var tmpEle = $("<div></div>");
+        tmpEle.text(fromacct);
+        fromacct = tmpEle.html();
+        window.$usiteUtil.setCookie("h_fromacct", fromacct);
+    }
+</script>
+<script type="text/javascript" src="https://portal.hc-cdn.com/cnpm-baseui/2.8.11/index.js"></script>
+<script type="text/javascript" src="https://res.hc-cdn.com/cnpm-feloader/1.0.8/feloader.js"></script>
+        <script src="https://portal.hc-cdn.com/cnpm-lazyload/2.0.10/index.js"></script>
+        <script src="https://res-static.hc-cdn.cn/aem/content/dam/cloudbu-develop/archive/china/zh-cn/developer/developer-page/js/hd-tracking.js"></script>
+        <script>
+            setTimeout(() => {
+                const getInnovationProjectDomainFromCookie = (key) => {
+                    const regex = new RegExp(`${key}=([^;]+)`);
+                    const match = document.cookie.match(regex);
+                    return match && match[1];
+                }
+                const ua = getInnovationProjectDomainFromCookie('ua');
+                let getCount = 0;
+                let timerHD = setInterval(() => {
+                    getCount++;
+                    if (window.HDTracking || getCount > 100) {
+                        clearInterval(timerHD);
+                        window.HDTracking.onInit('', window.userInfo?.domainId || ua, window.userInfo?.bbs_userID || '');
+                        window.HDTracking.onEvent(
+                            '社区',
+                            'Blog_Details_Browse',
+                            '博客详情页浏览',
+                            {
+                                blog_id: blogId,
+                                title: curBlogTitle,
+                                tag: tags,
+                            },
+                            false,
+                        );
+                    }
+                }, 50);
+            }, 2000);
+            window.FURION && window.FURION.reportCustomTime('rtti','65F5EB2606914739A5D5D464DF6DFFB0', 1);
+        </script>
+    </body>
+</html>
+            
+            
+        

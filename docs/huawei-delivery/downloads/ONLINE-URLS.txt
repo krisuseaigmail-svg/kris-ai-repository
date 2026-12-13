@@ -1,0 +1,40 @@
+# 需浏览器打开的华为官方现行链接（部分页面需登录/JS，本环境无法整页落盘）
+# 采集日期：2026-12-13 Asia/Shanghai
+
+## PDM / IPDCenter / BOM
+https://www.huaweicloud.com/product/ipdcenter/pdm.html
+https://support.huaweicloud.com/productdesc-professionalservices/ipdcenterimpl1.html
+https://support.huawei.com/enterprise/zh/cloud-computing/hcs-craftarts-ipdcenter-software-pid-259949855
+https://support.huawei.com/enterprise/zh/doc/EDOC1100450412/42232b9a
+https://support.huawei.com/enterprise/zh/doc/EDOC1100518709/14798c1c
+https://support.huawei.com/enterprise/zh/doc/EDOC1100370300/db2a7a20
+# 旧链接可能404，请用产品页最新版本说明书替代：
+# https://support.huawei.com/enterprise/zh/doc/EDOC1100521537/d6377aea
+
+## 服务取包：EasyGet / Support / 验签
+https://info.support.huawei.com/comdev/easyget/
+https://support.huawei.com/enterprise/zh/doc/EDOC1100509217/8f1d10e2
+https://support.huawei.com/enterprise/zh/doc/EDOC1100558368/c40af3e5
+https://support.huawei.com/enterprise/zh/tool/pgp-verify-TL1000000054
+https://support.huawei.com/enterprise/zh/doc/EDOC1100169489/c063cf8b
+
+## 华为云Stack 现场/离线部署（本地/远程 + Turnkey 上传验包）
+https://support.huawei.com/enterprise/zh/doc/EDOC1100452745/b5abee2
+https://support.huawei.com/enterprise/zh/doc/EDOC1100239374/4cfac432
+https://support.huawei.com/enterprise/zh/doc/EDOC1100268214/d834f67e
+https://support.huawei.com/enterprise/zh/doc/EDOC1100268214/df593267
+https://support.huawei.com/enterprise/zh/doc/EDOC1100405705/2619e50e
+https://support.huawei.com/enterprise/en/doc/EDOC1100404234/4cfac432
+https://support.huawei.com/enterprise/en/doc/EDOC1100404234/df593267
+
+## EasySuite 产品软件安装
+https://support.huawei.com/enterprise/zh/doc/EDOC1100467756/9c528f71
+https://support.huawei.com/enterprise/zh/doc/EDOC1100509221/9c528f71
+https://support.huawei.com/enterprise/zh/doc/EDOC1100467756/1a22cb87
+
+## 商用安装部署服务
+https://bsupport.huawei.com/cn/service-product/installation-service/
+
+## 持续交付 / 产品数据
+https://bbs.huaweicloud.com/blogs/237972
+http://www.tup.tsinghua.edu.cn/upload/books/yz/101866-01.pdf
