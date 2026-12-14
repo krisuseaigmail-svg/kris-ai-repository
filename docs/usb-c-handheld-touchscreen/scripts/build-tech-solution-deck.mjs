@@ -174,12 +174,12 @@ function cell(text, opts = {}) {
     isTextBox: true,
   });
   s.addText(
-    "适用：超聚变 FusionServer 2288H V7（HDMI + USB）\n场景：光刻机洁净室现场检修 · SUSE Linux + GNOME\n形态：15.6\" 轻薄手持触摸屏，不改造服务器主板",
+    "适用：超聚变 FusionServer 2288H V7（HDMI + USB）\n场景：光刻机洁净室现场检修 · SUSE Linux + GNOME\n形态：15.6\" 轻薄手持触摸屏，不改造服务器主板\n关键约束：服务器与屏幕间距 20–30 m",
     {
       x: 0.85,
-      y: 4.3,
+      y: 4.2,
       w: 11,
-      h: 1.4,
+      h: 1.7,
       fontSize: 15,
       fontFace: FONT,
       color: "B0B8C0",
@@ -193,22 +193,23 @@ function cell(text, opts = {}) {
 {
   const s = pres.addSlide();
   s.addShape(pres.shapes.RECTANGLE, { x: 0, y: 0, w: 13.3, h: 7.5, fill: { color: C.white } });
-  h1(s, "现场需求与目标", "移动工作站过重，现场采用轻薄可持、可触摸操作的显示终端");
+  h1(s, "现场需求与目标", "轻薄可持触摸终端；服务器与屏幕间距 20–30 m");
 
   const left = [
-    ["服务器接口", "提供 HDMI 视频输出与 USB 数据通道，不具备可用的原生 USB-C 视频主机口"],
-    ["人机交互", "检修过程需在 GNOME 桌面完成查看与触控操作，键鼠工作站形态不适用"],
-    ["工程约束", "不改造主板；优先成熟产品；终态形态为屏幕侧单线连接"],
+    ["服务器接口", "HDMI 视频 + USB 数据；无可用原生 USB-C 视频主机口"],
+    ["布线距离", "服务器机柜至检修点 20–30 m，普通 HDMI/USB 被动线无法可靠覆盖"],
+    ["人机交互", "检修需在 GNOME 桌面完成查看与触控，键鼠工作站形态不适用"],
+    ["工程约束", "不改造主板；优先成熟产品；屏幕侧终态尽量单线连接"],
   ];
   left.forEach((row, i) => {
-    const y = 1.5 + i * 1.7;
-    panel(s, 0.55, y, 6.0, 1.5);
+    const y = 1.35 + i * 1.35;
+    panel(s, 0.55, y, 6.0, 1.2);
     s.addText(row[0], {
       x: 0.8,
-      y: y + 0.25,
+      y: y + 0.15,
       w: 5.5,
-      h: 0.35,
-      fontSize: 15,
+      h: 0.3,
+      fontSize: 14,
       fontFace: FONT,
       bold: true,
       color: C.teal,
@@ -217,10 +218,10 @@ function cell(text, opts = {}) {
     });
     s.addText(row[1], {
       x: 0.8,
-      y: y + 0.7,
+      y: y + 0.5,
       w: 5.5,
       h: 0.55,
-      fontSize: 14,
+      fontSize: 13,
       fontFace: FONT,
       color: C.ink,
       margin: 0,
@@ -228,10 +229,10 @@ function cell(text, opts = {}) {
     });
   });
 
-  panel(s, 6.85, 1.5, 5.9, 5.1, C.dark);
+  panel(s, 6.85, 1.35, 5.9, 5.4, C.dark);
   s.addText("一句话目标", {
     x: 7.15,
-    y: 1.85,
+    y: 1.65,
     w: 5.3,
     h: 0.35,
     fontSize: 14,
@@ -242,13 +243,13 @@ function cell(text, opts = {}) {
     isTextBox: true,
   });
   s.addText(
-    "在仅具备 HDMI 输出的服务器侧复现笔记本常见的 USB-C 一线通能力：\n\n屏幕侧单线同时承载 1080p 画面、触摸与供电。",
+    "在 20–30 m 距离下，把服务器 HDMI + USB 延伸到检修点，再经有源转换实现屏幕侧 USB-C 一线通：\n\n1080p 画面 + 触摸 + 供电。",
     {
       x: 7.15,
-      y: 2.45,
+      y: 2.2,
       w: 5.3,
-      h: 2.4,
-      fontSize: 16,
+      h: 2.6,
+      fontSize: 15,
       fontFace: FONT,
       color: C.white,
       margin: 0,
@@ -257,7 +258,7 @@ function cell(text, opts = {}) {
   );
   s.addText("洁净室材料准入另走现场规范，不阻塞电性能验证。", {
     x: 7.15,
-    y: 5.4,
+    y: 5.5,
     w: 5.3,
     h: 0.7,
     fontSize: 13,
@@ -273,23 +274,23 @@ function cell(text, opts = {}) {
 {
   const s = pres.addSlide();
   s.addShape(pres.shapes.RECTANGLE, { x: 0, y: 0, w: 13.3, h: 7.5, fill: { color: C.white } });
-  h1(s, "系统架构", "服务器侧无原生 USB-C 视频主机口，由有源转换器承担主机角色");
+  h1(s, "系统架构", "20–30 m 长距延长在机柜至检修点；一线通转换放在屏幕近端");
 
   const nodes = [
-    { t: "2288H", d: "HDMI\nUSB\n市电" },
-    { t: "有源转换", d: "HDMI→DP Alt\n触摸回传\n对屏供电" },
-    { t: "全功能线", d: "视频\nHID\nVBUS" },
-    { t: "15.6\" 触摸屏", d: "显示\n触控\n受电" },
+    { t: "2288H", d: "HDMI\nUSB" },
+    { t: "20–30 m 延长", d: "HDMI 光纤/有源\n+ USB 延长" },
+    { t: "近端转换", d: "HDMI→DP Alt\n触摸 + 供电" },
+    { t: "15.6\" 触摸屏", d: "短距 USB-C\n显示/触控/受电" },
   ];
   nodes.forEach((n, i) => {
     const x = 0.55 + i * 3.2;
-    panel(s, x, 1.55, 2.9, 2.4, i === 1 ? "E6F3EF" : C.wash);
+    panel(s, x, 1.45, 2.9, 2.35, i === 1 || i === 2 ? "E6F3EF" : C.wash);
     s.addText(n.t, {
       x: x + 0.15,
-      y: 1.75,
+      y: 1.6,
       w: 2.6,
       h: 0.4,
-      fontSize: 16,
+      fontSize: 15,
       fontFace: FONT,
       bold: true,
       color: C.ink,
@@ -299,10 +300,10 @@ function cell(text, opts = {}) {
     });
     s.addText(n.d, {
       x: x + 0.15,
-      y: 2.35,
+      y: 2.15,
       w: 2.6,
-      h: 1.3,
-      fontSize: 14,
+      h: 1.35,
+      fontSize: 13,
       fontFace: FONT,
       color: C.body,
       align: "center",
@@ -312,7 +313,7 @@ function cell(text, opts = {}) {
     if (i < 3) {
       s.addText("→", {
         x: x + 2.75,
-        y: 2.45,
+        y: 2.3,
         w: 0.4,
         h: 0.4,
         fontSize: 22,
@@ -326,16 +327,16 @@ function cell(text, opts = {}) {
   });
 
   const rules = [
-    ["必须有源", "HDMI 与 DP 不是同一链路；被动线变不成 USB-C 视频"],
-    ["角色对调", "屏幕是 Sink；转换器要当视频源 + USB 主机 + 电源"],
-    ["一线通含义", "同口同时跑：DP Alt 视频 + HID 触摸 + 供电——缺一不可"],
+    ["长距分段", "20–30 m 用 HDMI 光纤/有源线 + USB 延长器；禁止指望单根被动线或 1 m 转换线跨距"],
+    ["近端转换", "皮乐仕等转换器部署在检修点附近；屏幕侧仍保持短距 USB-C 一线通"],
+    ["一线通含义", "同口同时跑：DP Alt 视频 + HID 触摸 + 供电；长距段与末段职责分离"],
   ];
   rules.forEach((r, i) => {
     const x = 0.55 + i * 4.2;
-    panel(s, x, 4.35, 4.0, 2.25);
+    panel(s, x, 4.15, 4.0, 2.45);
     s.addText(r[0], {
       x: x + 0.25,
-      y: 4.55,
+      y: 4.35,
       w: 3.5,
       h: 0.4,
       fontSize: 15,
@@ -347,10 +348,10 @@ function cell(text, opts = {}) {
     });
     s.addText(r[1], {
       x: x + 0.25,
-      y: 5.1,
+      y: 4.9,
       w: 3.5,
-      h: 1.15,
-      fontSize: 14,
+      h: 1.4,
+      fontSize: 13,
       fontFace: FONT,
       color: C.ink,
       margin: 0,
@@ -364,7 +365,7 @@ function cell(text, opts = {}) {
 {
   const s = pres.addSlide();
   s.addShape(pres.shapes.RECTANGLE, { x: 0, y: 0, w: 13.3, h: 7.5, fill: { color: C.white } });
-  h1(s, "关键约束：转换侧能力分裂", "便携触摸屏供应成熟；同时具备视频、触摸回传与对屏供电的转换产品稀缺");
+  h1(s, "关键约束", "20–30 m 长距 + 转换侧能力分裂，二者同时成立");
 
   s.addTable(
     [
@@ -394,15 +395,15 @@ function cell(text, opts = {}) {
     }
   );
 
-  panel(s, 0.55, 4.55, 12.2, 2.1, C.dark);
+  panel(s, 0.55, 4.4, 12.2, 2.25, C.dark);
   s.addText(
-    "方案策略：采用成熟触摸屏与宣称具备视频、触摸、供电能力的有源线构成最小闭环；屏幕选用双 Type-C，单线供电不足时切换为「信号一口 + 电源一口」，确保画面与触摸可验证。成熟组合多次无法闭合时，再评估定制服务器侧转换盒，不开展整屏自研。",
+    "距离策略：机柜至检修点 20–30 m 走 HDMI 光纤/有源延长 + USB 延长；皮乐仕等转换器放在近端，末段仍用短距 USB-C。\n转换策略：成熟屏 + 宣称三功能有源线做最小闭环；双 Type-C 可回退分路供电。成熟路径无法闭合时，再评估定制近端转换盒，不自研整屏。",
     {
       x: 0.85,
-      y: 4.85,
+      y: 4.65,
       w: 11.6,
-      h: 1.5,
-      fontSize: 15,
+      h: 1.7,
+      fontSize: 14,
       fontFace: FONT,
       color: C.white,
       margin: 0,
@@ -499,12 +500,12 @@ function cell(text, opts = {}) {
 {
   const s = pres.addSlide();
   s.addShape(pres.shapes.RECTANGLE, { x: 0, y: 0, w: 13.3, h: 7.5, fill: { color: C.white } });
-  h1(s, "主路径与回退路径", "优先屏幕侧单线；供电不足时切换双 Type-C 分路，保证联调可继续");
+  h1(s, "主路径与回退路径", "长距延长固定；末段优先单线，供电不足则双口分路");
 
-  panel(s, 0.55, 1.45, 12.2, 2.5, C.dark);
-  s.addText("主路径 · 屏幕侧单线", {
+  panel(s, 0.55, 1.35, 12.2, 2.55, C.dark);
+  s.addText("主路径 · 20–30 m 延长 + 近端单线", {
     x: 0.9,
-    y: 1.7,
+    y: 1.55,
     w: 11.5,
     h: 0.4,
     fontSize: 16,
@@ -515,13 +516,13 @@ function cell(text, opts = {}) {
     isTextBox: true,
   });
   s.addText(
-    "服务器 HDMI + USB-A  →  皮乐仕  →  TD1600-2 任意一只 Type-C\n目标：同线完成 1080p60 + 触摸 + 供电（功率计监测）",
+    "2288H HDMI/USB  →  20–30 m 光纤/有源延长  →  近端皮乐仕  →  TD1600-2 单 Type-C\n目标：全链路 1080p60 + 触摸 + 供电（功率计监测末段）",
     {
       x: 0.9,
-      y: 2.3,
+      y: 2.15,
       w: 11.5,
-      h: 1.2,
-      fontSize: 17,
+      h: 1.35,
+      fontSize: 16,
       fontFace: FONT,
       color: C.white,
       margin: 0,
@@ -529,10 +530,10 @@ function cell(text, opts = {}) {
     }
   );
 
-  panel(s, 0.55, 4.2, 12.2, 2.45);
-  s.addText("回退 · 双 Type-C 分路", {
+  panel(s, 0.55, 4.15, 12.2, 2.5);
+  s.addText("回退 · 近端双 Type-C 分路", {
     x: 0.9,
-    y: 4.45,
+    y: 4.35,
     w: 11.5,
     h: 0.4,
     fontSize: 16,
@@ -543,12 +544,12 @@ function cell(text, opts = {}) {
     isTextBox: true,
   });
   s.addText(
-    "皮乐仕 → 一口：视频 + 触摸\n原装 5V3A → 另一口：只供电\n单线失败时仍可完成协议、画面与触控闭环验证，并据此决定更换转换器或启动转换盒定制评估",
+    "长距延长段保持不变。近端：皮乐仕 → 一口视频+触摸；原装 5V3A → 另一口只供电。\n单线失败时仍可完成协议、画面与触控闭环，并据此更换转换器或评估定制近端转换盒。",
     {
       x: 0.9,
-      y: 5.0,
+      y: 4.9,
       w: 11.5,
-      h: 1.35,
+      h: 1.4,
       fontSize: 15,
       fontFace: FONT,
       color: C.ink,
@@ -569,42 +570,54 @@ function cell(text, opts = {}) {
     [
       ["角色", "型号", "参考价", "备注"],
       ["触摸屏", "优派 TD1600-2", "约 ¥1599", "主选；双口可回退"],
-      ["有源线", "皮乐仕 HDMI→C 带触摸供电弯头 1 m", "约 ¥119", "锁死「带供电触摸」SKU"],
-      ["屏电源", "随屏 5V3A", "含在屏价", "回退路径用"],
-      ["功率计", "USB-C 功率计 ×1", "约 ¥50–100", "判断供电是否够"],
-      ["视频对照（可选）", "绿联 CM323", "约 ¥150–200", "画面基线"],
-      ["触摸对照（可选）", "Lindy 43423", "约 £25–39", "官方 Supports touch"],
+      ["近端有源线", "皮乐仕 HDMI→C 带触摸供电弯头 1 m", "约 ¥119", "部署在检修点近端"],
+      ["长距 HDMI", "HDMI 光纤/有源延长 20–30 m", "约 ¥200–800", "覆盖机柜至检修点"],
+      ["长距 USB", "USB 延长器（光纤/Cat 类）20–30 m", "约 ¥150–500", "触摸 HID 回传"],
+      ["屏电源", "随屏 5V3A", "含在屏价", "回退路径近端供电"],
+      ["功率计", "USB-C 功率计 ×1", "约 ¥50–100", "监测近端供电"],
+      ["对照（可选）", "绿联 CM323 / Lindy 43423", "约 ¥150–360", "近端转换对照"],
     ].map((row, ri) =>
       row.map((t, ci) =>
         cell(t, {
-          fill: { color: ri === 0 ? C.dark : ri === 1 || ri === 2 ? "E6F3EF" : ri % 2 ? "EEF2F4" : C.white },
+          fill: {
+            color:
+              ri === 0
+                ? C.dark
+                : ri === 1 || ri === 2
+                  ? "E6F3EF"
+                  : ri === 3 || ri === 4
+                    ? "EEF4FA"
+                    : ri % 2
+                      ? "EEF2F4"
+                      : C.white,
+          },
           color: ri === 0 ? C.white : C.ink,
           bold: ri === 0 || ci === 0 || ci === 2,
-          fontSize: 12,
+          fontSize: 11,
           fontFace: FONT,
         })
       )
     ),
     {
       x: 0.55,
-      y: 1.35,
+      y: 1.25,
       w: 12.2,
-      colW: [2.4, 5.0, 2.0, 2.8],
+      colW: [2.2, 5.0, 2.1, 2.9],
       border: [{ pt: 0.5, color: C.line }],
       fontFace: "Microsoft YaHei",
       valign: "middle",
     }
   );
 
-  panel(s, 0.55, 5.55, 12.2, 1.15);
+  panel(s, 0.55, 5.65, 12.2, 1.05);
   s.addText(
-    "最小集合计（屏 + 有源线 + 功率计）：约 ¥1768–1818。可选对照另计。下单前以实时报价为准。\n本方案不采用：内置电池便携屏、Type-C→HDMI 反方向线材、非触摸便携屏。",
+    "最小集（屏+近端线+长距HDMI/USB+功率计）粗估约 ¥2120–3120。延长器选型以下单前实测与洁净室走线规范为准。\n不采用：指望 1 m 转换线跨 20–30 m、内置电池屏、反方向 Type-C→HDMI 线。",
     {
       x: 0.8,
-      y: 5.75,
+      y: 5.8,
       w: 11.7,
-      h: 0.8,
-      fontSize: 13,
+      h: 0.75,
+      fontSize: 12,
       fontFace: FONT,
       color: C.ink,
       margin: 0,
@@ -621,9 +634,9 @@ function cell(text, opts = {}) {
   h1(s, "验收标准与阶段结论", "以服务器 + SUSE 实测为准；笔记本 Windows 环境结果不作为验收依据");
 
   const gates = [
-    ["画面", "1920×1080@60 稳定"],
+    ["画面", "全链路 20–30 m 下 1080p60 稳定"],
     ["触摸", "SUSE + GNOME 可点可用"],
-    ["供电", "单线够用，或双口回退已闭环"],
+    ["供电", "近端单线够用，或双口回退已闭环"],
     ["可靠", "热插拔恢复 · 连续工作 ≥8 h"],
   ];
   gates.forEach((g, i) => {
@@ -702,7 +715,7 @@ function cell(text, opts = {}) {
 
   panel(s, 0.55, 5.3, 12.2, 1.4);
   s.addText(
-    "实施顺序：按最小集采购，完成单线联调；供电不足则启用双口分路；在 SUSE 完成长稳验证后，按 A/B/C/D 确定产品形态。洁净室材料评估与电性能验证并行推进。",
+    "实施顺序：采购长距延长件与近端最小集 → 先短距验证近端一线通 → 再接入 20–30 m 全链路 → 供电不足则近端双口回退 → SUSE 长稳 → 按 A/B/C/D 定形态。洁净室走线与电性能并行。",
     {
       x: 0.85,
       y: 5.65,
