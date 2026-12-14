@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>USB-C 一线通触摸屏 · 技术方案</title>
+  <style>
+    :root {
+      --bg: #0f1317;
+      --panel: #1a1f24;
+      --text: #f4f6f8;
+      --mute: #8b9aa5;
+      --teal: #0b6e5a;
+      --line: #2a333c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 1.25rem;
+      background: rgba(15, 19, 23, 0.94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+    }
+    header h1 { margin: 0; font-size: 1.05rem; font-weight: 650; }
+    header p { margin: 0.2rem 0 0; color: var(--mute); font-size: 0.8rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    a.btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.55rem 0.9rem;
+      border-radius: 0.45rem;
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    a.btn-primary { background: var(--teal); color: #fff; }
+    a.btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+    main { max-width: 1100px; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+    .toc {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .toc a {
+      color: var(--mute);
+      text-decoration: none;
+      font-size: 0.85rem;
+      padding: 0.45rem 0.6rem;
+      border: 1px solid var(--line);
+      border-radius: 0.4rem;
+      background: var(--panel);
+    }
+    .toc a:hover { color: var(--text); border-color: var(--teal); }
+    .slide { margin-bottom: 1.75rem; scroll-margin-top: 5rem; }
+    .slide figcaption { margin: 0 0 0.45rem; color: var(--mute); font-size: 0.85rem; }
+    .slide img {
+      width: 100%;
+      height: auto;
+      border-radius: 0.5rem;
+      border: 1px solid var(--line);
+      background: #000;
+      display: block;
+    }
+    footer {
+      text-align: center;
+      color: var(--mute);
+      font-size: 0.8rem;
+      padding: 1rem;
+      border-top: 1px solid var(--line);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>服务器侧 USB-C 一线通触摸屏 · 技术方案</h1>
+      <p>超聚变 2288H V7 · 8 页</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href="./方案2-USB-C一线通触摸屏-完整技术方案.pptx" download>下载 PPTX</a>
+      <a class="btn btn-secondary" href="./方案2-USB-C一线通触摸屏-完整技术方案.pdf" download>下载 PDF</a>
+    </div>
+  </header>
+  <main>
+    <nav class="toc" aria-label="目录">
+      <a href="#s1">封面</a>
+      <a href="#s2">现场需求与目标</a>
+      <a href="#s3">系统架构</a>
+      <a href="#s4">关键约束（含 20–30 m）</a>
+      <a href="#s5">推荐方案</a>
+      <a href="#s6">主路径与回退</a>
+      <a href="#s7">采购最小集</a>
+      <a href="#s8">验收标准</a>
+    </nav>
+    <figure class="slide" id="s1"><figcaption>封面</figcaption><img src="./slides/slide-01.jpg" alt="封面" /></figure>
+    <figure class="slide" id="s2"><figcaption>现场要解决什么</figcaption><img src="./slides/slide-02.jpg" alt="问题" loading="lazy" /></figure>
+    <figure class="slide" id="s3"><figcaption>系统怎么接</figcaption><img src="./slides/slide-03.jpg" alt="架构" loading="lazy" /></figure>
+    <figure class="slide" id="s4"><figcaption>难点在转换侧</figcaption><img src="./slides/slide-04.jpg" alt="难点" loading="lazy" /></figure>
+    <figure class="slide" id="s5"><figcaption>推荐方案</figcaption><img src="./slides/slide-05.jpg" alt="推荐方案" loading="lazy" /></figure>
+    <figure class="slide" id="s6"><figcaption>主路径与回退</figcaption><img src="./slides/slide-06.jpg" alt="接线" loading="lazy" /></figure>
+    <figure class="slide" id="s7"><figcaption>采购最小集</figcaption><img src="./slides/slide-07.jpg" alt="BOM" loading="lazy" /></figure>
+    <figure class="slide" id="s8"><figcaption>如何判定成功</figcaption><img src="./slides/slide-08.jpg" alt="验收" loading="lazy" /></figure>
+  </main>
+  <footer>技术方案预览 · 可下载 PPTX / PDF</footer>
+</body>
+</html>
